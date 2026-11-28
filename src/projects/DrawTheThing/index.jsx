@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import DrawingCanvas from '../shared/DrawingCanvas.jsx'
 import ScoreGraph from '../shared/ScoreGraph.jsx'
-import { HEIGHT as SHARE_HEIGHT, WIDTH as SHARE_WIDTH, shareGif, shareImage } from './share.js'
+import { HEIGHT as SHARE_HEIGHT, WIDTH as SHARE_WIDTH, shareGif } from './share.js'
 import { CANVAS_SIZE, postDrawing, useFixedPageWidth } from '../shared/drawing.js'
 import eraserUrl from '../shared/assets/eraser.svg'
 import pencilUrl from '../shared/assets/pencil.svg'
@@ -80,6 +80,10 @@ function DrawTheThing() {
   const [scores, setScores] = useState({})
   // Brush strokes drawn for this word until it's guessed, for the win message and sharing.
   const [strokeCount, setStrokeCount] = useState(0)
+  // When the first brush stroke for this word went down (null before), and how long it took from
+  // there to guessing it, in milliseconds.
+  const startTime = useRef(null)
+  const [duration, setDuration] = useState(0)
   const [erasing, setErasing] = useState(false)
   // Promise of the current word's { token, category, pattern }, so strokes made while it loads wait for it.
   // Replies that land after a new word was picked are ignored.
@@ -127,7 +131,10 @@ function DrawTheThing() {
     const current = word.current
     strokes.current.push(id)
     setGraph(g => [...g, id])
-    if (!won) setStrokeCount(n => n + 1)
+    if (!won) {
+      setStrokeCount(n => n + 1)
+      startTime.current ??= Date.now()
+    }
     try {
       const image = canvasRef.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE })
       frames.current.push(image)
@@ -184,6 +191,8 @@ function DrawTheThing() {
     setGraph([])
     setScores({})
     setStrokeCount(0)
+    startTime.current = null
+    setDuration(0)
   }
 
   // Dev only: fills in the whole word as if it had been guessed, to get straight to the win.
@@ -212,6 +221,13 @@ function DrawTheThing() {
   }
 
   const won = !gaveUp && pattern !== null && blanks(pattern) === 0
+
+  // The moment the word is guessed, the clock stops and the share popup opens by itself.
+  useEffect(() => {
+    if (!won) return
+    setDuration(startTime.current === null ? 0 : Date.now() - startTime.current)
+    setSharing(true)
+  }, [won])
 
   function setEraser(on) {
     canvasRef.current.eraseMode(on)
@@ -405,6 +421,7 @@ function DrawTheThing() {
         open={sharing}
         word={pattern}
         strokeCount={strokeCount}
+        duration={duration}
         frames={frames}
         canvasRef={canvasRef}
         onClose={() => setSharing(false)}
@@ -611,13 +628,13 @@ function ConfirmDialog({ open, message, confirmLabel, onConfirm, onCancel }) {
   )
 }
 
-// Offers the finished drawing as a picture, or the whole drawing history as an animation, each
-// with the word underneath. Both are made when the dialog opens.
-function ShareDialog({ open, word, strokeCount, frames, canvasRef, onClose: close }) {
+// Opens on a win with the whole drawing history as an animation, the word underneath, and how
+// long and how many strokes it took. The animation is made when the dialog opens.
+function ShareDialog({ open, word, strokeCount, duration, frames, canvasRef, onClose: close }) {
   const ref = useRef(null)
-  const [files, setFiles] = useState(null)
+  const [gif, setGif] = useState(null)
   function onClose() {
-    setFiles(null)
+    setGif(null)
     close()
   }
 
@@ -630,8 +647,8 @@ function ShareDialog({ open, word, strokeCount, frames, canvasRef, onClose: clos
     ;(async () => {
       const final = await canvasRef.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE })
       const history = await Promise.all(frames.current)
-      const [image, gif] = await Promise.all([shareImage(final, word), shareGif([...history, final], word)])
-      if (!cancelled) setFiles({ image, gif })
+      const file = await shareGif([...history, final], word)
+      if (!cancelled) setGif(file)
     })().catch(err => console.error(err))
     return () => {
       cancelled = true
@@ -639,12 +656,13 @@ function ShareDialog({ open, word, strokeCount, frames, canvasRef, onClose: clos
   }, [open, word, frames, canvasRef])
 
   const thing = (word ?? '').toUpperCase()
-  const text = `I drew ${/^[AEIOU]/.test(thing) ? 'an' : 'a'} ${thing} in ${brushStrokes(strokeCount)}! ${location.origin + location.pathname}`
+  const time = formatDuration(duration)
+  const text = `I drew ${/^[AEIOU]/.test(thing) ? 'an' : 'a'} ${thing} in ${time} and ${brushStrokes(strokeCount)}! ${location.origin + location.pathname}`
 
   return (
     <dialog
       ref={ref}
-      className="m-auto w-[min(36rem,calc(100vw-2rem))] border-2 border-black bg-white text-black p-6 backdrop:bg-black/40"
+      className="m-auto w-[min(29rem,calc(100vw-2rem))] border-2 border-black bg-white text-black p-6 backdrop:bg-black/40"
       style={{ fontFamily: FONT }}
       onCancel={e => {
         e.preventDefault()
@@ -655,53 +673,73 @@ function ShareDialog({ open, word, strokeCount, frames, canvasRef, onClose: clos
       }}
     >
       <CloseButton onClick={onClose} />
-      <p className="text-4xl text-center mb-4">Share your thing</p>
-      <div className="grid grid-cols-2 gap-4">
-        <ShareOption label="Picture" file={files?.image} text={text} tilt="-rotate-2" />
-        <ShareOption label="Replay" file={files?.gif} text={text} tilt="rotate-2" />
+      <p className="text-5xl text-center mb-4">You got it!</p>
+      <GifPreview file={gif} />
+      {/* The numbers stand out; the words around them are small enough to keep it to one line. */}
+      <p className="text-2xl leading-tight text-center mt-5">
+        You drew the thing in <b className="text-4xl">{time}</b> and <b className="text-4xl">{strokeCount}</b>{' '}
+        brush stroke{strokeCount === 1 ? '' : 's'}
+      </p>
+      <div className="flex justify-center mt-5">
+        <PressButton
+          className="border-2 bg-white px-6 py-1 text-3xl min-w-28 shadow-[3px_3px_0_black] disabled:opacity-40 disabled:cursor-wait"
+          disabled={!gif}
+          onClick={() => shareFile(gif, text)}
+        >
+          Share
+        </PressButton>
       </div>
     </dialog>
   )
 }
 
-// A preview of `file` that shares it when tapped where the device can, or else downloads it.
-function ShareOption({ label, file, text, tilt }) {
+// Milliseconds as minutes:seconds, e.g. 83000 → "1:23".
+function formatDuration(ms) {
+  const seconds = Math.floor(ms / 1000)
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
+// The replay, tilted a touch like a photo dropped on a table, with a placeholder while it's made.
+// On a short screen it shrinks so the text and Share button below it still fit without scrolling.
+function GifPreview({ file }) {
   const url = useMemo(() => file && URL.createObjectURL(file), [file])
   useEffect(() => () => url && URL.revokeObjectURL(url), [url])
 
-  async function share() {
-    if (navigator.canShare?.({ files: [file] })) {
-      try {
-        // Some apps keep the text and link alongside the file; others drop them and send only the file.
-        await navigator.share({
-          files: [file],
-          title: 'Draw The Thing',
-          // The link goes in the text, as apps that take a separate url often drop the text.
-          text,
-        })
-      } catch (err) {
-        if (err.name !== 'AbortError') console.error(err)
-      }
-      return
-    }
-    const link = document.createElement('a')
-    link.href = url
-    link.download = file.name
-    link.click()
-  }
-
-  // The preview itself is the button. Tilted a touch, like a photo dropped on a table.
   return (
-      <PressButton
-        className={`${tilt} w-full flex items-center justify-center text-2xl disabled:cursor-wait shadow-[3px_4px_8px_rgb(0_0_0/0.25)]`}
-        style={{ aspectRatio: `${SHARE_WIDTH} / ${SHARE_HEIGHT}` }}
-        disabled={!file}
-        aria-label={`Share ${label.toLowerCase()}`}
-        onClick={share}
-      >
-        {url ? <img src={url} alt="" className="w-full h-full" /> : 'Making…'}
-      </PressButton>
+    <div
+      className="-rotate-1 mx-auto flex items-center justify-center text-2xl shadow-[3px_4px_8px_rgb(0_0_0/0.25)]"
+      style={{
+        aspectRatio: `${SHARE_WIDTH} / ${SHARE_HEIGHT}`,
+        width: `min(100%, (100dvh - 21rem) * ${SHARE_WIDTH / SHARE_HEIGHT})`,
+      }}
+    >
+      {url ? <img src={url} alt="Replay of your drawing" className="w-full h-full" /> : 'Making…'}
+    </div>
   )
+}
+
+// Shares `file` where the device can, or else downloads it.
+async function shareFile(file, text) {
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      // Some apps keep the text and link alongside the file; others drop them and send only the file.
+      await navigator.share({
+        files: [file],
+        title: 'Draw The Thing',
+        // The link goes in the text, as apps that take a separate url often drop the text.
+        text,
+      })
+    } catch (err) {
+      if (err.name !== 'AbortError') console.error(err)
+    }
+    return
+  }
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = file.name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 0)
 }
 
 function brushStrokes(n) {

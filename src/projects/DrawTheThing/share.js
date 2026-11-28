@@ -59,15 +59,6 @@ async function fontReady() {
   await document.fonts.load(`64px ${FONT}`)
 }
 
-// A PNG of the finished drawing with the word underneath.
-export async function shareImage(final, word) {
-  await fontReady()
-  const [canvas, ctx] = makeCanvas()
-  await drawFrame(ctx, final, word)
-  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
-  return new File([blob], 'draw-the-thing.png', { type: 'image/png' })
-}
-
 // A GIF stepping through every image in `frames` (strokes, undos and clears in order), holding on
 // the last one.
 export async function shareGif(frames, word) {
