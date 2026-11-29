@@ -245,14 +245,6 @@ async function newWord(request, env) {
   return Response.json({ token: await wordToken(pick.word, null, env), category: pick.category })
 }
 
-// Give up: hands back the word behind a token.
-async function revealWord(request, env) {
-  if (request.method !== 'POST') return new Response(null, { status: 405 })
-  const token = await readWordToken(request, env)
-  if (token === null) return new Response(null, { status: 400 })
-  return Response.json({ word: token.word })
-}
-
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 
 // How many players took each number of seconds, and each number of brush strokes, to draw the
@@ -267,21 +259,62 @@ async function dailyStats(day, env) {
 }
 
 // The drawing's replay (a list of strokes, 'u' for undo and 'c' for clear) as JSON to store, or
-// null if it's malformed or too big to keep.
+// null if it's malformed or too big to keep. It's drawn for friends who follow the share link, so
+// every stroke has to be exactly what the game sends: { m: 1 to draw or 0 to erase, c: colour as
+// #rrggbb, w: width, p: [x, y, ...] }, with nothing else kept.
 const MAX_REPLAY_CHARS = 1_500_000
+const MAX_REPLAY_STEPS = 2000
+const COLOUR = /^#[0-9a-f]{6}$/i
+// Points can stray off the 512px canvas while drawing, but not this far.
+const MAX_COORD = 5000
+
+function cleanStroke(op) {
+  if (op === null || typeof op !== 'object') return null
+  const { m, c, w, p } = op
+  if (m !== 0 && m !== 1) return null
+  if (typeof c !== 'string' || !COLOUR.test(c)) return null
+  if (typeof w !== 'number' || !(w >= 1 && w <= 100)) return null
+  if (!Array.isArray(p) || p.length % 2 !== 0) return null
+  if (!p.every(n => typeof n === 'number' && Math.abs(n) <= MAX_COORD)) return null
+  return { m, c, w, p }
+}
 
 function replayJson(replay) {
-  if (!Array.isArray(replay) || replay.length > 10000) return null
-  const ok = replay.every(op => op === 'u' || op === 'c' || (op && typeof op === 'object' && Array.isArray(op.p)))
-  if (!ok) return null
-  const json = JSON.stringify(replay)
+  if (!Array.isArray(replay) || replay.length > MAX_REPLAY_STEPS) return null
+  const steps = []
+  for (const op of replay) {
+    const step = op === 'u' || op === 'c' ? op : cleanStroke(op)
+    if (step === null) return null
+    steps.push(step)
+  }
+  const json = JSON.stringify(steps)
   return json.length <= MAX_REPLAY_CHARS ? json : null
 }
 
-// A finished daily attempt: records its time, brush strokes and drawing, then sends back
-// everyone's results along with the id for sharing it. Only taken with the proof of solving the
-// word that the winning score came with, once per attempt, and up to a day late (for a win that
-// lands just after midnight).
+// Keeps the daily attempt's clock and brush strokes, from the strokes sent to be scored: the first
+// one starts the clock, and each one counts until the word's solved. (A stroke is counted as it
+// arrives, so ones drawn while the winning score was on its way count too, as they do on the page.)
+function countStroke(token, at, env) {
+  return env.DB
+    .prepare(`INSERT INTO draw_the_thing_attempts (day, attempt, started_at, strokes) VALUES (?, ?, ?, 1)
+      ON CONFLICT (day, attempt) DO UPDATE SET strokes = strokes + 1 WHERE solved_at IS NULL`)
+    .bind(token.day, token.attempt, at)
+    .run()
+}
+
+// Stops the daily attempt's clock at `at`, when the winning stroke arrived, and its brush strokes
+// with it. Only the first win counts.
+function markSolved(token, at, env) {
+  return env.DB
+    .prepare('UPDATE draw_the_thing_attempts SET solved_at = ? WHERE day = ? AND attempt = ? AND solved_at IS NULL')
+    .bind(at, token.day, token.attempt)
+    .run()
+}
+
+// A finished daily attempt: records its drawing, with the time and brush strokes the worker kept
+// for it, then sends back everyone's results along with those and the id for sharing it. Only
+// taken with the proof of solving the word that the winning score came with, once per attempt, and
+// up to a day late (for a win that lands just after midnight).
 async function recordResult(request, env) {
   if (request.method !== 'POST') return new Response(null, { status: 405 })
   let body
@@ -294,24 +327,31 @@ async function recordResult(request, env) {
   if (proof === null) return new Response(null, { status: 403 })
   const late = daysSinceStart(nzDate()) - daysSinceStart(proof.day)
   if (late < 0 || late > 1) return new Response(null, { status: 410 })
-  const { seconds, strokes } = body
-  const valid = (n, min, max) => Number.isInteger(n) && n >= min && n <= max
-  if (!valid(seconds, 0, 2 * 86400) || !valid(strokes, 1, 10000)) return new Response(null, { status: 400 })
 
-  // Sending it again (after a refresh, say) changes nothing, but still gets the same share id back.
-  // A result recorded before drawings could be shared gets its share id and replay now.
+  // The time and brush strokes come from the attempt as the worker kept it (see countStroke), not
+  // from the page. Sending it again (after a refresh, say) changes nothing, but still gets the same
+  // result and share id back. A result recorded before drawings could be shared gets its share id
+  // and replay now.
   const share = crypto.randomUUID()
   const replay = replayJson(body.replay)
-  const [, , row] = await env.DB.batch([
+  const [, , rows] = await env.DB.batch([
     env.DB
-      .prepare('INSERT OR IGNORE INTO draw_the_thing_results (day, attempt, seconds, strokes, created_at, share_id, replay) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(proof.day, proof.attempt, seconds, strokes, Date.now(), share, replay),
+      .prepare(`INSERT OR IGNORE INTO draw_the_thing_results (day, attempt, seconds, strokes, created_at, share_id, replay)
+        SELECT day, attempt, (solved_at - started_at) / 1000, strokes, ?, ?, ?
+        FROM draw_the_thing_attempts WHERE day = ? AND attempt = ? AND solved_at IS NOT NULL`)
+      .bind(Date.now(), share, replay, proof.day, proof.attempt),
     env.DB
       .prepare('UPDATE draw_the_thing_results SET share_id = ?, replay = ? WHERE day = ? AND attempt = ? AND share_id IS NULL')
       .bind(share, replay, proof.day, proof.attempt),
-    env.DB.prepare('SELECT share_id FROM draw_the_thing_results WHERE day = ? AND attempt = ?').bind(proof.day, proof.attempt),
+    env.DB
+      .prepare('SELECT seconds, strokes, share_id FROM draw_the_thing_results WHERE day = ? AND attempt = ?')
+      .bind(proof.day, proof.attempt),
   ])
-  return Response.json({ ...(await dailyStats(proof.day, env)), share: row.results[0].share_id })
+  // No result and no kept attempt to make one from (its strokes couldn't be counted).
+  const row = rows.results[0]
+  if (!row) return new Response(null, { status: 409 })
+  const recorded = { seconds: row.seconds, strokes: row.strokes }
+  return Response.json({ ...(await dailyStats(proof.day, env)), recorded, share: row.share_id })
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
@@ -342,7 +382,8 @@ async function friend(request, env) {
     day: row.day,
     seconds: row.seconds,
     strokes: row.strokes,
-    past: row.day < nzDate(),
+    // Not past for a player whose proof is for the same day (solved just after midnight).
+    past: !unlocked && row.day < nzDate(),
     mine: unlocked && proof.attempt === row.attempt,
     locked: !unlocked,
     replay: unlocked && row.replay ? JSON.parse(row.replay) : null,
@@ -367,6 +408,12 @@ async function drawTheThing(request, env) {
   const image = await readDrawing(request)
   if (image instanceof Response) return image
 
+  // A daily word's stroke is counted (and starts the clock) as it arrives, alongside the scoring.
+  // If counting fails the stroke still gets its score, though the result may not be recordable.
+  const arrived = Date.now()
+  const isDaily = token.day !== null
+  const counted = isDaily ? countStroke(token, arrived, env).catch(err => console.error('Counting stroke failed', err)) : null
+
   const answers = await askJev(env, image, {
     closeness: {
       type: 'score',
@@ -374,12 +421,15 @@ async function drawTheThing(request, env) {
       criteria: closenessLevels(word),
     },
   })
+  await counted
   if (!answers) return new Response(null, { status: 502 })
 
   const score = (answers.closeness.score - MIDDLE_LEVEL) / MIDDLE_LEVEL
   const pattern = patternFor(word, score)
-  // Solving a daily word comes with proof of it, needed to have the result counted.
-  const solved = token.day !== null && pattern !== null && !pattern.includes('_')
+  // Solving a daily word stops its clock and comes with proof of it, needed to have the result
+  // recorded.
+  const solved = isDaily && pattern !== null && !pattern.includes('_')
+  if (solved) await markSolved(token, arrived, env).catch(err => console.error('Marking solved failed', err))
   const proof = solved ? await seal({ kind: 'solved', day: token.day, attempt: token.attempt }, env) : null
   return Response.json({ score, pattern, proof })
 }
@@ -394,7 +444,6 @@ export default {
     if (pathname === '/api/draw-the-thing/result') return recordResult(request, env)
     if (pathname === '/api/draw-the-thing/stats') return stats(request, env)
     if (pathname === '/api/draw-the-thing/friend') return friend(request, env)
-    if (pathname === '/api/draw-the-thing/reveal') return revealWord(request, env)
     return env.ASSETS.fetch(request)
   },
 }

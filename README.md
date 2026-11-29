@@ -18,7 +18,7 @@ src/
     RateThatHog/
 worker/                          Cloudflare Worker: /api/* for the Just For Fun projects, static assets otherwise
   daily-words.json               Draw The Thing's daily words, in order from FIRST_DAY in index.js (edit by hand)
-migrations/                      D1 tables (Draw The Thing's daily results and shared drawings)
+migrations/                      D1 tables (Draw The Thing's daily attempts, results and shared drawings)
 vite-plugins/                    build-time PDF thumbnails for /Slides
 scripts/word-list/               builds worker/words.json (Draw The Thing's bonus words)
 ```

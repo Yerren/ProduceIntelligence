@@ -68,30 +68,23 @@ function blanks(pattern) {
   return pattern.split('_').length - 1
 }
 
-async function revealWord(wordToken) {
-  const res = await fetch('/api/draw-the-thing/reveal', { method: 'POST', headers: { 'X-Word-Token': wordToken } })
-  if (!res.ok) {
-    if (noDevWorker(res) && wordToken === DEV_WORD.token) return DEV_WORD.word
-    throw new Error(`reveal failed: ${res.status}`)
-  }
-  return (await res.json()).word
-}
-
 function rateDrawing(dataUrl, wordToken) {
   return postDrawing('/api/draw-the-thing', dataUrl, { 'X-Word-Token': wordToken })
 }
 
-// Records a solved daily word's time, brush strokes and drawing (its replay), with the proof of
-// solving it that came with the winning score. Gets back everyone's results for the day, plus
-// `share`: the id that links friends to this drawing.
+// Records a solved daily word's drawing (its replay), with the proof of solving it that came with
+// the winning score. The worker times the attempt and counts its brush strokes itself, from the
+// strokes sent to it for scoring. Gets back everyone's results for the day, `recorded`: the { seconds,
+// strokes } it recorded, and `share`: the id that links friends to this drawing. `seconds` and
+// `strokes` here only stand in for the worker's on the dev server.
 async function submitResult(proof, seconds, strokes, replay) {
   const res = await fetch('/api/draw-the-thing/result', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ proof, seconds, strokes, replay }),
+    body: JSON.stringify({ proof, replay }),
   })
   if (!res.ok) {
-    if (noDevWorker(res)) return { ...devStats(seconds, strokes), share: DEV_SHARE }
+    if (noDevWorker(res)) return { ...devStats(seconds, strokes), recorded: { seconds, strokes }, share: DEV_SHARE }
     throw new Error(`result failed: ${res.status}`)
   }
   return await res.json()
@@ -125,7 +118,8 @@ function unpackPath(op) {
   return { drawMode: op.m === 1, strokeColor: op.c, strokeWidth: op.w, paths }
 }
 
-// The strokes on the canvas after each step of a replay.
+// The strokes on the canvas after each step of a replay. Each stroke is the same object in every
+// list it's in, and the lists only ever grow or shrink at the end.
 function replayStates(replay) {
   let paths = []
   return replay.map(op => {
@@ -243,7 +237,7 @@ function DrawTheThing() {
   // holds the same count for code that runs after an await.
   const [strokeCount, setStrokeCount] = useState(0)
   const strokeTotal = useRef(0)
-  // When the first brush stroke for this word went down and when it was guessed or given up (null
+  // When the first brush stroke for this word went down and when it was guessed (null
   // before each), and how long it took, in milliseconds.
   const startTime = useRef(null)
   const endTime = useRef(null)
@@ -262,6 +256,8 @@ function DrawTheThing() {
   // Everyone's results for today's word, once solved, and the id for linking friends to this drawing.
   const [stats, setStats] = useState(null)
   const [shareId, setShareId] = useState(null)
+  // Whether recording the result (or failing that, fetching everyone's) has finished, either way.
+  const [resultSettled, setResultSettled] = useState(false)
   // The drawing as a replay (see packPath), recorded for sharing.
   const ops = useRef([])
   // The share id from a friend's link, and what's come back for it (see fetchFriend). The teaser
@@ -281,7 +277,6 @@ function DrawTheThing() {
   // The blanked-out word with the most letters showing so far, or null until a score has been high
   // enough for the worker to give away its length.
   const [pattern, setPattern] = useState(null)
-  const [gaveUp, setGaveUp] = useState(false)
   const [confirmingClear, setConfirmingClear] = useState(false)
   // How to play shows by itself on the first visit only; the (?) button brings it back.
   const [helpOpen, setHelpOpen] = useState(() => {
@@ -291,7 +286,6 @@ function DrawTheThing() {
       return true
     }
   })
-  const [confirmingGiveUp, setConfirmingGiveUp] = useState(false)
   const [sharing, setSharing] = useState(false)
   const [graphOpen, setGraphOpen] = useState(false)
   const screen = useRef(null)
@@ -321,7 +315,6 @@ function DrawTheThing() {
     // Scores still pending at the refresh are never coming.
     setGraph((saved.graph ?? []).filter(id => id in savedScores))
     setPattern(saved.pattern ?? null)
-    setGaveUp(Boolean(saved.gaveUp))
     strokeTotal.current = saved.strokeCount ?? 0
     setStrokeCount(strokeTotal.current)
     startTime.current = saved.startTime ?? null
@@ -340,7 +333,7 @@ function DrawTheThing() {
     ops.current = saved.ops ?? (saved.paths ?? []).map(packPath)
     setShareId(saved.share ?? null)
     setBonusUsed(saved.bonusUsed ?? 0)
-    const solved = !saved.gaveUp && saved.pattern != null && blanks(saved.pattern) === 0
+    const solved = saved.pattern != null && blanks(saved.pattern) === 0
     if (solved) reportResult(day, Math.floor(ms / 1000), strokeTotal.current)
     return solved
   }
@@ -371,7 +364,6 @@ function DrawTheThing() {
     const fixed = {
       day: today.day,
       pattern,
-      gaveUp,
       strokeCount,
       startTime: startTime.current,
       endTime: endTime.current,
@@ -389,7 +381,7 @@ function DrawTheThing() {
     Promise.all(pending).then(([{ token }, paths, shots]) => {
       if (seq === saveSeq.current) writeSaved({ ...fixed, token, paths, frames: shots })
     }, err => console.error(err))
-  }, [mode, today, pattern, gaveUp, strokeCount, graph, scores, shareId, bonusUsed, saveTick])
+  }, [mode, today, pattern, strokeCount, graph, scores, shareId, bonusUsed, saveTick])
 
   // Every stroke is submitted as soon as it's drawn.
   async function handleStroke(path) {
@@ -433,16 +425,25 @@ function DrawTheThing() {
     loadFriend(proof.current, true, true)
   }
 
-  // Records the solved daily word's result if it hasn't been yet, and shows everyone's.
+  // Records the solved daily word's result if it hasn't been yet, and shows everyone's. Either way
+  // it settles, which lets the Share button go (with a link to the game if there's no share id).
   async function reportResult(day, seconds, strokeCount) {
     try {
       // Dev has no proof to record with, but stands in for the reply all the same.
       if ((proof.current || import.meta.env.DEV) && !submitted.current) {
         const result = await submitResult(proof.current, seconds, strokeCount, ops.current)
+        // The worker's own time and brush strokes are the ones on the charts, so they replace the
+        // page's (which can be a second or so out). The start time moves to match, so a refresh
+        // works out the same time again.
+        if (endTime.current !== null) startTime.current = endTime.current - result.recorded.seconds * 1000
+        setDuration(result.recorded.seconds * 1000)
+        strokeTotal.current = result.recorded.strokes
+        setStrokeCount(result.recorded.strokes)
         setStats(result)
         setShareId(result.share)
         submitted.current = true
         setSaveTick(t => t + 1)
+        setResultSettled(true)
         return
       }
     } catch (err) {
@@ -452,6 +453,8 @@ function DrawTheThing() {
       setStats(await fetchStats(day, seconds, strokeCount))
     } catch (err) {
       console.error(err)
+    } finally {
+      setResultSettled(true)
     }
   }
 
@@ -461,7 +464,8 @@ function DrawTheThing() {
     started.current = true
     const next = fetchDaily().then(info => {
       const saved = readSaved()
-      return saved?.day === info.day ? { ...info, token: saved.token, saved } : info
+      // (A save from back when giving up was possible, and it was given up on, starts over.)
+      return saved?.day === info.day && !saved.gaveUp ? { ...info, token: saved.token, saved } : info
     })
     word.current = next
     next.then(({ category, day, nextAt, saved }) => {
@@ -511,6 +515,11 @@ function DrawTheThing() {
 
   // Moves on to another bonus word, up to BONUS_LIMIT a day.
   function bonusWord() {
+    // Past midnight (with the page asleep through it, say), the new daily word comes first.
+    if (now() >= today.nextAt) {
+      location.reload()
+      return
+    }
     if (bonusUsed >= BONUS_LIMIT) {
       setCapOpen(true)
       return
@@ -526,7 +535,6 @@ function DrawTheThing() {
     pickWord()
     setCategory(null)
     setPattern(null)
-    setGaveUp(false)
     clear()
     frames.current = []
     ops.current = []
@@ -540,42 +548,25 @@ function DrawTheThing() {
     proof.current = null
   }
 
-  // Dev only: fills in the whole word as if it had been guessed, to get straight to the win.
-  async function fakeWin() {
-    const current = word.current
-    try {
-      const answer = await revealWord((await current).token)
-      if (word.current !== current) return
-      setPattern(answer)
-      finish(null)
-    } catch (err) {
-      console.error(err)
-    }
+  // Dev only: fills in a word as if it had been guessed, to get straight to the win. The worker
+  // never gives the real word away, so it's always the placeholder.
+  function fakeWin() {
+    setPattern(DEV_WORD.word)
+    finish(null)
   }
 
-  // Fills in the whole word, which ends the attempt.
-  async function giveUp() {
-    const current = word.current
-    try {
-      const answer = await revealWord((await current).token)
-      if (word.current !== current) return
-      endTime.current ??= Date.now()
-      setPattern(answer)
-      setGaveUp(true)
-    } catch (err) {
-      console.error(err)
-    }
-  }
+  const won = pattern !== null && blanks(pattern) === 0
 
-  const won = !gaveUp && pattern !== null && blanks(pattern) === 0
-  const done = won || gaveUp
-
-  // Once today's word is done, the page moves on to the next one at midnight.
+  // At midnight the page moves on to the next daily word, once today's is solved, and on bonus
+  // words too (a bonus word part way through is lost). A daily word solved after midnight
+  // stays up instead, so its result can be recorded and shared; the next visit gets the new word.
   useEffect(() => {
-    if (today === null || mode !== 'daily' || !done) return
-    const timer = setTimeout(() => location.reload(), Math.max(0, today.nextAt - Date.now()))
+    if (today === null || (mode === 'daily' && !won)) return
+    const delay = today.nextAt - now()
+    if (mode === 'daily' && delay <= 0) return
+    const timer = setTimeout(() => location.reload(), Math.max(0, delay))
     return () => clearTimeout(timer)
-  }, [today, mode, done])
+  }, [today, mode, won])
 
   function setEraser(on) {
     canvasRef.current.eraseMode(on)
@@ -641,13 +632,13 @@ function DrawTheThing() {
             {category && `Category: ${category}`}
           </p>
           <AnswerSlots pattern={pattern} loaded={category !== null} />
-          {/* Giving up asks first; once the word is out, the same link moves on to a bonus word. */}
+          {/* Once the word's guessed, a link moves on to a bonus word. */}
           <p className="h-6 text-2xl leading-none">
-            {won ? `You got it in ${brushStrokes(strokeCount)}! ` : gaveUp ? 'You gave up. ' : ''}
-            {category !== null && (
-              <button type="button" className="underline cursor-pointer" onClick={done ? bonusWord : () => setConfirmingGiveUp(true)}>
-                {done ? 'Bonus words' : 'Give up'}
-              </button>
+            {won && (
+              <>
+                {`You got it in ${brushStrokes(strokeCount)}! `}
+                <button type="button" className="underline cursor-pointer" onClick={bonusWord}>Bonus words</button>
+              </>
             )}
           </p>
         </div>
@@ -666,8 +657,8 @@ function DrawTheThing() {
             <div className="flex flex-col gap-2" style={{ width: CANVAS_SIZE }}>
               <div className="relative">
                 {/* No drawing until the word has loaded (and any saved drawing is back), and once
-                    it's guessed or given up the drawing is final. */}
-                <DrawingCanvas ref={canvasRef} erasing={erasing} readOnly={done || category === null} onStroke={handleStroke} />
+                    it's guessed the drawing is final. */}
+                <DrawingCanvas ref={canvasRef} erasing={erasing} readOnly={won || category === null} onStroke={handleStroke} />
                 {won && (
                   <PressButton
                     className="absolute bottom-4 left-1/2 -translate-x-1/2 border-2 bg-white px-6 py-2 text-4xl shadow-[4px_4px_0_black]"
@@ -677,7 +668,7 @@ function DrawTheThing() {
                   </PressButton>
                 )}
               </div>
-              <fieldset disabled={done} className="flex gap-2 disabled:opacity-40">
+              <fieldset disabled={won} className="flex gap-2 disabled:opacity-40">
                 <ToolButton label="Pencil" active={!erasing} onClick={() => setEraser(false)}>
                   <img src={pencilUrl} alt="" draggable={false} className="size-14 [@media(hover:hover)_and_(pointer:fine)]:size-7" />
                 </ToolButton>
@@ -775,6 +766,7 @@ function DrawTheThing() {
         daily={mode === 'daily'}
         stats={stats}
         shareId={shareId}
+        resultSettled={resultSettled}
         friend={mode === 'daily' && friend && !friend.locked && !friend.past ? friend : null}
         onDevStats={kind => setStats(devStats(Math.floor(duration / 1000), strokeCount, kind))}
         nextAt={today?.nextAt}
@@ -788,16 +780,6 @@ function DrawTheThing() {
         message="You've drawn a lot of things today, come back tomorrow to draw some more"
         nextAt={today?.nextAt}
         onClose={() => setCapOpen(false)}
-      />
-      <ConfirmDialog
-        open={confirmingGiveUp}
-        message="Give up on this word?"
-        confirmLabel="Give up"
-        onConfirm={() => {
-          setConfirmingGiveUp(false)
-          giveUp()
-        }}
-        onCancel={() => setConfirmingGiveUp(false)}
       />
       <ConfirmDialog
         open={confirmingClear}
@@ -998,7 +980,7 @@ function ConfirmDialog({ open, message, confirmLabel, onConfirm, onCancel }) {
 // and `friend` below for what the friend who follows it sees); for a bonus word, one to the game.
 // With a friend's drawing unlocked (`friend`, see fetchFriend), it goes side by side with the
 // player's, and both are marked on the histograms.
-function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId, friend, onDevStats, nextAt, frames, canvasRef, onClose: close }) {
+function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId, resultSettled, friend, onDevStats, nextAt, frames, canvasRef, onClose: close }) {
   const ref = useRef(null)
   const [gif, setGif] = useState(null)
   const [copied, setCopied] = useState(false)
@@ -1119,10 +1101,11 @@ function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId,
           >
             {copied ? 'Copied to clipboard' : ''}
           </p>
-          {/* The daily link waits for the result to be recorded, which gives it its share id. */}
+          {/* The daily link waits for the result to be recorded, which gives it its share id (or for
+              that to fail, when it goes to the game instead). */}
           <PressButton
             className="flex flex-col items-center border-2 bg-white px-6 pt-1 pb-1.5 min-w-28 shadow-[3px_3px_0_black] disabled:opacity-40 disabled:cursor-wait"
-            disabled={daily && stats === null}
+            disabled={daily && !resultSettled}
             onClick={share}
           >
             <span className="text-3xl leading-tight">Share</span>
@@ -1371,8 +1354,20 @@ function GifPreview({ file, reserve, alt = 'Replay of your drawing', friend = fa
   )
 }
 
-// A friend's drawing as an animation like the player's own, made from its replay: each step is
-// drawn on a hidden canvas and captured, the same as the player's frames were as they drew.
+// At most this many frames are made from a friend's replay, spread evenly through it, so a very
+// long drawing still turns into an animation quickly.
+const MAX_REPLAY_FRAMES = 120
+
+// Which steps of an `n`-step replay become frames: all of them, or MAX_REPLAY_FRAMES spread out
+// from the first to the last.
+function frameSteps(n) {
+  if (n <= MAX_REPLAY_FRAMES) return Array.from({ length: n }, (_, i) => i)
+  return [...new Set(Array.from({ length: MAX_REPLAY_FRAMES }, (_, i) => Math.round((i * (n - 1)) / (MAX_REPLAY_FRAMES - 1))))]
+}
+
+// A friend's drawing as an animation like the player's own, made from its replay: steps are drawn
+// on a hidden canvas and captured, the same as the player's frames were as they drew. Strokes
+// added since the last frame are drawn on top; only an undo or clear in between redraws it all.
 function FriendReplay({ replay, word }) {
   const canvas = useRef(null)
   const [file, setFile] = useState(null)
@@ -1380,14 +1375,25 @@ function FriendReplay({ replay, word }) {
   useEffect(() => {
     let cancelled = false
     ;(async () => {
+      const states = replayStates(replay ?? [])
       const shots = []
-      for (const paths of replayStates(replay ?? [])) {
+      // The strokes on the hidden canvas.
+      let shown = []
+      for (const step of frameSteps(states.length)) {
+        const paths = states[step]
         if (paths.length === 0) {
           shots.push(null)
           continue
         }
-        canvas.current.resetCanvas()
-        canvas.current.loadPaths(paths)
+        // As the lists only change at the end, sharing the last shown stroke means sharing them all.
+        const grown = shown.length <= paths.length && (shown.length === 0 || paths[shown.length - 1] === shown.at(-1))
+        if (grown) {
+          canvas.current.loadPaths(paths.slice(shown.length))
+        } else {
+          canvas.current.resetCanvas()
+          canvas.current.loadPaths(paths)
+        }
+        shown = paths
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
         if (cancelled) return
         shots.push(await canvas.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE }))
