@@ -65,12 +65,16 @@ export async function shareGif(frames, word) {
   await fontReady()
   const [, ctx] = makeCanvas()
   const gif = GIFEncoder()
+  // Every frame is the same few colours (the frame, black, white and the greys between), so one
+  // palette taken from the finished drawing does for all of them, and is only worked out once.
+  await drawFrame(ctx, frames.at(-1) ?? null, word)
+  const palette = quantize(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, 16)
   for (const [i, src] of frames.entries()) {
     await drawFrame(ctx, src, word)
     const { data } = ctx.getImageData(0, 0, WIDTH, HEIGHT)
-    const palette = quantize(data, 16)
+    // The first frame's palette becomes the whole GIF's.
     gif.writeFrame(applyPalette(data, palette), WIDTH, HEIGHT, {
-      palette,
+      palette: i === 0 ? palette : undefined,
       delay: i === frames.length - 1 ? HOLD_MS : FRAME_MS,
     })
   }

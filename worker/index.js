@@ -266,9 +266,22 @@ async function dailyStats(day, env) {
   return { seconds: pairs(seconds), strokes: pairs(strokes) }
 }
 
-// A finished daily attempt: records its time and brush strokes, then sends back everyone's.
-// Only taken with the proof of solving the word that the winning score came with, once per
-// attempt, and up to a day late (for a win that lands just after midnight).
+// The drawing's replay (a list of strokes, 'u' for undo and 'c' for clear) as JSON to store, or
+// null if it's malformed or too big to keep.
+const MAX_REPLAY_CHARS = 1_500_000
+
+function replayJson(replay) {
+  if (!Array.isArray(replay) || replay.length > 10000) return null
+  const ok = replay.every(op => op === 'u' || op === 'c' || (op && typeof op === 'object' && Array.isArray(op.p)))
+  if (!ok) return null
+  const json = JSON.stringify(replay)
+  return json.length <= MAX_REPLAY_CHARS ? json : null
+}
+
+// A finished daily attempt: records its time, brush strokes and drawing, then sends back
+// everyone's results along with the id for sharing it. Only taken with the proof of solving the
+// word that the winning score came with, once per attempt, and up to a day late (for a win that
+// lands just after midnight).
 async function recordResult(request, env) {
   if (request.method !== 'POST') return new Response(null, { status: 405 })
   let body
@@ -285,11 +298,55 @@ async function recordResult(request, env) {
   const valid = (n, min, max) => Number.isInteger(n) && n >= min && n <= max
   if (!valid(seconds, 0, 2 * 86400) || !valid(strokes, 1, 10000)) return new Response(null, { status: 400 })
 
-  await env.DB
-    .prepare('INSERT OR IGNORE INTO draw_the_thing_results (day, attempt, seconds, strokes, created_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(proof.day, proof.attempt, seconds, strokes, Date.now())
-    .run()
-  return Response.json(await dailyStats(proof.day, env))
+  // Sending it again (after a refresh, say) changes nothing, but still gets the same share id back.
+  // A result recorded before drawings could be shared gets its share id and replay now.
+  const share = crypto.randomUUID()
+  const replay = replayJson(body.replay)
+  const [, , row] = await env.DB.batch([
+    env.DB
+      .prepare('INSERT OR IGNORE INTO draw_the_thing_results (day, attempt, seconds, strokes, created_at, share_id, replay) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(proof.day, proof.attempt, seconds, strokes, Date.now(), share, replay),
+    env.DB
+      .prepare('UPDATE draw_the_thing_results SET share_id = ?, replay = ? WHERE day = ? AND attempt = ? AND share_id IS NULL')
+      .bind(share, replay, proof.day, proof.attempt),
+    env.DB.prepare('SELECT share_id FROM draw_the_thing_results WHERE day = ? AND attempt = ?').bind(proof.day, proof.attempt),
+  ])
+  return Response.json({ ...(await dailyStats(proof.day, env)), share: row.results[0].share_id })
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+// A shared drawing, for the friend who followed the link. Its time and brush strokes are no
+// spoiler, but the drawing is only handed over with proof of having solved the same day's word.
+// `mine` says it's the player's own; `past` that it was for an earlier day's word, too late to
+// compare.
+async function friend(request, env) {
+  if (request.method !== 'POST') return new Response(null, { status: 405 })
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return new Response(null, { status: 400 })
+  }
+  const share = String(body?.share ?? '')
+  if (!UUID.test(share)) return new Response(null, { status: 404 })
+  const row = await env.DB
+    .prepare('SELECT day, attempt, seconds, strokes, replay FROM draw_the_thing_results WHERE share_id = ?')
+    .bind(share)
+    .first()
+  if (!row) return new Response(null, { status: 404 })
+
+  const proof = body.proof ? await unseal(String(body.proof), 'solved', env) : null
+  const unlocked = proof !== null && proof.day === row.day
+  return Response.json({
+    day: row.day,
+    seconds: row.seconds,
+    strokes: row.strokes,
+    past: row.day < nzDate(),
+    mine: unlocked && proof.attempt === row.attempt,
+    locked: !unlocked,
+    replay: unlocked && row.replay ? JSON.parse(row.replay) : null,
+  })
 }
 
 // Everyone's results for ?day=YYYY-MM-DD.
@@ -336,6 +393,7 @@ export default {
     if (pathname === '/api/draw-the-thing/new-word') return newWord(request, env)
     if (pathname === '/api/draw-the-thing/result') return recordResult(request, env)
     if (pathname === '/api/draw-the-thing/stats') return stats(request, env)
+    if (pathname === '/api/draw-the-thing/friend') return friend(request, env)
     if (pathname === '/api/draw-the-thing/reveal') return revealWord(request, env)
     return env.ASSETS.fetch(request)
   },
