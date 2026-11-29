@@ -36,8 +36,8 @@ function formatScore(score) {
 // The worker picks the word and only hands back an encrypted token for it, plus its category. Even
 // the word's length stays hidden until a score is close enough.
 
-// Today's word (the same for everyone, changing over at midnight New Zealand time), with its date
-// and when the next one comes up.
+// Today's word (the same for everyone, changing over at midnight New Zealand time), with its date,
+// when the next one comes up (`nextAt`) and when it's too late to record a result for it (`lateAt`).
 async function fetchDaily() {
   const res = await fetch('/api/draw-the-thing/daily', { method: 'POST' })
   if (!res.ok) {
@@ -163,7 +163,8 @@ async function fetchStats(day, seconds, strokes) {
 function devDaily() {
   const now = new Date()
   const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-')
-  return { token: DEV_WORD.token, category: DEV_WORD.category, day, nextAt: new Date(now).setHours(24, 0, 0, 0) }
+  const nextAt = new Date(now).setHours(24, 0, 0, 0)
+  return { token: DEV_WORD.token, category: DEV_WORD.category, day, nextAt, lateAt: new Date(nextAt).setHours(24, 0, 0, 0) }
 }
 
 // Dev: made-up results of everyone else, plus the player's own. `kind` picks how many: 'crowd'
@@ -244,8 +245,12 @@ function DrawTheThing() {
   const [duration, setDuration] = useState(0)
   // 'daily' for today's word, 'bonus' for the extra words once it's done.
   const [mode, setMode] = useState('daily')
-  // Today's { day, nextAt } once loaded.
+  // Today's { day, nextAt, lateAt } once loaded.
   const [today, setToday] = useState(null)
+  // Asking whether to move on to the new daily word, once midnight's passed with today's unsolved,
+  // and whether the player chose to keep going with this one instead.
+  const [rolloverOpen, setRolloverOpen] = useState(false)
+  const keptGoing = useRef(false)
   // Bonus words started today, up to BONUS_LIMIT.
   const [bonusUsed, setBonusUsed] = useState(0)
   const [capOpen, setCapOpen] = useState(false)
@@ -468,10 +473,10 @@ function DrawTheThing() {
       return saved?.day === info.day && !saved.gaveUp ? { ...info, token: saved.token, saved } : info
     })
     word.current = next
-    next.then(({ category, day, nextAt, saved }) => {
+    next.then(({ category, day, nextAt, lateAt, saved }) => {
       if (word.current !== next) return
       setCategory(category)
-      setToday({ day, nextAt })
+      setToday({ day, nextAt, lateAt })
       const solved = saved ? restore(saved, day) : false
       loadFriend(solved ? saved.proof : null, solved, false)
     }, err => console.error(err))
@@ -560,12 +565,34 @@ function DrawTheThing() {
   // At midnight the page moves on to the next daily word, once today's is solved, and on bonus
   // words too (a bonus word part way through is lost). A daily word solved after midnight
   // stays up instead, so its result can be recorded and shared; the next visit gets the new word.
+  // One still unsolved at midnight asks whether to move on or keep going, as it can still be
+  // recorded until the midnight after (`lateAt`), when the page moves on regardless. Timers don't
+  // fire reliably while a laptop sleeps or a phone has the page in the background, so it checks
+  // again whenever the page comes back into view.
   useEffect(() => {
-    if (today === null || (mode === 'daily' && !won)) return
-    const delay = today.nextAt - now()
-    if (mode === 'daily' && delay <= 0) return
-    const timer = setTimeout(() => location.reload(), Math.max(0, delay))
-    return () => clearTimeout(timer)
+    if (today === null) return
+    const unsolvedDaily = mode === 'daily' && !won
+    // Fixed now rather than at each check, so a daily word solved after midnight stays up.
+    const moveOnAtMidnight = mode !== 'daily' || (won && now() < today.nextAt)
+    function check() {
+      const t = now()
+      if (unsolvedDaily) {
+        if (t >= today.lateAt) location.reload()
+        else if (t >= today.nextAt && !keptGoing.current) setRolloverOpen(true)
+      } else if (moveOnAtMidnight && t >= today.nextAt) {
+        location.reload()
+      }
+    }
+    check()
+    const timers = [today.nextAt, ...(unsolvedDaily ? [today.lateAt] : [])]
+      .filter(at => at > now())
+      .map(at => setTimeout(check, at - now()))
+    const onVisible = () => document.visibilityState === 'visible' && check()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      timers.forEach(clearTimeout)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [today, mode, won])
 
   function setEraser(on) {
@@ -791,6 +818,18 @@ function DrawTheThing() {
         }}
         onCancel={() => setConfirmingClear(false)}
       />
+      {/* Keeping going is the safe choice, so it's the one Escape and the backdrop pick. */}
+      <ConfirmDialog
+        open={rolloverOpen}
+        message="A new thing is up! Start today's, or keep going with this one?"
+        confirmLabel="Start today's"
+        cancelLabel="Keep going"
+        onConfirm={() => location.reload()}
+        onCancel={() => {
+          keptGoing.current = true
+          setRolloverOpen(false)
+        }}
+      />
     </div>
   )
 }
@@ -941,7 +980,7 @@ function ToolButton({ label, active, onClick, children }) {
 
 // An "are you sure" popup. A native modal <dialog> handles focus, Escape and blocking the page for
 // both mouse and touch; tapping the backdrop cancels too.
-function ConfirmDialog({ open, message, confirmLabel, onConfirm, onCancel }) {
+function ConfirmDialog({ open, message, confirmLabel, cancelLabel = 'Cancel', onConfirm, onCancel }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -966,7 +1005,7 @@ function ConfirmDialog({ open, message, confirmLabel, onConfirm, onCancel }) {
     >
       <p className="text-4xl text-center mb-6">{message}</p>
       <div className="flex gap-4 justify-center">
-        <PressButton className="border-2 px-4 py-1 text-3xl min-w-28" autoFocus onClick={onCancel}>Cancel</PressButton>
+        <PressButton className="border-2 px-4 py-1 text-3xl min-w-28" autoFocus onClick={onCancel}>{cancelLabel}</PressButton>
         <PressButton className="border-2 border-red-600 bg-red-500/20 px-4 py-1 text-3xl min-w-28" onClick={onConfirm}>{confirmLabel}</PressButton>
       </div>
     </dialog>

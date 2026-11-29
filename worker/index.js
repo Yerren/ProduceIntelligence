@@ -129,8 +129,35 @@ async function unseal(token, kind, env) {
 
 // A word token: the word, the date it's the daily word for (null for a bonus word), and an id for
 // this attempt at it, so each attempt can only be counted in the daily results once.
-function wordToken(word, day, env) {
-  return seal({ kind: 'word', word, day, attempt: crypto.randomUUID() }, env)
+function wordToken(word, day, attempt, env) {
+  return seal({ kind: 'word', word, day, attempt }, env)
+}
+
+// Each player keeps one id for good, in a cookie only the worker can read, so their daily attempt
+// is the same one however often they ask for the word: a refresh or a cleared page carries on with
+// it, and a second go at a word they've solved records nothing new.
+const PLAYER_COOKIE = 'dtt_player'
+// Browsers cap cookie lifetimes at 400 days. It's set again on every visit, so it only runs out
+// after that long away.
+const PLAYER_MAX_AGE = 400 * 24 * 60 * 60
+
+// The player's id from their cookie, or null for a missing or tampered one.
+async function readPlayer(request, env) {
+  const prefix = `${PLAYER_COOKIE}=`
+  const value = (request.headers.get('Cookie') ?? '').split(/;\s*/).find(c => c.startsWith(prefix))?.slice(prefix.length)
+  return value ? (await unseal(value, 'player', env))?.id ?? null : null
+}
+
+async function playerCookie(id, env) {
+  const value = await seal({ kind: 'player', id }, env)
+  return `${PLAYER_COOKIE}=${value}; Path=/api/draw-the-thing; Max-Age=${PLAYER_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`
+}
+
+// The player's attempt id for `day`: the same every time, but not the same from one day to the
+// next, so the stored results can't be linked into one player's history.
+async function dailyAttempt(player, day) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${player}:${day}`))
+  return [...new Uint8Array(hash).slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
 const readWordToken = (request, env) => unseal(request.headers.get('X-Word-Token') ?? '', 'word', env)
@@ -226,13 +253,20 @@ function patternFor(word, score) {
   return score < LENGTH_FROM ? null : blankedOut(word, lettersRevealed(word, score))
 }
 
-// Today's word, as a token, with its category (the only hint shown from the start), its date and
-// when the next one comes up.
+// Today's word, as a token for the player's attempt at it, with its category (the only hint shown
+// from the start), its date, when the next one comes up (`nextAt`) and when it's too late to record
+// a result for it (`lateAt`, the midnight after that).
 async function daily(request, env) {
   if (request.method !== 'POST') return new Response(null, { status: 405 })
   const day = nzDate()
   const { word, category } = dailyWord(day)
-  return Response.json({ token: await wordToken(word, day, env), category, day, nextAt: nextChangeover() })
+  const player = (await readPlayer(request, env)) ?? crypto.randomUUID()
+  const token = await wordToken(word, day, await dailyAttempt(player, day), env)
+  const nextAt = nextChangeover()
+  return Response.json(
+    { token, category, day, nextAt, lateAt: nextChangeover(nextAt) },
+    { headers: { 'Set-Cookie': await playerCookie(player, env) } },
+  )
 }
 
 // A random bonus word, never today's daily word.
@@ -242,7 +276,7 @@ async function newWord(request, env) {
   let pick
   do pick = WORDS[Math.floor(Math.random() * WORDS.length)]
   while (pick.word === today)
-  return Response.json({ token: await wordToken(pick.word, null, env), category: pick.category })
+  return Response.json({ token: await wordToken(pick.word, null, crypto.randomUUID(), env), category: pick.category })
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -261,7 +295,8 @@ async function dailyStats(day, env) {
 // The drawing's replay (a list of strokes, 'u' for undo and 'c' for clear) as JSON to store, or
 // null if it's malformed or too big to keep. It's drawn for friends who follow the share link, so
 // every stroke has to be exactly what the game sends: { m: 1 to draw or 0 to erase, c: colour as
-// #rrggbb, w: width, p: [x, y, ...] }, with nothing else kept.
+// #rrggbb, w: width, p: [x, y, ...] }, with nothing else kept. A longer replay keeps only its last
+// MAX_REPLAY_STEPS steps, so a very long drawing loses its start rather than all of it.
 const MAX_REPLAY_CHARS = 1_500_000
 const MAX_REPLAY_STEPS = 2000
 const COLOUR = /^#[0-9a-f]{6}$/i
@@ -280,12 +315,25 @@ function cleanStroke(op) {
 }
 
 function replayJson(replay) {
-  if (!Array.isArray(replay) || replay.length > MAX_REPLAY_STEPS) return null
+  if (!Array.isArray(replay)) return null
   const steps = []
-  for (const op of replay) {
-    const step = op === 'u' || op === 'c' ? op : cleanStroke(op)
-    if (step === null) return null
-    steps.push(step)
+  // Strokes kept since the cut (or the last clear). An undo with none left would undo a stroke
+  // from before the cut, which isn't in the replay, so it's dropped rather than undoing a kept one.
+  let depth = 0
+  for (const op of replay.slice(-MAX_REPLAY_STEPS)) {
+    if (op === 'u') {
+      if (depth === 0) continue
+      depth--
+    } else if (op === 'c') {
+      depth = 0
+    } else {
+      const stroke = cleanStroke(op)
+      if (stroke === null) return null
+      depth++
+      steps.push(stroke)
+      continue
+    }
+    steps.push(op)
   }
   const json = JSON.stringify(steps)
   return json.length <= MAX_REPLAY_CHARS ? json : null
