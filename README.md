@@ -17,8 +17,10 @@ src/
     DrawTheThing/
     RateThatHog/
 worker/                          Cloudflare Worker: /api/* for the Just For Fun projects, static assets otherwise
+  daily-words.json               Draw The Thing's daily words, in order from FIRST_DAY in index.js (edit by hand)
+migrations/                      D1 tables (Draw The Thing's daily results)
 vite-plugins/                    build-time PDF thumbnails for /Slides
-scripts/word-list/               builds worker/words.json for Draw The Thing
+scripts/word-list/               builds worker/words.json (Draw The Thing's bonus words)
 ```
 
 ## Scripts
@@ -27,3 +29,16 @@ scripts/word-list/               builds worker/words.json for Draw The Thing
 - `npm run build` / `npm run lint`
 - `npm run deploy:dev` – deploy to dev.produceintelligence.co.nz
 - `npm run deploy` – deploy to produceintelligence.co.nz
+
+## Draw The Thing results database
+
+Daily results live in Cloudflare D1, bound as `DB` (one database per environment, see `wrangler.jsonc`).
+To try the worker locally with a local database:
+
+```
+npx wrangler d1 migrations apply DB --local
+npm run build && npx wrangler dev --local --var TYPESAFE_API_KEY:<key>
+```
+
+After adding a migration, apply it remotely before deploying: `npx wrangler d1 migrations apply DB --remote --env dev`
+(and `--env=""` for production).

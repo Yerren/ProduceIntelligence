@@ -5,6 +5,10 @@
   "compatibility_date": "2026-10-01",
   "routes": [{ "pattern": "produceintelligence.co.nz", "custom_domain": true }, { "pattern": "www.produceintelligence.co.nz", "custom_domain": true }],
   // Secret (set with `wrangler secret put`, per environment): TYPESAFE_API_KEY
+  // Draw The Thing's daily results. Tables come from migrations/ (`wrangler d1 migrations apply`).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "produce-intelligence", "database_id": "05a4ee0c-35f9-406a-bd98-aecff91840e2" }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -15,6 +19,10 @@
     // Separate Worker (produce-intelligence-dev) for checking changes before going live.
     "dev": {
       "routes": [{ "pattern": "dev.produceintelligence.co.nz", "custom_domain": true }],
+      // Bindings aren't inherited, and dev keeps its own results.
+      "d1_databases": [
+        { "binding": "DB", "database_name": "produce-intelligence-dev", "database_id": "e4c8f485-c73c-4dce-b717-addaa217e9eb" }
+      ],
       "assets": {
         "directory": "./dist",
         "binding": "ASSETS",

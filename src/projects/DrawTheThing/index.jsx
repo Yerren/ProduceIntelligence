@@ -25,12 +25,29 @@ const TITLE_RATIO = 174.9 / 884.2
 // word lines, toolbar, canvas and buttons), so the title only grows into spare height.
 const BELOW_TITLE = 840
 
+// Only ever called from event handlers and async replies; React's purity lint can't tell that
+// apart from a call during render.
+const now = () => Date.now()
+
 function formatScore(score) {
   return `${score > 0 ? '+' : ''}${score.toFixed(2)}`
 }
 
 // The worker picks the word and only hands back an encrypted token for it, plus its category. Even
 // the word's length stays hidden until a score is close enough.
+
+// Today's word (the same for everyone, changing over at midnight New Zealand time), with its date
+// and when the next one comes up.
+async function fetchDaily() {
+  const res = await fetch('/api/draw-the-thing/daily', { method: 'POST' })
+  if (!res.ok) {
+    if (noDevWorker(res)) return devDaily()
+    throw new Error(`daily failed: ${res.status}`)
+  }
+  return await res.json()
+}
+
+// A random bonus word, for once today's is done.
 async function fetchWord() {
   const res = await fetch('/api/draw-the-thing/new-word', { method: 'POST' })
   if (!res.ok) {
@@ -42,7 +59,8 @@ async function fetchWord() {
 
 // Placeholder word for the local dev server, which has no worker behind /api and 404s.
 const DEV_WORD = { token: 'dev-placeholder', category: 'household object', word: 'toothbrush' }
-const noDevWorker = res => import.meta.env.DEV && res.status === 404
+// (GETs come back as the app's own page instead.)
+const noDevWorker = res => import.meta.env.DEV && (res.status === 404 || res.headers.get('Content-Type')?.startsWith('text/html'))
 
 // Each score comes back with the word blanked out to match it; higher scores show more letters, and
 // the player wins when there are no blanks left.
@@ -63,6 +81,90 @@ function rateDrawing(dataUrl, wordToken) {
   return postDrawing('/api/draw-the-thing', dataUrl, { 'X-Word-Token': wordToken })
 }
 
+// Records a solved daily word's time and brush strokes, with the proof of solving it that came
+// with the winning score, and gets back everyone's results for the day.
+async function submitResult(proof, seconds, strokes) {
+  const res = await fetch('/api/draw-the-thing/result', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ proof, seconds, strokes }),
+  })
+  if (!res.ok) {
+    if (noDevWorker(res)) return devStats(seconds, strokes)
+    throw new Error(`result failed: ${res.status}`)
+  }
+  return await res.json()
+}
+
+// Everyone's results for `day`: { seconds, strokes }, each a list of [value, players] pairs.
+async function fetchStats(day, seconds, strokes) {
+  const res = await fetch(`/api/draw-the-thing/stats?day=${day}`)
+  if (noDevWorker(res)) return devStats(seconds, strokes)
+  if (!res.ok) {
+    throw new Error(`stats failed: ${res.status}`)
+  }
+  return await res.json()
+}
+
+// Dev: the placeholder word as today's, changing over at local midnight.
+function devDaily() {
+  const now = new Date()
+  const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-')
+  return { token: DEV_WORD.token, category: DEV_WORD.category, day, nextAt: new Date(now).setHours(24, 0, 0, 0) }
+}
+
+// Dev: made-up results of everyone else, plus the player's own. `kind` picks how many: 'crowd'
+// (200, a handful past the caps), 'few' (5, one past the caps) or 'solo' (just the player).
+// The popup's dev buttons switch between them.
+const DEV_STATS_KINDS = ['crowd', 'few', 'solo']
+
+function devStats(seconds, strokes, kind = 'crowd') {
+  const tally = (values, own) => {
+    const counts = new Map([[own, 1]])
+    for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1)
+    return [...counts]
+  }
+  const others = { crowd: 200, few: 4, solo: 0 }[kind]
+  const crowd = Array.from({ length: others }, () => Math.random() ** 3)
+  // Mostly a few minutes and a few dozen strokes, with a long tail where only the slowest few
+  // percent pass the 10 minute cap.
+  const time = crowd.map(r => Math.round(20 + r * 700))
+  const brush = crowd.map(r => 1 + Math.round(r * 120))
+  // Ones that took ages, past both caps.
+  const outliers = { crowd: 3, few: 1, solo: 0 }[kind]
+  for (let i = 0; i < outliers; i++) {
+    time.push(1500)
+    brush.push(1300)
+  }
+  return { seconds: tally(time, seconds), strokes: tally(brush, strokes) }
+}
+
+// The daily attempt is saved after every change, so a refresh carries on where it was: same word
+// token, drawing, graph, timer and brush strokes. Cleared by the next day's word.
+const DAILY_KEY = 'drawTheThing.daily'
+const BONUS_LIMIT = 10
+
+function readSaved() {
+  try {
+    return JSON.parse(localStorage.getItem(DAILY_KEY))
+  } catch {
+    return null
+  }
+}
+
+function writeSaved(data) {
+  try {
+    localStorage.setItem(DAILY_KEY, JSON.stringify(data))
+  } catch {
+    // Most likely out of room: the replay frames are the bulk of it, so save without them.
+    try {
+      localStorage.setItem(DAILY_KEY, JSON.stringify({ ...data, frames: null }))
+    } catch {
+      // Without storage a refresh starts the day over.
+    }
+  }
+}
+
 
 function DrawTheThing() {
   const canvasRef = useRef(null)
@@ -78,12 +180,32 @@ function DrawTheThing() {
   // Every graph point is a submission id; scores arrive for them out of order.
   const [graph, setGraph] = useState([])
   const [scores, setScores] = useState({})
-  // Brush strokes drawn for this word until it's guessed, for the win message and sharing.
+  // Brush strokes drawn for this word until it's guessed, for the win message and sharing. The ref
+  // holds the same count for code that runs after an await.
   const [strokeCount, setStrokeCount] = useState(0)
-  // When the first brush stroke for this word went down (null before), and how long it took from
-  // there to guessing it, in milliseconds.
+  const strokeTotal = useRef(0)
+  // When the first brush stroke for this word went down and when it was guessed or given up (null
+  // before each), and how long it took, in milliseconds.
   const startTime = useRef(null)
+  const endTime = useRef(null)
   const [duration, setDuration] = useState(0)
+  // 'daily' for today's word, 'bonus' for the extra words once it's done.
+  const [mode, setMode] = useState('daily')
+  // Today's { day, nextAt } once loaded.
+  const [today, setToday] = useState(null)
+  // Bonus words started today, up to BONUS_LIMIT.
+  const [bonusUsed, setBonusUsed] = useState(0)
+  const [capOpen, setCapOpen] = useState(false)
+  // The proof of solving today's word that came with the winning score, and whether the result
+  // has been recorded with it.
+  const proof = useRef(null)
+  const submitted = useRef(false)
+  // Everyone's results for today's word, once solved.
+  const [stats, setStats] = useState(null)
+  // Bumped for changes to the daily attempt that live only in refs or the canvas, so they get saved.
+  const [saveTick, setSaveTick] = useState(0)
+  const saveSeq = useRef(0)
+  const started = useRef(false)
   const [erasing, setErasing] = useState(false)
   // Promise of the current word's { token, category, pattern }, so strokes made while it loads wait for it.
   // Replies that land after a new word was picked are ignored.
@@ -114,6 +236,7 @@ function DrawTheThing() {
 
   useFixedPageWidth(PAGE_WIDTH)
 
+  // A bonus word.
   function pickWord() {
     const next = fetchWord()
     word.current = next
@@ -123,7 +246,57 @@ function DrawTheThing() {
     }, err => console.error(err))
   }
 
-  useEffect(pickWord, [])
+  // Puts the saved daily attempt back: the drawing stroke by stroke (so each can still be undone),
+  // the graph, the clock and the brush strokes.
+  function restore(saved, day) {
+    const savedScores = saved.scores ?? {}
+    setScores(savedScores)
+    // Scores still pending at the refresh are never coming.
+    setGraph((saved.graph ?? []).filter(id => id in savedScores))
+    setPattern(saved.pattern ?? null)
+    setGaveUp(Boolean(saved.gaveUp))
+    strokeTotal.current = saved.strokeCount ?? 0
+    setStrokeCount(strokeTotal.current)
+    startTime.current = saved.startTime ?? null
+    endTime.current = saved.endTime ?? null
+    const ms = endTime.current !== null && startTime.current !== null ? endTime.current - startTime.current : 0
+    setDuration(ms)
+    strokes.current = saved.strokes ?? []
+    nextId.current = saved.nextId ?? 0
+    frames.current = (saved.frames ?? []).map(frame => Promise.resolve(frame))
+    for (const path of saved.paths ?? []) canvasRef.current.loadPaths([path])
+    proof.current = saved.proof ?? null
+    submitted.current = Boolean(saved.submitted)
+    setBonusUsed(saved.bonusUsed ?? 0)
+    const solved = !saved.gaveUp && saved.pattern != null && blanks(saved.pattern) === 0
+    if (solved) reportResult(day, Math.floor(ms / 1000), strokeTotal.current)
+  }
+
+  // Saves the daily attempt after every change. Bonus words aren't saved.
+  useEffect(() => {
+    if (mode !== 'daily' || today === null) return
+    const seq = ++saveSeq.current
+    // Everything that could change during the awaits is taken now.
+    const fixed = {
+      day: today.day,
+      pattern,
+      gaveUp,
+      strokeCount,
+      startTime: startTime.current,
+      endTime: endTime.current,
+      graph,
+      scores,
+      strokes: [...strokes.current],
+      nextId: nextId.current,
+      proof: proof.current,
+      submitted: submitted.current,
+      bonusUsed,
+    }
+    const pending = [word.current, canvasRef.current.exportPaths(), Promise.all(frames.current)]
+    Promise.all(pending).then(([{ token }, paths, shots]) => {
+      if (seq === saveSeq.current) writeSaved({ ...fixed, token, paths, frames: shots })
+    }, err => console.error(err))
+  }, [mode, today, pattern, gaveUp, strokeCount, graph, scores, bonusUsed, saveTick])
 
   // Every stroke is submitted as soon as it's drawn.
   async function handleStroke() {
@@ -132,9 +305,11 @@ function DrawTheThing() {
     strokes.current.push(id)
     setGraph(g => [...g, id])
     if (!won) {
-      setStrokeCount(n => n + 1)
+      strokeTotal.current++
+      setStrokeCount(strokeTotal.current)
       startTime.current ??= Date.now()
     }
+    setSaveTick(t => t + 1)
     try {
       const image = canvasRef.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE })
       frames.current.push(image)
@@ -144,10 +319,60 @@ function DrawTheThing() {
       setScores(s => ({ ...s, [id]: res.score }))
       // Once the length shows it stays, even if later scores drop back below the threshold.
       if (res.pattern !== null) setPattern(p => (p === null || blanks(res.pattern) < blanks(p) ? res.pattern : p))
+      if (res.pattern !== null && blanks(res.pattern) === 0) finish(res.proof)
     } catch (err) {
       console.error(err)
     }
   }
+
+  // The word's been guessed: the clock stops, the share popup opens, and a daily result is recorded.
+  function finish(proofToken) {
+    if (endTime.current !== null) return
+    endTime.current = now()
+    const ms = startTime.current === null ? 0 : endTime.current - startTime.current
+    setDuration(ms)
+    setSharing(true)
+    if (mode !== 'daily') return
+    proof.current = proofToken ?? null
+    setSaveTick(t => t + 1)
+    reportResult(today.day, Math.floor(ms / 1000), strokeTotal.current)
+  }
+
+  // Records the solved daily word's result if it hasn't been yet, and shows everyone's.
+  async function reportResult(day, seconds, strokeCount) {
+    try {
+      if (proof.current && !submitted.current) {
+        setStats(await submitResult(proof.current, seconds, strokeCount))
+        submitted.current = true
+        setSaveTick(t => t + 1)
+        return
+      }
+    } catch (err) {
+      console.error(err)
+    }
+    try {
+      setStats(await fetchStats(day, seconds, strokeCount))
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+  // Today's word, carrying on from the saved attempt if there's one for today. Runs once.
+  useEffect(() => {
+    if (started.current) return
+    started.current = true
+    const next = fetchDaily().then(info => {
+      const saved = readSaved()
+      return saved?.day === info.day ? { ...info, token: saved.token, saved } : info
+    })
+    word.current = next
+    next.then(({ category, day, nextAt, saved }) => {
+      if (word.current !== next) return
+      setCategory(category)
+      setToday({ day, nextAt })
+      if (saved) restore(saved, day)
+    }, err => console.error(err))
+  })
 
   // Dev only: adds a graph point with a fake Jev score after a random delay, so replies can land out of order.
   function addFakeScore() {
@@ -166,6 +391,7 @@ function DrawTheThing() {
     const previous = strokes.current.at(-1)
     if (previous !== undefined) setGraph(g => [...g, previous])
     frames.current.push(snapshot())
+    setSaveTick(t => t + 1)
   }
 
   // The canvas image once the change just made has been drawn.
@@ -179,9 +405,23 @@ function DrawTheThing() {
     canvasRef.current.resetCanvas()
     strokes.current = []
     frames.current.push(Promise.resolve(null))
+    setSaveTick(t => t + 1)
   }
 
-  function newWord() {
+  // Moves on to another bonus word, up to BONUS_LIMIT a day.
+  function bonusWord() {
+    if (bonusUsed >= BONUS_LIMIT) {
+      setCapOpen(true)
+      return
+    }
+    const used = bonusUsed + 1
+    setBonusUsed(used)
+    // The daily save stops while on bonus words, so the count is saved here, and any daily save
+    // still in flight is dropped so it can't write the old count back.
+    saveSeq.current++
+    const saved = readSaved()
+    if (saved) writeSaved({ ...saved, bonusUsed: used })
+    setMode('bonus')
     pickWord()
     setCategory(null)
     setPattern(null)
@@ -190,9 +430,12 @@ function DrawTheThing() {
     frames.current = []
     setGraph([])
     setScores({})
+    strokeTotal.current = 0
     setStrokeCount(0)
     startTime.current = null
+    endTime.current = null
     setDuration(0)
+    proof.current = null
   }
 
   // Dev only: fills in the whole word as if it had been guessed, to get straight to the win.
@@ -202,17 +445,19 @@ function DrawTheThing() {
       const answer = await revealWord((await current).token)
       if (word.current !== current) return
       setPattern(answer)
+      finish(null)
     } catch (err) {
       console.error(err)
     }
   }
 
-  // Fills in the whole word.
+  // Fills in the whole word, which ends the attempt.
   async function giveUp() {
     const current = word.current
     try {
       const answer = await revealWord((await current).token)
       if (word.current !== current) return
+      endTime.current ??= Date.now()
       setPattern(answer)
       setGaveUp(true)
     } catch (err) {
@@ -221,13 +466,14 @@ function DrawTheThing() {
   }
 
   const won = !gaveUp && pattern !== null && blanks(pattern) === 0
+  const done = won || gaveUp
 
-  // The moment the word is guessed, the clock stops and the share popup opens by itself.
+  // Once today's word is done, the page moves on to the next one at midnight.
   useEffect(() => {
-    if (!won) return
-    setDuration(startTime.current === null ? 0 : Date.now() - startTime.current)
-    setSharing(true)
-  }, [won])
+    if (today === null || mode !== 'daily' || !done) return
+    const timer = setTimeout(() => location.reload(), Math.max(0, today.nextAt - Date.now()))
+    return () => clearTimeout(timer)
+  }, [today, mode, done])
 
   function setEraser(on) {
     canvasRef.current.eraseMode(on)
@@ -293,18 +539,14 @@ function DrawTheThing() {
             {category && `Category: ${category}`}
           </p>
           <AnswerSlots pattern={pattern} loaded={category !== null} />
-          {/* Giving up asks first; once the word is out, the same link moves on to a new one. */}
+          {/* Giving up asks first; once the word is out, the same link moves on to a bonus word. */}
           <p className="h-6 text-2xl leading-none">
             {won ? `You got it in ${brushStrokes(strokeCount)}! ` : gaveUp ? 'You gave up. ' : ''}
-            {won && (
-              <>
-                <button type="button" className="underline cursor-pointer" onClick={() => setSharing(true)}>Share</button>
-                {' · '}
-              </>
+            {category !== null && (
+              <button type="button" className="underline cursor-pointer" onClick={done ? bonusWord : () => setConfirmingGiveUp(true)}>
+                {done ? 'Bonus words' : 'Give up'}
+              </button>
             )}
-            <button type="button" className="underline cursor-pointer" onClick={won || gaveUp ? newWord : () => setConfirmingGiveUp(true)}>
-              {won || gaveUp ? 'New word' : 'Give up'}
-            </button>
           </p>
         </div>
         {/* The gauge sits right above the drawing, centred over the graph as well when that's
@@ -321,8 +563,9 @@ function DrawTheThing() {
           <div className="flex-1 flex flex-col items-center gap-6 min-[1200px]:flex-row min-[1200px]:items-start min-[1200px]:justify-center">
             <div className="flex flex-col gap-2" style={{ width: CANVAS_SIZE }}>
               <div className="relative">
-                {/* Once the word is guessed the drawing is final. */}
-                <DrawingCanvas ref={canvasRef} erasing={erasing} readOnly={won} onStroke={handleStroke} />
+                {/* No drawing until the word has loaded (and any saved drawing is back), and once
+                    it's guessed or given up the drawing is final. */}
+                <DrawingCanvas ref={canvasRef} erasing={erasing} readOnly={done || category === null} onStroke={handleStroke} />
                 {won && (
                   <PressButton
                     className="absolute bottom-4 left-1/2 -translate-x-1/2 border-2 bg-white px-6 py-2 text-4xl shadow-[4px_4px_0_black]"
@@ -332,7 +575,7 @@ function DrawTheThing() {
                   </PressButton>
                 )}
               </div>
-              <fieldset disabled={won} className="flex gap-2 disabled:opacity-40">
+              <fieldset disabled={done} className="flex gap-2 disabled:opacity-40">
                 <ToolButton label="Pencil" active={!erasing} onClick={() => setEraser(false)}>
                   <img src={pencilUrl} alt="" draggable={false} className="size-14 [@media(hover:hover)_and_(pointer:fine)]:size-7" />
                 </ToolButton>
@@ -422,9 +665,19 @@ function DrawTheThing() {
         word={pattern}
         strokeCount={strokeCount}
         duration={duration}
+        daily={mode === 'daily'}
+        stats={stats}
+        onDevStats={kind => setStats(devStats(Math.floor(duration / 1000), strokeCount, kind))}
+        nextAt={today?.nextAt}
         frames={frames}
         canvasRef={canvasRef}
         onClose={() => setSharing(false)}
+      />
+      <MessageDialog
+        open={capOpen}
+        message="You've drawn a lot of things today, come back tomorrow to draw some more"
+        nextAt={today?.nextAt}
+        onClose={() => setCapOpen(false)}
       />
       <ConfirmDialog
         open={confirmingGiveUp}
@@ -629,8 +882,9 @@ function ConfirmDialog({ open, message, confirmLabel, onConfirm, onCancel }) {
 }
 
 // Opens on a win with the whole drawing history as an animation, the word underneath, and how
-// long and how many strokes it took. The animation is made when the dialog opens.
-function ShareDialog({ open, word, strokeCount, duration, frames, canvasRef, onClose: close }) {
+// long and how many strokes it took. The animation is made when the dialog opens. For the daily
+// word it also shows how that compares with everyone else's, and when the next word comes up.
+function ShareDialog({ open, word, strokeCount, duration, daily, stats, onDevStats, nextAt, frames, canvasRef, onClose: close }) {
   const ref = useRef(null)
   const [gif, setGif] = useState(null)
   function onClose() {
@@ -673,14 +927,34 @@ function ShareDialog({ open, word, strokeCount, duration, frames, canvasRef, onC
       }}
     >
       <CloseButton onClick={onClose} />
+      {/* Dev only: swaps in made-up results to see how the histograms handle each. */}
+      {import.meta.env.DEV && daily && (
+        <div className="absolute top-3 left-3 flex gap-1 text-base">
+          {DEV_STATS_KINDS.map(kind => (
+            <button key={kind} type="button" className="border px-1 cursor-pointer" title={`Dev: ${kind} results`} onClick={() => onDevStats(kind)}>
+              {kind}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="text-5xl text-center mb-4">You got it!</p>
-      <GifPreview file={gif} />
-      {/* The numbers stand out; the words around them are small enough to keep it to one line. */}
-      <p className="text-2xl leading-tight text-center mt-5">
-        You drew the thing in <b className="text-4xl">{time}</b> and <b className="text-4xl">{strokeCount}</b>{' '}
-        brush stroke{strokeCount === 1 ? '' : 's'}
-      </p>
-      <div className="flex justify-center mt-5">
+      {/* The histograms take room the GIF gives up on a short screen. */}
+      <GifPreview file={gif} reserve={daily ? '33rem' : '21rem'} />
+      {/* For the daily word the time and brush strokes head the histograms; bonus words have none,
+          so they get the whole sentence. The numbers stand out, with the words around them small
+          enough to keep it to one line. */}
+      {daily ? (
+        <>
+          <p className="text-2xl leading-tight text-center mt-5">You drew the thing in:</p>
+          <Comparison stats={stats} seconds={Math.floor(duration / 1000)} strokes={strokeCount} />
+        </>
+      ) : (
+        <p className="text-2xl leading-tight text-center mt-5">
+          You drew the thing in <b className="text-4xl">{time}</b> and <b className="text-4xl">{strokeCount}</b>{' '}
+          brush stroke{strokeCount === 1 ? '' : 's'}
+        </p>
+      )}
+      <div className="flex flex-col items-center gap-2 mt-5">
         <PressButton
           className="border-2 bg-white px-6 py-1 text-3xl min-w-28 shadow-[3px_3px_0_black] disabled:opacity-40 disabled:cursor-wait"
           disabled={!gif}
@@ -688,6 +962,194 @@ function ShareDialog({ open, word, strokeCount, duration, frames, canvasRef, onC
         >
           Share
         </PressButton>
+        {daily && nextAt && <p className="text-xl leading-tight">Next thing in <Countdown to={nextAt} /></p>}
+      </div>
+    </dialog>
+  )
+}
+
+// How the player's time and brush strokes compare with everyone who's drawn today's thing.
+// Each is headed by the player's own number, with the chart underneath once the results are in
+// (even if the player's is the only one so far).
+function Comparison({ stats, seconds, strokes }) {
+  const charts = stats !== null
+  const time = <b className="text-4xl leading-none">{formatDuration(seconds * 1000)}</b>
+  const strokeTitle = <><b className="text-4xl leading-none">{strokes}</b> brush stroke{strokes === 1 ? '' : 's'}</>
+  return (
+    <>
+      <div className="flex gap-5 mt-2">
+        <Histogram name="Time" title={time} pairs={charts && stats.seconds} yours={seconds} steps={TIME_STEPS} cap={TIME_CAP} format={s => formatDuration(s * 1000)} />
+        <Histogram name="Brush strokes" title={strokeTitle} pairs={charts && stats.strokes} yours={strokes} steps={STROKE_STEPS} cap={STROKE_CAP} format={n => n} />
+      </div>
+      {!charts && <p className="h-[5.5rem] mt-2 text-xl text-center opacity-60">Comparing with everyone else…</p>}
+    </>
+  )
+}
+
+// Bar widths to choose from, in seconds and in brush strokes. Each divides its cap evenly, so the
+// cap always lands on a bar boundary.
+const TIME_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600]
+const STROKE_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
+// The last bar ("10:00+", "1000+") never starts any higher than these.
+const TIME_CAP = 600
+const STROKE_CAP = 1000
+// Counting the last, open-ended bar.
+const MIN_BARS = 9
+const MAX_BARS = 12
+// Below this many results for the day, every one gets a bar of its own range before the last bar
+// (unless it's past the cap); from here on the slowest 10% share the last bar, so a few very slow
+// results don't squash everyone else together.
+const FEW_RESULTS = 20
+
+// Groups [value, players] pairs into between MIN_BARS and MAX_BARS bars: even ones of a width from
+// `steps`, then an open-ended last bar from `cut` up, which starts no higher than `cap`. A lone
+// result goes in the middle bar where it can.
+function binned(pairs, steps, cap) {
+  const sorted = [...pairs].sort(([a], [b]) => a - b)
+  const total = sorted.reduce((sum, [, count]) => sum + count, 0)
+  const low = sorted[0][0]
+  let seen = 0
+  const p90 = sorted.find(([, count]) => (seen += count) >= total * 0.9)[0]
+  // Results past the cap go in the last bar whatever happens, so they don't stretch the rest.
+  const underCap = sorted.filter(([value]) => value < cap)
+  // The highest result that has to come before the last bar.
+  const high = Math.min(total < FEW_RESULTS ? underCap.at(-1)?.[0] : p90, cap - 1)
+  const middle = Math.floor((MIN_BARS - 1) / 2)
+
+  function layout() {
+    // Everything's past the cap: the bars run from zero up to it.
+    if (underCap.length === 0) {
+      const step = steps.find(s => cap / s < MAX_BARS)
+      return { step, start: 0, even: cap / step }
+    }
+    // A lone result in the middle bar, with the widest bars that keep the axis from going below
+    // zero or the last bar from starting past the cap.
+    if (total === 1 && low < cap) {
+      for (const step of [...steps].reverse()) {
+        const start = Math.floor(low / step) * step - middle * step
+        if (start >= 0 && start + (MIN_BARS - 1) * step <= cap) return { step, start, even: MIN_BARS - 1 }
+      }
+      // Too close to zero to be in the middle: as near to it as it gets.
+      return { step: steps[0], start: 0, even: MIN_BARS - 1 }
+    }
+    // Otherwise the narrowest bars that fit everything from the lowest result to `high` in.
+    for (const step of steps) {
+      let start = Math.floor(Math.min(low, high) / step) * step
+      const even = Math.max(MIN_BARS - 1, Math.floor((high - start) / step) + 1)
+      if (even > MAX_BARS - 1) continue
+      // Padding out to MIN_BARS mustn't push the last bar past the cap: start lower instead.
+      start = Math.min(start, cap - even * step)
+      if (start >= 0) return { step, start, even }
+    }
+    return { step: cap / (MAX_BARS - 1), start: 0, even: MAX_BARS - 1 }
+  }
+
+  const { step, start, even } = layout()
+  const cut = start + even * step
+  const counts = Array(even + 1).fill(0)
+  const bar = value => Math.min(even, Math.floor((value - start) / step))
+  for (const [value, count] of sorted) counts[bar(value)] += count
+  return { counts, bar, start, cut }
+}
+
+// "(12 below average)", or "(about average)" when it rounds to nothing.
+function versusAverage(pairs, yours, format) {
+  const total = pairs.reduce((sum, [, count]) => sum + count, 0)
+  const mean = pairs.reduce((sum, [value, count]) => sum + value * count, 0) / total
+  const difference = Math.round(yours - mean)
+  if (difference === 0) return '(about average)'
+  return `(${format(Math.abs(difference))} ${difference < 0 ? 'below' : 'above'} average)`
+}
+
+// A small bar chart of everyone's results, with the player's own bar in black.
+// Headed by `title`; the chart is left out while `pairs` is false.
+function Histogram({ name, title, pairs, yours, steps, cap, format }) {
+  return (
+    <figure className="flex-1 min-w-0">
+      <figcaption className="text-xl leading-none text-center mb-1">{title}</figcaption>
+      {pairs && <HistogramChart name={name} pairs={pairs} yours={yours} steps={steps} cap={cap} format={format} />}
+    </figure>
+  )
+}
+
+function HistogramChart({ name, pairs, yours, steps, cap, format }) {
+  // Results fetched before the player's own was recorded don't include it yet.
+  const all = pairs.some(([value]) => value === yours) ? pairs : [...pairs, [yours, 1]]
+  const { counts, bar, start, cut } = binned(all, steps, cap)
+  const yourBar = bar(yours)
+  const width = 200
+  const height = 64
+  const gap = 3
+  const barWidth = (width - gap * (counts.length - 1)) / counts.length
+  const tallest = Math.max(...counts)
+  return (
+    <>
+      <p className="text-base leading-tight text-center mb-1">{versusAverage(all, yours, format)}</p>
+      <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="block w-full h-16" role="img" aria-label={`${name} of everyone who drew today's thing, with yours in black`}>
+        {counts.map((count, i) => {
+          // Empty bars are small stubs, kept shorter than the smallest real bar.
+          const barHeight = count === 0 ? 5 : Math.max(9, (count / tallest) * (height - 2))
+          return (
+            <rect
+              key={i}
+              x={i * (barWidth + gap)}
+              y={height - barHeight}
+              width={barWidth}
+              height={barHeight}
+              fill={i === yourBar ? '#000000' : '#BFBFBF'}
+            />
+          )
+        })}
+        <line x1={0} x2={width} y1={height - 1} y2={height - 1} stroke="#000000" strokeWidth={2} />
+      </svg>
+      {/* The last bar is labelled with where it starts, as it runs on to the slowest result. */}
+      <div className="flex justify-between text-lg leading-none mt-1">
+        <span>{format(start)}</span>
+        <span>{format(cut)}+</span>
+      </div>
+    </>
+  )
+}
+
+// Time left until `to` (ms since the epoch), as h:mm:ss, ticking every second.
+function Countdown({ to }) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+  const seconds = Math.max(0, Math.ceil((to - now) / 1000))
+  const pad = n => String(n).padStart(2, '0')
+  return <b>{Math.floor(seconds / 3600)}:{pad(Math.floor(seconds / 60) % 60)}:{pad(seconds % 60)}</b>
+}
+
+// A notice with an OK button, and when the next daily word comes up.
+function MessageDialog({ open, message, nextAt, onClose }) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const dialog = ref.current
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+  }, [open])
+
+  return (
+    <dialog
+      ref={ref}
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] border-2 border-black bg-white text-black p-6 backdrop:bg-black/40"
+      style={{ fontFamily: FONT }}
+      onCancel={e => {
+        e.preventDefault()
+        onClose()
+      }}
+      onClick={e => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <p className="text-3xl leading-tight text-center mb-3">{message}</p>
+      {nextAt && <p className="text-2xl text-center mb-6">Next thing in <Countdown to={nextAt} /></p>}
+      <div className="flex justify-center">
+        <PressButton className="border-2 px-4 py-1 text-3xl min-w-28" autoFocus onClick={onClose}>OK</PressButton>
       </div>
     </dialog>
   )
@@ -701,7 +1163,7 @@ function formatDuration(ms) {
 
 // The replay, tilted a touch like a photo dropped on a table, with a placeholder while it's made.
 // On a short screen it shrinks so the text and Share button below it still fit without scrolling.
-function GifPreview({ file }) {
+function GifPreview({ file, reserve }) {
   const url = useMemo(() => file && URL.createObjectURL(file), [file])
   useEffect(() => () => url && URL.revokeObjectURL(url), [url])
 
@@ -710,7 +1172,7 @@ function GifPreview({ file }) {
       className="-rotate-1 mx-auto flex items-center justify-center text-2xl shadow-[3px_4px_8px_rgb(0_0_0/0.25)]"
       style={{
         aspectRatio: `${SHARE_WIDTH} / ${SHARE_HEIGHT}`,
-        width: `min(100%, (100dvh - 21rem) * ${SHARE_WIDTH / SHARE_HEIGHT})`,
+        width: `min(100%, (100dvh - ${reserve}) * ${SHARE_WIDTH / SHARE_HEIGHT})`,
       }}
     >
       {url ? <img src={url} alt="Replay of your drawing" className="w-full h-full" /> : 'Making…'}
