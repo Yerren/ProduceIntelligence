@@ -1054,9 +1054,12 @@ function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId,
     ? `I drew today's thing in ${time} and ${brushStrokes(strokeCount)}! See my drawing here ${shareId ? `${game}?friend=${shareId}` : game}`
     : `I drew a bonus thing in ${time} and ${brushStrokes(strokeCount)}! Draw your own thing at ${game}`
 
-  // The share sheet where there is one (phones, mostly), or else the clipboard.
+  // The share sheet on mobile (phones, tablets), or else the clipboard.
+  // Desktop browsers like Chrome expose navigator.share too, but copying is nicer there.
+  // userAgentData.mobile is exact but Chromium-only; elsewhere fall back to a touch-first pointer.
   async function share() {
-    if (navigator.share) {
+    const isMobile = navigator.userAgentData?.mobile ?? window.matchMedia('(pointer: coarse)').matches
+    if (navigator.share && isMobile) {
       try {
         await navigator.share({ text })
       } catch (err) {
