@@ -1270,7 +1270,7 @@ function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId,
             onClick={share}
           >
             <span className="text-3xl leading-tight">Share</span>
-            <span className="text-lg leading-none">and challenge a friend</span>
+            <span className="text-lg leading-none">{daily ? 'and challenge a friend' : 'your masterpiece'}</span>
           </PressButton>
         </div>
         {daily && nextAt && (
