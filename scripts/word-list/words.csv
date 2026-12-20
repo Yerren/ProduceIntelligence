@@ -1,346 +1,1355 @@
-word,category
-aircraft carrier,vehicle
-airplane,vehicle
-alarm clock,appliance or electronics
-ambulance,vehicle
-angel,mythical or made-up character
-animal migration,idea
-ant,animal
-anvil,tool
-apple,fruit or vegetable
-arm,body part
-asparagus,fruit or vegetable
-axe,tool
-backpack,clothing or accessory
-banana,fruit or vegetable
-bandage,medical item
-barn,building or landmark
-baseball,sport or play
-baseball bat,sport or play
-basket,everyday object
-basketball,sport or play
-bat,animal
-bathtub,furniture or fixture
-beach,nature or sky
-bear,animal
-beard,body part
-bed,furniture or fixture
-bee,animal
-belt,clothing or accessory
-bench,furniture or fixture
-bicycle,vehicle
-binoculars,everyday object
-bird,animal
-birthday cake,food
-blackberry,fruit or vegetable
-blueberry,fruit or vegetable
-book,stationery or paper
-boomerang,sport or play
-bottlecap,kitchen item
-bowtie,clothing or accessory
-bracelet,clothing or accessory
-brain,body part
-bread,food
-bridge,building or landmark
-broccoli,fruit or vegetable
-broom,tool
-bucket,tool
-bulldozer,vehicle
-bus,vehicle
-bush,plant
-butterfly,animal
-cactus,plant
-cake,food
-calculator,appliance or electronics
-calendar,stationery or paper
-camel,animal
-camera,appliance or electronics
-camouflage,idea
-campfire,outdoor thing
-candle,everyday object
-cannon,weapon
-canoe,vehicle
-car,vehicle
-carrot,fruit or vegetable
-castle,building or landmark
-cat,animal
-ceiling fan,furniture or fixture
-cello,musical instrument
-cell phone,appliance or electronics
-chair,furniture or fixture
-chandelier,furniture or fixture
-church,building or landmark
-circle,shape or symbol
-clarinet,musical instrument
-clock,everyday object
-cloud,weather
-coffee cup,kitchen item
-compass,everyday object
-computer,appliance or electronics
-cookie,food
-cooler,everyday object
-couch,furniture or fixture
-cow,animal
-crab,animal
-crayon,stationery or paper
-crocodile,animal
-crown,clothing or accessory
-cruise ship,vehicle
-cup,kitchen item
-diamond,shape or symbol
-dishwasher,appliance or electronics
-diving board,sport or play
-dog,animal
-dolphin,animal
-donut,food
-door,furniture or fixture
-dragon,mythical or made-up character
-dresser,furniture or fixture
-drill,tool
-drums,musical instrument
-duck,animal
-dumbbell,sport or play
-ear,body part
-elbow,body part
-elephant,animal
-envelope,stationery or paper
-eraser,stationery or paper
-eye,body part
-eyeglasses,clothing or accessory
-face,body part
-fan,appliance or electronics
-feather,nature or sky
-fence,outdoor thing
-finger,body part
-fire hydrant,outdoor thing
-fireplace,furniture or fixture
-firetruck,vehicle
-fish,animal
-flamingo,animal
-flashlight,everyday object
-flip flops,clothing or accessory
-floor lamp,furniture or fixture
-flower,plant
-flying saucer,vehicle
-foot,body part
-fork,kitchen item
-frog,animal
-frying pan,kitchen item
-garden,outdoor thing
-garden hose,tool
-giraffe,animal
-goatee,body part
-golf club,sport or play
-grapes,fruit or vegetable
-grass,plant
-guitar,musical instrument
-hamburger,food
-hammer,tool
-hand,body part
-harp,musical instrument
-hat,clothing or accessory
-headphones,appliance or electronics
-hedgehog,animal
-helicopter,vehicle
-helmet,clothing or accessory
-hexagon,shape or symbol
-hockey puck,sport or play
-hockey stick,sport or play
-horse,animal
-hospital,building or landmark
-hot air balloon,vehicle
-hot dog,food
-hot tub,furniture or fixture
-hourglass,everyday object
-house,building or landmark
-house plant,plant
-hurricane,weather
-ice cream,food
-jacket,clothing or accessory
-jail,building or landmark
-kangaroo,animal
-key,everyday object
-keyboard,appliance or electronics
-knee,body part
-knife,kitchen item
-ladder,tool
-lantern,everyday object
-laptop,appliance or electronics
-leaf,plant
-leg,body part
-light bulb,appliance or electronics
-lighter,everyday object
-lighthouse,building or landmark
-lightning,weather
-line,shape or symbol
-lion,animal
-lipstick,clothing or accessory
-lobster,animal
-lollipop,food
-mailbox,outdoor thing
-map,stationery or paper
-marker,stationery or paper
-matches,everyday object
-megaphone,appliance or electronics
-mermaid,mythical or made-up character
-microphone,appliance or electronics
-microwave,appliance or electronics
-monkey,animal
-moon,nature or sky
-mosquito,animal
-motorbike,vehicle
-mountain,nature or sky
-mouse,animal
-moustache,body part
-mouth,body part
-mug,kitchen item
-mushroom,fruit or vegetable
-nail,tool
-necklace,clothing or accessory
-nose,body part
-ocean,nature or sky
-octagon,shape or symbol
-octopus,animal
-onion,fruit or vegetable
-oven,appliance or electronics
-owl,animal
-paintbrush,stationery or paper
-paint can,stationery or paper
-palm tree,plant
-panda,animal
-pants,clothing or accessory
-paper clip,stationery or paper
-parachute,vehicle
-parrot,animal
-passport,stationery or paper
-peanut,food
-pear,fruit or vegetable
-peas,fruit or vegetable
-pencil,stationery or paper
-penguin,animal
-piano,musical instrument
-pickup truck,vehicle
-picture frame,furniture or fixture
-pig,animal
-pillow,furniture or fixture
-pineapple,fruit or vegetable
-pizza,food
-pliers,tool
-police car,vehicle
-pond,nature or sky
-pool,outdoor thing
-popsicle,food
-postcard,stationery or paper
-potato,fruit or vegetable
-power outlet,furniture or fixture
-purse,clothing or accessory
-rabbit,animal
-raccoon,animal
-radio,appliance or electronics
-rain,weather
-rainbow,weather
-rake,tool
-remote control,appliance or electronics
-rhinoceros,animal
-rifle,weapon
-river,nature or sky
-roller coaster,sport or play
-rollerskates,sport or play
-sailboat,vehicle
-sandwich,food
-saw,tool
-saxophone,musical instrument
-school bus,vehicle
-scissors,stationery or paper
-scorpion,animal
-screwdriver,tool
-sea turtle,animal
-see saw,sport or play
-shark,animal
-sheep,animal
-shoe,clothing or accessory
-shorts,clothing or accessory
-shovel,tool
-sink,furniture or fixture
-skateboard,sport or play
-skull,body part
-skyscraper,building or landmark
-sleeping bag,everyday object
-smiley face,shape or symbol
-snail,animal
-snake,animal
-snorkel,everyday object
-snowflake,weather
-snowman,mythical or made-up character
-soccer ball,sport or play
-sock,clothing or accessory
-speedboat,vehicle
-spider,animal
-spoon,kitchen item
-spreadsheet,stationery or paper
-square,shape or symbol
-squiggle,shape or symbol
-squirrel,animal
-stairs,furniture or fixture
-star,nature or sky
-steak,food
-stereo,appliance or electronics
-stethoscope,medical item
-stitches,medical item
-stop sign,outdoor thing
-stove,appliance or electronics
-strawberry,fruit or vegetable
-streetlight,outdoor thing
-string bean,fruit or vegetable
-submarine,vehicle
-suitcase,everyday object
-sun,nature or sky
-swan,animal
-sweater,clothing or accessory
-swing set,sport or play
-sword,weapon
-syringe,medical item
-table,furniture or fixture
-teapot,kitchen item
-teddy-bear,sport or play
-telephone,appliance or electronics
-television,appliance or electronics
-tennis racquet,sport or play
-tent,building or landmark
-The Eiffel Tower,building or landmark
-The Great Wall of China,building or landmark
-The Mona Lisa,art
-tiger,animal
-toaster,appliance or electronics
-toe,body part
-toilet,furniture or fixture
-tooth,body part
-toothbrush,everyday object
-toothpaste,everyday object
-tornado,weather
-tractor,vehicle
-traffic light,outdoor thing
-train,vehicle
-tree,plant
-triangle,shape or symbol
-trombone,musical instrument
-truck,vehicle
-trumpet,musical instrument
-t-shirt,clothing or accessory
-umbrella,everyday object
-underwear,clothing or accessory
-van,vehicle
-vase,furniture or fixture
-violin,musical instrument
-washing machine,appliance or electronics
-watermelon,fruit or vegetable
-waterslide,sport or play
-whale,animal
-wheel,vehicle
-windmill,building or landmark
-wine bottle,kitchen item
-wine glass,kitchen item
-wristwatch,clothing or accessory
-yoga,sport or play
-zebra,animal
-zigzag,shape or symbol
+word,category,level,source
+accountant,person or job,medium,pq-words
+acorn,nature,medium,pq-words
+acrobat,person or job,easy,pq-words
+actor,person or job,easy,pq-words
+aircraft carrier,vehicle,hard,quickdraw
+airplane,vehicle,core,quickdraw
+airport,places & outdoors,core,pq-words
+alarm clock,appliance or electronics,easy,quickdraw
+albatross,creature,hard,pq-words
+alien,space,core,pq-words
+ambulance,vehicle,medium,quickdraw
+amplifier,appliance or electronics,medium,pq-words
+amusement park,places & outdoors,easy,pq-words
+anchor,object or tool,easy,pq-words
+angel,creature,medium,quickdraw
+animal migration,nature,hard,quickdraw
+ankle,body part,easy,pq-words
+ant,creature,easy,quickdraw
+ant hill,nature,medium,pq-words
+anteater,creature,medium,pq-words
+antelope,creature,hard,pq-words
+anvil,object or tool,medium,quickdraw
+apartment,places & outdoors,easy,pq-words
+apple,food or drink,core,quickdraw
+apricot,food or drink,hard,pq-words
+apron,clothing or accessory,medium,pq-words
+aquarium,object or tool,medium,pq-words
+aqueduct,places & outdoors,medium,pq-words
+arch,places & outdoors,medium,pq-words
+archeologist,person or job,medium,pq-words
+archer,person or job,easy,pq-words
+architect,person or job,medium,pq-words
+arm,body part,core,quickdraw
+armadillo,creature,hard,pq-words
+armband,clothing or accessory,easy,pq-words
+armored car,vehicle,hard,pq-words
+arrow,shape or symbol,core,pq-words
+art gallery,places & outdoors,medium,pq-words
+artist,person or job,easy,pq-words
+asparagus,food or drink,medium,quickdraw
+astronaut,space,easy,pq-words
+astronomer,person or job,medium,pq-words
+atlas,object or tool,medium,pq-words
+atom,shape or symbol,easy,pq-words
+attic,around the house,medium,pq-words
+avalanche,nature,hard,pq-words
+avocado,food or drink,medium,pq-words
+axe,object or tool,easy,quickdraw
+baby,person or job,core,pq-words
+babysitter,person or job,easy,pq-words
+backpack,clothing or accessory,core,quickdraw
+badge,object or tool,medium,pq-words
+badger,creature,medium,pq-words
+badminton,fun & hobbies,easy,pq-words
+bagel,food or drink,easy,pq-words
+bagpipes,fun & hobbies,medium,pq-words
+baguette,food or drink,medium,pq-words
+baker,person or job,core,pq-words
+bakery,places & outdoors,core,pq-words
+balcony,places & outdoors,medium,pq-words
+ballerina,person or job,easy,pq-words
+balloon,toy,core,pq-words
+balloon animal,toy,medium,pq-words
+bamboo,nature,medium,pq-words
+banana,food or drink,core,quickdraw
+banana peel,food or drink,easy,pq-words
+bandage,object or tool,easy,quickdraw
+banjo,fun & hobbies,easy,pq-words
+bank,places & outdoors,core,pq-words
+barber,person or job,medium,pq-words
+barn,places & outdoors,easy,quickdraw
+barrel,object or tool,medium,pq-words
+bartender,person or job,easy,pq-words
+baseball,fun & hobbies,core,quickdraw
+baseball bat,fun & hobbies,easy,quickdraw
+basement,around the house,easy,pq-words
+basket,object or tool,easy,quickdraw
+basketball,fun & hobbies,core,quickdraw
+bassoon,fun & hobbies,hard,pq-words
+bat,creature,core,quickdraw
+bath robe,clothing or accessory,medium,pq-words
+bathroom,around the house,core,pq-words
+bathroom scale,object or tool,medium,pq-words
+bathtub,around the house,core,quickdraw
+batter,person or job,easy,pq-words
+battery,appliance or electronics,core,pq-words
+beach,nature,core,quickdraw
+bean,food or drink,easy,pq-words
+beanstalk,nature,hard,pq-words
+bear,creature,core,quickdraw
+beard,body part,easy,quickdraw
+beauty queen,person or job,medium,pq-words
+beaver,creature,easy,pq-words
+bed,around the house,core,quickdraw
+bedroom,around the house,core,pq-words
+bee,creature,core,quickdraw
+beehive,creature,medium,pq-words
+beer,food or drink,easy,pq-words
+beer belly,body part,medium,pq-words
+beetle,creature,medium,pq-words
+bell,object or tool,easy,pq-words
+bell bottoms,clothing or accessory,hard,pq-words
+bell pepper,food or drink,medium,pq-words
+belly dancer,person or job,medium,pq-words
+belt,clothing or accessory,easy,quickdraw
+bench,around the house,easy,quickdraw
+bib,clothing or accessory,hard,pq-words
+bicycle,vehicle,easy,quickdraw
+big toe,body part,easy,pq-words
+bikini,clothing or accessory,easy,pq-words
+billboard,places & outdoors,medium,pq-words
+billiards,fun & hobbies,hard,pq-words
+binoculars,object or tool,medium,quickdraw
+biplane,vehicle,hard,pq-words
+bird,creature,core,quickdraw
+bird bath,places & outdoors,hard,pq-words
+bird's nest,nature,medium,pq-words
+birdfeeder,places & outdoors,medium,pq-words
+birdhouse,places & outdoors,easy,pq-words
+birthday,fun & hobbies,easy,pq-words
+birthday cake,food or drink,easy,quickdraw
+bison,creature,medium,pq-words
+blackberry,food or drink,medium,quickdraw
+blacksmith,person or job,medium,pq-words
+blanket,object or tool,core,pq-words
+blimp,vehicle,hard,pq-words
+blocks,toy,easy,pq-words
+blowfish,creature,medium,pq-words
+blowtorch,object or tool,hard,pq-words
+blueberry,food or drink,easy,quickdraw
+boar,creature,medium,pq-words
+boat,vehicle,core,pq-words
+bobsled,fun & hobbies,medium,pq-words
+bodybuilder,person or job,medium,pq-words
+bodyguard,person or job,easy,pq-words
+bomb,object or tool,core,pq-words
+bone,body part,easy,pq-words
+bongo,fun & hobbies,hard,pq-words
+bonnet,clothing or accessory,medium,pq-words
+book,object or tool,core,quickdraw
+bookshelf,around the house,easy,pq-words
+boomerang,toy,easy,quickdraw
+boot,clothing or accessory,core,pq-words
+bottle,object or tool,core,pq-words
+bottlecap,object or tool,medium,quickdraw
+bouncer,person or job,medium,pq-words
+bow,object or tool,easy,pq-words
+bow tie,clothing or accessory,medium,pq-words
+bowl,around the house,easy,pq-words
+bowling,fun & hobbies,core,pq-words
+boxer shorts,clothing or accessory,medium,pq-words
+boy,person or job,core,pq-words
+bracelet,clothing or accessory,medium,quickdraw
+braid,body part,medium,pq-words
+brain,body part,easy,quickdraw
+branch,nature,easy,pq-words
+bread,food or drink,core,quickdraw
+bride,person or job,medium,pq-words
+bridge,places & outdoors,core,quickdraw
+briefcase,object or tool,medium,pq-words
+broccoli,food or drink,easy,quickdraw
+broom,object or tool,easy,quickdraw
+bruise,body part,medium,pq-words
+brush,object or tool,core,pq-words
+brussels sprouts,food or drink,hard,pq-words
+bubble,object or tool,easy,pq-words
+bucket,object or tool,easy,quickdraw
+bug,creature,easy,pq-words
+bull,creature,medium,pq-words
+bulldozer,vehicle,medium,quickdraw
+bulletproof vest,clothing or accessory,hard,pq-words
+bumper cars,vehicle,medium,pq-words
+bunk bed,around the house,medium,pq-words
+bunker,places & outdoors,easy,pq-words
+burrito,food or drink,medium,pq-words
+bus,vehicle,core,quickdraw
+bus driver,person or job,easy,pq-words
+bus stop,places & outdoors,medium,pq-words
+bush,nature,easy,quickdraw
+butter,food or drink,easy,pq-words
+butterfly,creature,core,quickdraw
+button,object or tool,easy,pq-words
+cabbage,food or drink,medium,pq-words
+cabin,places & outdoors,easy,pq-words
+cabinet,around the house,easy,pq-words
+cactus,nature,easy,quickdraw
+café,places & outdoors,easy,pq-words
+cage,object or tool,easy,pq-words
+cake,food or drink,easy,quickdraw
+calculator,appliance or electronics,easy,quickdraw
+calendar,object or tool,easy,quickdraw
+camel,creature,core,quickdraw
+camera,appliance or electronics,core,quickdraw
+camouflage,nature,hard,quickdraw
+camp,places & outdoors,easy,pq-words
+campfire,places & outdoors,easy,quickdraw
+can opener,around the house,medium,pq-words
+canary,creature,medium,pq-words
+candle,object or tool,core,quickdraw
+candy,food or drink,easy,pq-words
+candy cane,food or drink,easy,pq-words
+candy floss,food or drink,medium,pq-words
+cannon,object or tool,easy,quickdraw
+canoe,vehicle,easy,quickdraw
+canyon,nature,medium,pq-words
+cape,clothing or accessory,easy,pq-words
+car,vehicle,core,quickdraw
+caravan,vehicle,hard,pq-words
+card,toy,core,pq-words
+carnival,places & outdoors,medium,pq-words
+carousel,fun & hobbies,medium,pq-words
+carpenter,person or job,hard,pq-words
+carpet,around the house,easy,pq-words
+carrot,food or drink,core,quickdraw
+cartwheel,fun & hobbies,hard,pq-words
+cash register,object or tool,medium,pq-words
+cashew,food or drink,medium,pq-words
+cashier,person or job,easy,pq-words
+casino,places & outdoors,medium,pq-words
+castle,places & outdoors,core,quickdraw
+cat,creature,core,quickdraw
+caterpillar,creature,medium,pq-words
+catfish,creature,hard,pq-words
+cauliflower,food or drink,medium,pq-words
+cave,nature,easy,pq-words
+caveman,person or job,medium,pq-words
+CD,appliance or electronics,medium,pq-words
+ceiling fan,around the house,medium,quickdraw
+cell phone,appliance or electronics,core,quickdraw
+cellar,around the house,medium,pq-words
+cello,fun & hobbies,easy,quickdraw
+cellphone tower,places & outdoors,medium,pq-words
+centipede,creature,medium,pq-words
+chair,around the house,core,quickdraw
+chalk,object or tool,easy,pq-words
+chameleon,creature,medium,pq-words
+champagne,food or drink,medium,pq-words
+chandelier,around the house,medium,quickdraw
+cheek,body part,easy,pq-words
+cheerleader,person or job,core,pq-words
+cheese,food or drink,core,pq-words
+cheesecake,food or drink,easy,pq-words
+cheetah,creature,easy,pq-words
+chef,person or job,easy,pq-words
+cherry,food or drink,easy,pq-words
+cherry tree,nature,medium,pq-words
+chess,toy,core,pq-words
+chest,object or tool,easy,pq-words
+chewing gum,food or drink,medium,pq-words
+chick,creature,medium,pq-words
+chicken,creature,core,pq-words
+chicken coop,places & outdoors,hard,pq-words
+chin,body part,easy,pq-words
+Chinese takeaway,food or drink,hard,pq-words
+chipmunk,creature,hard,pq-words
+chocolate,food or drink,easy,pq-words
+church,places & outdoors,easy,quickdraw
+cinema,places & outdoors,core,pq-words
+circle,shape or symbol,core,quickdraw
+circus,places & outdoors,easy,pq-words
+city,places & outdoors,easy,pq-words
+clam,creature,hard,pq-words
+clamp,object or tool,medium,pq-words
+clarinet,fun & hobbies,medium,quickdraw
+classroom,places & outdoors,easy,pq-words
+cleats,clothing or accessory,hard,pq-words
+cliff,nature,easy,pq-words
+climbing frame,toy,medium,pq-words
+cloak,clothing or accessory,medium,pq-words
+clock,object or tool,core,quickdraw
+closet,around the house,medium,pq-words
+clothesline,places & outdoors,medium,pq-words
+cloud,nature,core,quickdraw
+clover,nature,medium,pq-words
+clown,person or job,core,pq-words
+clownfish,creature,medium,pq-words
+coach,person or job,easy,pq-words
+cobra,creature,medium,pq-words
+cockroach,creature,medium,pq-words
+coconut,food or drink,easy,pq-words
+cocoon,creature,medium,pq-words
+coffee,food or drink,core,pq-words
+coffee bean,food or drink,medium,pq-words
+coffee cup,around the house,easy,quickdraw
+coin,object or tool,core,pq-words
+colander,around the house,medium,pq-words
+college,places & outdoors,medium,pq-words
+comedian,person or job,easy,pq-words
+comic book,object or tool,easy,pq-words
+compass,object or tool,medium,quickdraw
+computer,appliance or electronics,easy,quickdraw
+cone,object or tool,medium,pq-words
+construction site,places & outdoors,medium,pq-words
+controller,appliance or electronics,core,pq-words
+convertible,vehicle,hard,pq-words
+cookie,food or drink,core,quickdraw
+cookie jar,around the house,easy,pq-words
+cooler,object or tool,medium,quickdraw
+coral,nature,medium,pq-words
+corn,food or drink,easy,pq-words
+corn bread,food or drink,medium,pq-words
+cornfield,nature,medium,pq-words
+cornflakes,food or drink,easy,pq-words
+couch,around the house,core,quickdraw
+cough syrup,object or tool,medium,pq-words
+courthouse,places & outdoors,medium,pq-words
+courtyard,places & outdoors,hard,pq-words
+cow,creature,core,quickdraw
+cow bell,object or tool,medium,pq-words
+cowboy,person or job,core,pq-words
+coyote,creature,hard,pq-words
+crab,creature,easy,quickdraw
+crane,vehicle,medium,pq-words
+crate,object or tool,medium,pq-words
+crayon,object or tool,easy,quickdraw
+credit card,object or tool,medium,pq-words
+crescent,shape or symbol,medium,pq-words
+crib,around the house,hard,pq-words
+cricket,fun & hobbies,medium,pq-words
+crocodile,creature,easy,quickdraw
+croissant,food or drink,easy,pq-words
+cross,shape or symbol,medium,pq-words
+crow,creature,core,pq-words
+crowbar,object or tool,hard,pq-words
+crown,clothing or accessory,easy,quickdraw
+cruise ship,vehicle,medium,quickdraw
+crutch,object or tool,medium,pq-words
+crystal ball,object or tool,medium,pq-words
+cube,shape or symbol,core,pq-words
+cuckoo,creature,hard,pq-words
+cuckoo clock,object or tool,medium,pq-words
+cufflink,clothing or accessory,hard,pq-words
+cup,around the house,easy,quickdraw
+cupcake,food or drink,easy,pq-words
+curtain,around the house,easy,pq-words
+cyclist,person or job,easy,pq-words
+cylinder,shape or symbol,core,pq-words
+cymbal,fun & hobbies,medium,pq-words
+dachshund,creature,hard,pq-words
+dad,person or job,core,pq-words
+dagger,object or tool,medium,pq-words
+daisy,nature,medium,pq-words
+dam,places & outdoors,easy,pq-words
+dancer,person or job,core,pq-words
+dandelion,nature,hard,pq-words
+darts,fun & hobbies,easy,pq-words
+deer,creature,easy,pq-words
+demon,creature,medium,pq-words
+dentist,person or job,easy,pq-words
+desert,nature,core,pq-words
+desk,around the house,core,pq-words
+diamond,shape or symbol,core,quickdraw
+diaper,object or tool,medium,pq-words
+diary,object or tool,easy,pq-words
+dice,toy,core,pq-words
+dictionary,object or tool,easy,pq-words
+dimple,body part,medium,pq-words
+dinosaur,creature,core,pq-words
+diploma,object or tool,medium,pq-words
+disco,places & outdoors,easy,pq-words
+dishwasher,appliance or electronics,medium,quickdraw
+diver,person or job,easy,pq-words
+diving board,fun & hobbies,medium,quickdraw
+dock,places & outdoors,medium,pq-words
+doctor,person or job,core,pq-words
+dog,creature,core,quickdraw
+dog bed,object or tool,medium,pq-words
+doghouse,places & outdoors,medium,pq-words
+dogsled,vehicle,hard,pq-words
+doll,toy,core,pq-words
+dollhouse,toy,easy,pq-words
+dolphin,creature,easy,quickdraw
+dome,places & outdoors,medium,pq-words
+dominoes,toy,medium,pq-words
+donkey,creature,easy,pq-words
+donut,food or drink,core,quickdraw
+door,around the house,core,quickdraw
+doormat,around the house,medium,pq-words
+dragon,creature,easy,quickdraw
+dragonfly,creature,medium,pq-words
+drain,around the house,medium,pq-words
+drawbridge,places & outdoors,medium,pq-words
+drawer,around the house,medium,pq-words
+dress,clothing or accessory,easy,pq-words
+dresser,around the house,medium,quickdraw
+dressing room,places & outdoors,easy,pq-words
+drill,object or tool,medium,quickdraw
+drone,appliance or electronics,easy,pq-words
+drum stick,fun & hobbies,medium,pq-words
+drummer,person or job,core,pq-words
+drums,fun & hobbies,core,quickdraw
+duck,creature,core,quickdraw
+dumbbell,fun & hobbies,medium,quickdraw
+duster,object or tool,medium,pq-words
+dwarf,creature,core,pq-words
+dynamite,object or tool,easy,pq-words
+eagle,creature,medium,pq-words
+ear,body part,core,quickdraw
+earring,clothing or accessory,medium,pq-words
+earth,space,easy,pq-words
+earthquake,nature,medium,pq-words
+easel,fun & hobbies,hard,pq-words
+eclipse,space,hard,pq-words
+eel,creature,medium,pq-words
+egg,food or drink,core,pq-words
+egg cup,around the house,medium,pq-words
+egg roll,food or drink,hard,pq-words
+eggplant,food or drink,hard,pq-words
+elbow,body part,easy,quickdraw
+electric eel,creature,hard,pq-words
+elephant,creature,core,quickdraw
+elevator,around the house,easy,pq-words
+elf,creature,easy,pq-words
+elk,creature,hard,pq-words
+ellipse,shape or symbol,core,pq-words
+emu,creature,hard,pq-words
+envelope,object or tool,easy,quickdraw
+eraser,object or tool,easy,quickdraw
+escalator,around the house,easy,pq-words
+exclamation mark,shape or symbol,easy,pq-words
+extension cord,appliance or electronics,medium,pq-words
+eye,body part,core,quickdraw
+eye patch,clothing or accessory,medium,pq-words
+eyeball,body part,easy,pq-words
+eyebrow,body part,easy,pq-words
+eyeglasses,clothing or accessory,core,quickdraw
+face,body part,core,quickdraw
+factory,places & outdoors,easy,pq-words
+false teeth,body part,medium,pq-words
+family,person or job,core,pq-words
+fan,appliance or electronics,easy,quickdraw
+fang,body part,medium,pq-words
+farm,places & outdoors,core,pq-words
+farmer,person or job,core,pq-words
+fart cushion,toy,medium,pq-words
+fashion designer,person or job,medium,pq-words
+faucet,around the house,medium,pq-words
+feather,nature,easy,quickdraw
+fence,places & outdoors,easy,quickdraw
+fencing,fun & hobbies,medium,pq-words
+fern,nature,medium,pq-words
+ferret,creature,medium,pq-words
+Ferris wheel,fun & hobbies,hard,pq-words
+ferry,vehicle,medium,pq-words
+fig,food or drink,hard,pq-words
+finger,body part,easy,quickdraw
+fingerprint,body part,medium,pq-words
+fire,nature,core,pq-words
+fire breather,person or job,medium,pq-words
+fire hydrant,places & outdoors,medium,quickdraw
+firefighter,person or job,easy,pq-words
+firefly,creature,easy,pq-words
+fireplace,around the house,easy,quickdraw
+firetruck,vehicle,easy,quickdraw
+firework,places & outdoors,easy,pq-words
+first aid kit,object or tool,easy,pq-words
+fish,creature,core,quickdraw
+fisherman,person or job,easy,pq-words
+fishing pole,fun & hobbies,medium,pq-words
+fist,body part,easy,pq-words
+fitness trainer,person or job,medium,pq-words
+flag,object or tool,core,pq-words
+flagpole,places & outdoors,medium,pq-words
+flamingo,creature,medium,quickdraw
+flashlight,object or tool,core,quickdraw
+flask,object or tool,hard,pq-words
+flea market,places & outdoors,medium,pq-words
+flesh eating plant,nature,hard,pq-words
+flip flops,clothing or accessory,easy,quickdraw
+flippers,clothing or accessory,medium,pq-words
+floor lamp,around the house,medium,quickdraw
+florist,person or job,hard,pq-words
+flower,nature,core,quickdraw
+flower girl,person or job,medium,pq-words
+flute,fun & hobbies,core,pq-words
+fly,creature,core,pq-words
+fly swatter,object or tool,medium,pq-words
+flying saucer,space,easy,quickdraw
+flying squirrel,creature,medium,pq-words
+fog,nature,easy,pq-words
+folder,object or tool,hard,pq-words
+foot,body part,core,quickdraw
+football,fun & hobbies,core,pq-words
+forehead,body part,easy,pq-words
+forest,nature,core,pq-words
+fork,around the house,core,quickdraw
+fort,places & outdoors,easy,pq-words
+fortune cookie,food or drink,medium,pq-words
+fountain,places & outdoors,easy,pq-words
+fox,creature,easy,pq-words
+freckles,body part,medium,pq-words
+fried chicken,food or drink,medium,pq-words
+fries,food or drink,easy,pq-words
+frisbee,fun & hobbies,core,pq-words
+frog,creature,easy,quickdraw
+frown,body part,easy,pq-words
+frying pan,around the house,easy,quickdraw
+game console,appliance or electronics,easy,pq-words
+garage,places & outdoors,core,pq-words
+garbage truck,vehicle,easy,pq-words
+garden,places & outdoors,core,quickdraw
+garden hose,object or tool,medium,quickdraw
+garden swing,places & outdoors,medium,pq-words
+garlic,food or drink,medium,pq-words
+gate,places & outdoors,easy,pq-words
+gazebo,places & outdoors,hard,pq-words
+geyser,nature,hard,pq-words
+ghost,creature,core,pq-words
+giant,creature,core,pq-words
+gift,object or tool,easy,pq-words
+gingerbread man,food or drink,medium,pq-words
+giraffe,creature,core,quickdraw
+girl,person or job,core,pq-words
+glacier,nature,hard,pq-words
+glass,around the house,easy,pq-words
+glass blower,person or job,hard,pq-words
+globe,object or tool,medium,pq-words
+glove,clothing or accessory,easy,pq-words
+glue stick,object or tool,medium,pq-words
+gnome,creature,medium,pq-words
+goalie,person or job,easy,pq-words
+goat,creature,core,pq-words
+goatee,body part,medium,quickdraw
+goblin,creature,medium,pq-words
+goggles,object or tool,medium,pq-words
+goldfish,creature,easy,pq-words
+golf,fun & hobbies,core,pq-words
+golf cart,vehicle,medium,pq-words
+golf club,fun & hobbies,medium,quickdraw
+golf course,places & outdoors,medium,pq-words
+golfer,person or job,easy,pq-words
+gong,fun & hobbies,medium,pq-words
+goose,creature,hard,pq-words
+gorilla,creature,easy,pq-words
+grandma,person or job,core,pq-words
+grandpa,person or job,core,pq-words
+grapefruit,food or drink,easy,pq-words
+grapes,food or drink,easy,quickdraw
+grass,nature,easy,quickdraw
+grasshopper,creature,medium,pq-words
+gravestone,object or tool,easy,pq-words
+graveyard,places & outdoors,medium,pq-words
+greenhouse,places & outdoors,medium,pq-words
+grenade,object or tool,easy,pq-words
+grill,places & outdoors,medium,pq-words
+grilled cheese sandwich,food or drink,hard,pq-words
+groom,person or job,medium,pq-words
+guinea pig,creature,easy,pq-words
+guitar,fun & hobbies,core,quickdraw
+guitarist,person or job,core,pq-words
+gumboots,clothing or accessory,hard,pq-words
+gun,object or tool,core,pq-words
+gym,places & outdoors,easy,pq-words
+gymnast,person or job,easy,pq-words
+hail,nature,easy,pq-words
+hair,body part,core,pq-words
+hair dryer,appliance or electronics,easy,pq-words
+ham,food or drink,easy,pq-words
+hamburger,food or drink,core,quickdraw
+hammer,object or tool,core,quickdraw
+hammock,around the house,hard,pq-words
+hamster,creature,core,pq-words
+hand,body part,core,quickdraw
+handcuffs,object or tool,medium,pq-words
+handkerchief,object or tool,easy,pq-words
+handyman,person or job,medium,pq-words
+harbor,places & outdoors,easy,pq-words
+harp,fun & hobbies,easy,quickdraw
+hat,clothing or accessory,core,quickdraw
+haunted house,places & outdoors,easy,pq-words
+head,body part,easy,pq-words
+headphones,appliance or electronics,core,quickdraw
+hearse,vehicle,hard,pq-words
+heart,shape or symbol,core,pq-words
+heater,appliance or electronics,medium,pq-words
+hedge,nature,medium,pq-words
+hedgehog,creature,medium,quickdraw
+helicopter,vehicle,easy,quickdraw
+helmet,clothing or accessory,easy,quickdraw
+hexagon,shape or symbol,core,quickdraw
+hide and seek,fun & hobbies,medium,pq-words
+high jump,fun & hobbies,medium,pq-words
+hill,nature,easy,pq-words
+hippo,creature,easy,pq-words
+hockey,fun & hobbies,core,pq-words
+hockey puck,fun & hobbies,easy,quickdraw
+hockey stick,fun & hobbies,easy,quickdraw
+honey,food or drink,easy,pq-words
+hoodie,clothing or accessory,easy,pq-words
+hook,object or tool,core,pq-words
+hopscotch,fun & hobbies,hard,pq-words
+horse,creature,core,quickdraw
+hospital,places & outdoors,core,quickdraw
+hot air balloon,vehicle,easy,quickdraw
+hot chocolate,food or drink,easy,pq-words
+hot dog,food or drink,easy,quickdraw
+hot tub,around the house,medium,quickdraw
+hotel,places & outdoors,core,pq-words
+hotel room,places & outdoors,medium,pq-words
+hourglass,object or tool,medium,quickdraw
+house,places & outdoors,core,quickdraw
+house painter,person or job,hard,pq-words
+house plant,nature,easy,quickdraw
+houseboat,vehicle,hard,pq-words
+hummingbird,creature,medium,pq-words
+hurdle,fun & hobbies,medium,pq-words
+hurricane,nature,medium,quickdraw
+hut,places & outdoors,easy,pq-words
+ice cream,food or drink,core,quickdraw
+ice cream sundae,food or drink,hard,pq-words
+ice cream truck,vehicle,medium,pq-words
+ice fishing,fun & hobbies,hard,pq-words
+igloo,places & outdoors,medium,pq-words
+ironing board,appliance or electronics,medium,pq-words
+island,nature,core,pq-words
+ivy,nature,medium,pq-words
+jacket,clothing or accessory,easy,quickdraw
+jail,places & outdoors,easy,quickdraw
+jam,food or drink,easy,pq-words
+janitor,person or job,easy,pq-words
+jar,around the house,easy,pq-words
+javelin,fun & hobbies,hard,pq-words
+jeans,clothing or accessory,easy,pq-words
+jeep,vehicle,medium,pq-words
+jelly,food or drink,easy,pq-words
+jellyfish,creature,easy,pq-words
+journalist,person or job,medium,pq-words
+joystick,appliance or electronics,easy,pq-words
+judo,fun & hobbies,core,pq-words
+jug,around the house,medium,pq-words
+juice,food or drink,easy,pq-words
+jungle,nature,easy,pq-words
+kale,food or drink,hard,pq-words
+kangaroo,creature,core,quickdraw
+karate,fun & hobbies,easy,pq-words
+kayak,vehicle,medium,pq-words
+ketchup,food or drink,easy,pq-words
+kettle,around the house,medium,pq-words
+key,object or tool,core,quickdraw
+key ring,object or tool,medium,pq-words
+keyboard,appliance or electronics,core,quickdraw
+kilt,clothing or accessory,hard,pq-words
+king,person or job,easy,pq-words
+kiosk,places & outdoors,medium,pq-words
+kitchen,around the house,core,pq-words
+kite,toy,easy,pq-words
+kiwi,food or drink,medium,pq-words
+knee,body part,easy,quickdraw
+knife,around the house,core,quickdraw
+knight,person or job,easy,pq-words
+knuckle,body part,hard,pq-words
+koala,creature,easy,pq-words
+komodo dragon,creature,hard,pq-words
+laboratory,places & outdoors,easy,pq-words
+ladder,object or tool,easy,quickdraw
+ladle,around the house,hard,pq-words
+ladybug,creature,easy,pq-words
+lake,nature,easy,pq-words
+lamp,appliance or electronics,core,pq-words
+lantern,object or tool,medium,quickdraw
+laptop,appliance or electronics,core,quickdraw
+lasagna,food or drink,easy,pq-words
+lawn mower,appliance or electronics,easy,pq-words
+lawyer,person or job,easy,pq-words
+leaf,nature,core,quickdraw
+leech,creature,medium,pq-words
+leg,body part,core,quickdraw
+leg warmers,clothing or accessory,medium,pq-words
+lemon,food or drink,easy,pq-words
+lemonade,food or drink,easy,pq-words
+leprechaun,creature,hard,pq-words
+letter,object or tool,easy,pq-words
+librarian,person or job,medium,pq-words
+library,places & outdoors,core,pq-words
+license plate,vehicle,hard,pq-words
+lid,object or tool,easy,pq-words
+lifeguard,person or job,medium,pq-words
+light bulb,appliance or electronics,easy,quickdraw
+lighter,object or tool,medium,quickdraw
+lighthouse,places & outdoors,easy,quickdraw
+lightning,nature,core,quickdraw
+lily,nature,medium,pq-words
+lime,food or drink,easy,pq-words
+limousine,vehicle,medium,pq-words
+line,shape or symbol,core,quickdraw
+lion,creature,easy,quickdraw
+lip,body part,easy,pq-words
+lipstick,clothing or accessory,medium,quickdraw
+litter box,object or tool,medium,pq-words
+living room,around the house,easy,pq-words
+lizard,creature,easy,pq-words
+llama,creature,medium,pq-words
+lobster,creature,medium,quickdraw
+lock,object or tool,easy,pq-words
+locker,object or tool,medium,pq-words
+locksmith,person or job,medium,pq-words
+log,nature,medium,pq-words
+log cabin,places & outdoors,medium,pq-words
+lollipop,food or drink,core,quickdraw
+lunchbox,object or tool,easy,pq-words
+lung,body part,easy,pq-words
+macaw,creature,hard,pq-words
+magazine,object or tool,easy,pq-words
+magician,person or job,easy,pq-words
+magnet,object or tool,core,pq-words
+maid,person or job,medium,pq-words
+mailbox,places & outdoors,easy,quickdraw
+mailman,person or job,easy,pq-words
+mallet,fun & hobbies,hard,pq-words
+man,person or job,core,pq-words
+mango,food or drink,easy,pq-words
+mannequin,object or tool,hard,pq-words
+mansion,places & outdoors,medium,pq-words
+map,object or tool,core,quickdraw
+marina,places & outdoors,hard,pq-words
+marker,object or tool,easy,quickdraw
+mascot,fun & hobbies,medium,pq-words
+mashed potatoes,food or drink,medium,pq-words
+mask,clothing or accessory,medium,pq-words
+matches,object or tool,easy,quickdraw
+mattress,around the house,easy,pq-words
+mayonnaise,food or drink,easy,pq-words
+meat,food or drink,easy,pq-words
+mechanic,person or job,easy,pq-words
+medal,object or tool,easy,pq-words
+meerkat,creature,medium,pq-words
+megaphone,appliance or electronics,easy,quickdraw
+melon,food or drink,easy,pq-words
+mermaid,creature,medium,quickdraw
+metal detector,appliance or electronics,hard,pq-words
+metronome,fun & hobbies,easy,pq-words
+microphone,appliance or electronics,core,quickdraw
+microscope,object or tool,medium,pq-words
+microwave,appliance or electronics,easy,quickdraw
+milk,food or drink,core,pq-words
+Milky Way,space,medium,pq-words
+mill,places & outdoors,easy,pq-words
+mime,person or job,easy,pq-words
+minigolf,fun & hobbies,medium,pq-words
+minivan,vehicle,hard,pq-words
+mirror,around the house,easy,pq-words
+mitt,clothing or accessory,hard,pq-words
+mitten,clothing or accessory,medium,pq-words
+moat,places & outdoors,medium,pq-words
+mom,person or job,core,pq-words
+money,object or tool,easy,pq-words
+monkey,creature,easy,quickdraw
+monster,creature,easy,pq-words
+monument,places & outdoors,medium,pq-words
+moon,nature,core,quickdraw
+mop,object or tool,easy,pq-words
+mosque,places & outdoors,easy,pq-words
+mosquito,creature,easy,quickdraw
+moss,nature,medium,pq-words
+moth,creature,easy,pq-words
+motorbike,vehicle,easy,quickdraw
+mountain,nature,core,quickdraw
+mountain climber,person or job,medium,pq-words
+mouse,creature,core,quickdraw
+mouse trap,object or tool,hard,pq-words
+moustache,body part,easy,quickdraw
+mouth,body part,easy,quickdraw
+mouth organ,fun & hobbies,medium,pq-words
+muffin,food or drink,easy,pq-words
+mug,around the house,easy,quickdraw
+mule,creature,medium,pq-words
+muscle,body part,medium,pq-words
+museum,places & outdoors,easy,pq-words
+mushroom,food or drink,easy,quickdraw
+mussel,food or drink,hard,pq-words
+mustard,food or drink,easy,pq-words
+nail,object or tool,easy,quickdraw
+nail polish,object or tool,medium,pq-words
+napkin,around the house,easy,pq-words
+neck,body part,easy,pq-words
+necklace,clothing or accessory,easy,quickdraw
+needle,object or tool,easy,pq-words
+nest,nature,easy,pq-words
+newsboy,person or job,medium,pq-words
+newspaper,object or tool,easy,pq-words
+nightgown,clothing or accessory,medium,pq-words
+ninja,person or job,core,pq-words
+noodles,food or drink,easy,pq-words
+nose,body part,core,quickdraw
+note,shape or symbol,easy,pq-words
+notepad,object or tool,easy,pq-words
+nuclear reactor,places & outdoors,medium,pq-words
+nugget,food or drink,medium,pq-words
+nun,person or job,easy,pq-words
+nurse,person or job,easy,pq-words
+nut,food or drink,easy,pq-words
+oar,fun & hobbies,hard,pq-words
+oasis,nature,medium,pq-words
+oatmeal,food or drink,medium,pq-words
+obelisk,places & outdoors,hard,pq-words
+oboe,fun & hobbies,hard,pq-words
+observatory,places & outdoors,hard,pq-words
+ocean,nature,core,quickdraw
+octagon,shape or symbol,medium,quickdraw
+octopus,creature,easy,quickdraw
+office,places & outdoors,easy,pq-words
+olive,food or drink,easy,pq-words
+olive branch,nature,medium,pq-words
+Olympics,fun & hobbies,easy,pq-words
+omelette,food or drink,easy,pq-words
+onion,food or drink,easy,quickdraw
+onion rings,food or drink,hard,pq-words
+opera house,places & outdoors,medium,pq-words
+orange,food or drink,core,pq-words
+ostrich,creature,medium,pq-words
+oven,appliance or electronics,easy,quickdraw
+owl,creature,core,quickdraw
+oyster,creature,hard,pq-words
+paddle,fun & hobbies,easy,pq-words
+pagoda,places & outdoors,hard,pq-words
+paint can,object or tool,medium,quickdraw
+paintbrush,object or tool,easy,quickdraw
+painting,fun & hobbies,easy,pq-words
+pajamas,clothing or accessory,easy,pq-words
+palace,places & outdoors,core,pq-words
+paleontologist,person or job,hard,pq-words
+palm reader,person or job,medium,pq-words
+palm tree,nature,easy,quickdraw
+pancake,food or drink,core,pq-words
+panda,creature,core,quickdraw
+pantry,around the house,medium,pq-words
+pants,clothing or accessory,easy,quickdraw
+papaya,food or drink,hard,pq-words
+paper,object or tool,core,pq-words
+paper clip,object or tool,easy,quickdraw
+paper shredder,appliance or electronics,medium,pq-words
+paper towel,object or tool,medium,pq-words
+parachute,object or tool,medium,quickdraw
+parakeet,creature,hard,pq-words
+park,places & outdoors,easy,pq-words
+parrot,creature,medium,quickdraw
+passport,object or tool,easy,quickdraw
+peach,food or drink,easy,pq-words
+peanut,food or drink,easy,quickdraw
+pear,food or drink,core,quickdraw
+peas,food or drink,easy,quickdraw
+pelican,creature,medium,pq-words
+pen,object or tool,core,pq-words
+pencil,object or tool,core,quickdraw
+penguin,creature,core,quickdraw
+pentagon,shape or symbol,medium,pq-words
+perfume,object or tool,easy,pq-words
+periscope,object or tool,hard,pq-words
+petal,nature,medium,pq-words
+petrol station,places & outdoors,hard,pq-words
+pharmacist,person or job,medium,pq-words
+pharmacy,places & outdoors,easy,pq-words
+phone booth,places & outdoors,hard,pq-words
+phone charger,appliance or electronics,medium,pq-words
+photograph,fun & hobbies,medium,pq-words
+photographer,person or job,core,pq-words
+pianist,person or job,core,pq-words
+piano,fun & hobbies,core,quickdraw
+pickaxe,object or tool,medium,pq-words
+pickup truck,vehicle,medium,quickdraw
+picture frame,around the house,easy,quickdraw
+pie,food or drink,core,pq-words
+pier,places & outdoors,medium,pq-words
+pig,creature,core,quickdraw
+pigeon,creature,medium,pq-words
+pill,object or tool,easy,pq-words
+pillow,around the house,core,quickdraw
+pilot,person or job,core,pq-words
+pina colada,food or drink,hard,pq-words
+pincushion,object or tool,hard,pq-words
+pineapple,food or drink,easy,quickdraw
+ping pong,fun & hobbies,core,pq-words
+pinwheel,toy,medium,pq-words
+pipe,object or tool,medium,pq-words
+piranha,creature,medium,pq-words
+pirate,person or job,easy,pq-words
+pizza,food or drink,core,quickdraw
+planet,space,core,pq-words
+plate,around the house,core,pq-words
+platypus,creature,medium,pq-words
+playground,places & outdoors,core,pq-words
+pliers,object or tool,medium,quickdraw
+plow,object or tool,medium,pq-words
+plum,food or drink,hard,pq-words
+plumber,person or job,easy,pq-words
+pocket knife,object or tool,medium,pq-words
+poet,person or job,easy,pq-words
+pogo stick,toy,medium,pq-words
+polar bear,creature,medium,pq-words
+police car,vehicle,easy,quickdraw
+police dog,creature,medium,pq-words
+police officer,person or job,core,pq-words
+polo shirt,clothing or accessory,hard,pq-words
+pond,nature,medium,quickdraw
+ponytail,body part,medium,pq-words
+poodle,creature,easy,pq-words
+pool,places & outdoors,core,quickdraw
+popcorn,food or drink,easy,pq-words
+popsicle,food or drink,easy,quickdraw
+porch,places & outdoors,medium,pq-words
+portrait,fun & hobbies,easy,pq-words
+post office,places & outdoors,medium,pq-words
+postcard,object or tool,medium,quickdraw
+poster,object or tool,easy,pq-words
+pot,around the house,easy,pq-words
+potato,food or drink,core,quickdraw
+potter,person or job,hard,pq-words
+power outlet,around the house,medium,quickdraw
+power plant,places & outdoors,easy,pq-words
+power pole,places & outdoors,hard,pq-words
+prairie dog,creature,hard,pq-words
+prawn,food or drink,hard,pq-words
+pretzel,food or drink,easy,pq-words
+price tag,object or tool,medium,pq-words
+priest,person or job,medium,pq-words
+prince,person or job,core,pq-words
+princess,person or job,core,pq-words
+printer,appliance or electronics,easy,pq-words
+pudding,food or drink,easy,pq-words
+puffin,creature,hard,pq-words
+pumpkin,food or drink,easy,pq-words
+punching bag,fun & hobbies,medium,pq-words
+puppet,toy,medium,pq-words
+purse,clothing or accessory,easy,quickdraw
+puzzle,toy,core,pq-words
+pyramid,shape or symbol,core,pq-words
+python,creature,medium,pq-words
+queen,person or job,core,pq-words
+queen bee,creature,medium,pq-words
+question mark,shape or symbol,easy,pq-words
+quicksand,nature,easy,pq-words
+quill,object or tool,hard,pq-words
+quilt,around the house,hard,pq-words
+quiver,object or tool,hard,pq-words
+rabbit,creature,core,quickdraw
+raccoon,creature,medium,quickdraw
+racer,person or job,easy,pq-words
+radiator,appliance or electronics,medium,pq-words
+radio,appliance or electronics,easy,quickdraw
+radio tower,places & outdoors,medium,pq-words
+radish,food or drink,medium,pq-words
+raft,vehicle,hard,pq-words
+rain,nature,core,quickdraw
+rainbow,nature,core,quickdraw
+raincoat,clothing or accessory,medium,pq-words
+raisin,food or drink,medium,pq-words
+rake,object or tool,medium,quickdraw
+ranch,places & outdoors,hard,pq-words
+raspberry,food or drink,medium,pq-words
+rat,creature,core,pq-words
+receipt,object or tool,medium,pq-words
+reef,nature,medium,pq-words
+referee,person or job,easy,pq-words
+refrigerator,appliance or electronics,easy,pq-words
+remote control,appliance or electronics,medium,quickdraw
+restaurant,places & outdoors,easy,pq-words
+rhinoceros,creature,medium,quickdraw
+rib,body part,medium,pq-words
+ribbon,clothing or accessory,medium,pq-words
+ribcage,body part,medium,pq-words
+rice,food or drink,easy,pq-words
+rifle,object or tool,easy,quickdraw
+ring,clothing or accessory,core,pq-words
+river,nature,core,quickdraw
+road,places & outdoors,easy,pq-words
+road sign,places & outdoors,easy,pq-words
+robe,clothing or accessory,medium,pq-words
+robot,toy,core,pq-words
+rocket,space,core,pq-words
+rocking chair,around the house,medium,pq-words
+rocking horse,toy,medium,pq-words
+rodeo,fun & hobbies,medium,pq-words
+roller coaster,fun & hobbies,easy,quickdraw
+rollerskates,fun & hobbies,medium,quickdraw
+roof,places & outdoors,easy,pq-words
+rooster,creature,medium,pq-words
+rope,object or tool,core,pq-words
+rose,nature,easy,pq-words
+roundabout,places & outdoors,easy,pq-words
+rower,person or job,easy,pq-words
+rubber band,object or tool,medium,pq-words
+rubber duck,toy,core,pq-words
+rubber gloves,object or tool,medium,pq-words
+s'mores,food or drink,hard,pq-words
+saddle,object or tool,medium,pq-words
+safe,object or tool,hard,pq-words
+safety pin,object or tool,hard,pq-words
+sailboat,vehicle,easy,quickdraw
+sailor,person or job,easy,pq-words
+salad,food or drink,easy,pq-words
+salamander,creature,easy,pq-words
+salmon,creature,medium,pq-words
+sand,nature,core,pq-words
+sandcastle,places & outdoors,easy,pq-words
+sandpit,toy,medium,pq-words
+sandwich,food or drink,core,quickdraw
+satellite,space,easy,pq-words
+satellite dish,appliance or electronics,hard,pq-words
+saw,object or tool,core,quickdraw
+saxophone,fun & hobbies,medium,quickdraw
+scaffold,places & outdoors,medium,pq-words
+scarecrow,places & outdoors,medium,pq-words
+scarf,clothing or accessory,easy,pq-words
+school,places & outdoors,core,pq-words
+school bus,vehicle,easy,quickdraw
+scientist,person or job,medium,pq-words
+scissors,object or tool,core,quickdraw
+scooter,vehicle,medium,pq-words
+scorpion,creature,medium,quickdraw
+screw,object or tool,medium,pq-words
+screwdriver,object or tool,easy,quickdraw
+scuba diving,fun & hobbies,hard,pq-words
+sculpture,fun & hobbies,medium,pq-words
+sea turtle,creature,medium,quickdraw
+sea urchin,creature,hard,pq-words
+seagull,creature,medium,pq-words
+seahorse,creature,medium,pq-words
+seashell,nature,easy,pq-words
+seaweed,nature,easy,pq-words
+seed,nature,easy,pq-words
+seesaw,toy,medium,quickdraw
+shampoo,object or tool,easy,pq-words
+shark,creature,easy,quickdraw
+shed,places & outdoors,easy,pq-words
+sheep,creature,core,quickdraw
+shelf,around the house,medium,pq-words
+sheriff,person or job,medium,pq-words
+ship,vehicle,core,pq-words
+shoe,clothing or accessory,core,quickdraw
+shoelace,clothing or accessory,medium,pq-words
+shooting star,space,medium,pq-words
+shop,places & outdoors,core,pq-words
+shopping cart,object or tool,medium,pq-words
+shopping mall,places & outdoors,easy,pq-words
+shorts,clothing or accessory,easy,quickdraw
+shovel,object or tool,core,quickdraw
+shower,around the house,easy,pq-words
+shower curtain,object or tool,medium,pq-words
+sidewalk,places & outdoors,core,pq-words
+silo,places & outdoors,medium,pq-words
+singer,person or job,core,pq-words
+sink,around the house,easy,quickdraw
+sixpack,body part,medium,pq-words
+skateboard,fun & hobbies,easy,quickdraw
+skating,fun & hobbies,medium,pq-words
+skating rink,places & outdoors,hard,pq-words
+skeleton,body part,core,pq-words
+ski,fun & hobbies,medium,pq-words
+ski goggles,clothing or accessory,hard,pq-words
+skier,person or job,easy,pq-words
+skirt,clothing or accessory,core,pq-words
+skull,body part,easy,quickdraw
+skunk,creature,hard,pq-words
+sky,nature,easy,pq-words
+skyscraper,places & outdoors,easy,quickdraw
+slam dunk,fun & hobbies,medium,pq-words
+sled,fun & hobbies,medium,pq-words
+sleeping bag,object or tool,medium,quickdraw
+sleigh,vehicle,medium,pq-words
+slide,toy,easy,pq-words
+slippers,clothing or accessory,easy,pq-words
+sloth,creature,hard,pq-words
+smile,body part,easy,pq-words
+smiley face,shape or symbol,core,quickdraw
+smoke,nature,easy,pq-words
+snail,creature,easy,quickdraw
+snake,creature,core,quickdraw
+snorkel,object or tool,medium,quickdraw
+snow boots,clothing or accessory,medium,pq-words
+snowball,nature,medium,pq-words
+snowball fight,fun & hobbies,easy,pq-words
+snowboard,fun & hobbies,easy,pq-words
+snowflake,nature,core,quickdraw
+snowman,creature,easy,quickdraw
+soccer,fun & hobbies,core,pq-words
+soccer ball,fun & hobbies,core,quickdraw
+soccer field,fun & hobbies,easy,pq-words
+soccer goal,fun & hobbies,easy,pq-words
+sock,clothing or accessory,core,quickdraw
+soda,food or drink,easy,pq-words
+soldier,person or job,core,pq-words
+sombrero,clothing or accessory,medium,pq-words
+soup,food or drink,core,pq-words
+space shuttle,space,medium,pq-words
+spaghetti,food or drink,core,pq-words
+spare rib,food or drink,medium,pq-words
+spare tyre,vehicle,hard,pq-words
+speaker,appliance or electronics,core,pq-words
+spear,object or tool,easy,pq-words
+speed bump,places & outdoors,easy,pq-words
+speedboat,vehicle,medium,quickdraw
+sphere,shape or symbol,core,pq-words
+sphinx,places & outdoors,medium,pq-words
+spider,creature,core,quickdraw
+spider web,creature,easy,pq-words
+spine,body part,medium,pq-words
+spinning wheel,object or tool,medium,pq-words
+sponge,object or tool,easy,pq-words
+spoon,around the house,core,quickdraw
+spreadsheet,object or tool,hard,quickdraw
+sprinkler,places & outdoors,medium,pq-words
+sprout,nature,hard,pq-words
+spy,person or job,easy,pq-words
+square,shape or symbol,core,quickdraw
+squid,creature,medium,pq-words
+squiggle,shape or symbol,easy,quickdraw
+squirrel,creature,medium,quickdraw
+stable,places & outdoors,easy,pq-words
+stadium,places & outdoors,easy,pq-words
+stairs,around the house,core,quickdraw
+star,nature,core,quickdraw
+starfish,creature,easy,pq-words
+statue,places & outdoors,easy,pq-words
+steak,food or drink,easy,quickdraw
+stereo,appliance or electronics,medium,quickdraw
+stethoscope,object or tool,medium,quickdraw
+stewardess,person or job,medium,pq-words
+stick,nature,easy,pq-words
+sticky tape,object or tool,medium,pq-words
+stingray,creature,medium,pq-words
+stitches,object or tool,medium,quickdraw
+stomach,body part,easy,pq-words
+stone,nature,core,pq-words
+stool,around the house,easy,pq-words
+stop sign,places & outdoors,easy,quickdraw
+stork,creature,hard,pq-words
+storm,nature,easy,pq-words
+stove,appliance or electronics,medium,quickdraw
+straw,around the house,easy,pq-words
+strawberry,food or drink,easy,quickdraw
+street artist,person or job,medium,pq-words
+streetlight,places & outdoors,easy,quickdraw
+string bean,food or drink,medium,quickdraw
+stroller,object or tool,easy,pq-words
+student,person or job,easy,pq-words
+submarine,vehicle,medium,quickdraw
+sugar cube,food or drink,medium,pq-words
+suitcase,object or tool,easy,quickdraw
+sumo wrestler,person or job,medium,pq-words
+sun,nature,core,quickdraw
+sunflower,nature,easy,pq-words
+sunglasses,clothing or accessory,easy,pq-words
+sunrise,nature,easy,pq-words
+sunset,nature,easy,pq-words
+superhero,person or job,core,pq-words
+supermarket,places & outdoors,core,pq-words
+supermodel,person or job,easy,pq-words
+supernova,space,hard,pq-words
+surfboard,fun & hobbies,medium,pq-words
+surfer,person or job,core,pq-words
+sushi,food or drink,medium,pq-words
+SUV,vehicle,hard,pq-words
+swamp,nature,medium,pq-words
+swan,creature,easy,quickdraw
+sweater,clothing or accessory,easy,quickdraw
+sweatpants,clothing or accessory,medium,pq-words
+sweet potato,food or drink,medium,pq-words
+swimmer,person or job,core,pq-words
+swing set,toy,easy,quickdraw
+swiss cheese,food or drink,hard,pq-words
+sword,object or tool,easy,quickdraw
+swordfish,creature,hard,pq-words
+syringe,object or tool,medium,quickdraw
+t-shirt,clothing or accessory,easy,quickdraw
+table,around the house,core,quickdraw
+tablet,appliance or electronics,core,pq-words
+taco,food or drink,easy,pq-words
+tadpole,creature,hard,pq-words
+tail,body part,easy,pq-words
+tambourine,fun & hobbies,medium,pq-words
+tank,vehicle,easy,pq-words
+tank top,clothing or accessory,medium,pq-words
+tape measure,object or tool,medium,pq-words
+tarantula,creature,hard,pq-words
+target,fun & hobbies,medium,pq-words
+tattoo,body part,easy,pq-words
+taxi,vehicle,easy,pq-words
+tea,food or drink,core,pq-words
+tea bag,food or drink,easy,pq-words
+tea party,fun & hobbies,medium,pq-words
+teacher,person or job,core,pq-words
+teapot,around the house,easy,quickdraw
+teddy bear,toy,core,quickdraw
+tee,fun & hobbies,medium,pq-words
+teenager,person or job,medium,pq-words
+telephone,appliance or electronics,easy,quickdraw
+telescope,space,hard,pq-words
+television,appliance or electronics,core,quickdraw
+temple,places & outdoors,easy,pq-words
+tennis,fun & hobbies,core,pq-words
+tennis racquet,fun & hobbies,easy,quickdraw
+tent,places & outdoors,easy,quickdraw
+tentacle,body part,medium,pq-words
+The Eiffel Tower,places & outdoors,medium,quickdraw
+The Great Wall of China,places & outdoors,hard,quickdraw
+theatre,places & outdoors,easy,pq-words
+thermometer,object or tool,hard,pq-words
+thief,person or job,core,pq-words
+thistle,nature,hard,pq-words
+thorn,nature,easy,pq-words
+thread,object or tool,medium,pq-words
+throne,around the house,medium,pq-words
+thumb,body part,medium,pq-words
+ticket,object or tool,easy,pq-words
+tiger,creature,easy,quickdraw
+timpani,fun & hobbies,hard,pq-words
+tissue,object or tool,easy,pq-words
+toast,food or drink,easy,pq-words
+toaster,appliance or electronics,easy,quickdraw
+toe,body part,easy,quickdraw
+toga,clothing or accessory,hard,pq-words
+toilet,around the house,core,quickdraw
+toilet paper,object or tool,easy,pq-words
+tomato,food or drink,core,pq-words
+tomato sauce,food or drink,easy,pq-words
+tongue,body part,easy,pq-words
+tooth,body part,easy,quickdraw
+toothbrush,object or tool,easy,quickdraw
+toothpaste,object or tool,easy,quickdraw
+top hat,clothing or accessory,medium,pq-words
+tornado,nature,easy,quickdraw
+torpedo,object or tool,medium,pq-words
+toucan,creature,hard,pq-words
+tow truck,vehicle,medium,pq-words
+towel,object or tool,easy,pq-words
+tower,places & outdoors,easy,pq-words
+town hall,places & outdoors,medium,pq-words
+town square,places & outdoors,medium,pq-words
+tractor,vehicle,easy,quickdraw
+traffic light,places & outdoors,core,quickdraw
+train,vehicle,core,quickdraw
+tram,vehicle,medium,pq-words
+trampoline,fun & hobbies,easy,pq-words
+trapeze,fun & hobbies,medium,pq-words
+trash can,object or tool,core,pq-words
+tray,around the house,medium,pq-words
+treasure,object or tool,core,pq-words
+treasure map,object or tool,medium,pq-words
+trebuchet,object or tool,hard,pq-words
+tree,nature,core,quickdraw
+tree house,places & outdoors,medium,pq-words
+triangle,shape or symbol,core,quickdraw
+trombone,fun & hobbies,medium,quickdraw
+trowel,object or tool,hard,pq-words
+truck,vehicle,core,quickdraw
+trumpet,fun & hobbies,easy,quickdraw
+tuba,fun & hobbies,medium,pq-words
+tulip,nature,medium,pq-words
+tunnel,places & outdoors,core,pq-words
+turkey,creature,medium,pq-words
+turntable,appliance or electronics,easy,pq-words
+tusk,body part,hard,pq-words
+tweezers,object or tool,hard,pq-words
+twig,nature,easy,pq-words
+twins,person or job,easy,pq-words
+typewriter,appliance or electronics,medium,pq-words
+udder,body part,hard,pq-words
+umbrella,object or tool,easy,quickdraw
+umpire,person or job,hard,pq-words
+underwear,clothing or accessory,easy,quickdraw
+unicorn,creature,medium,pq-words
+university,places & outdoors,easy,pq-words
+Ursa Major,space,hard,pq-words
+USB drive,appliance or electronics,easy,pq-words
+used car salesman,person or job,hard,pq-words
+vacuum cleaner,appliance or electronics,medium,pq-words
+valley,nature,easy,pq-words
+vampire,creature,easy,pq-words
+van,vehicle,easy,quickdraw
+vase,around the house,core,quickdraw
+veil,clothing or accessory,hard,pq-words
+vest,clothing or accessory,easy,pq-words
+veterinarian,person or job,medium,pq-words
+video camera,appliance or electronics,medium,pq-words
+viking,person or job,easy,pq-words
+vine,nature,medium,pq-words
+violin,fun & hobbies,easy,quickdraw
+volcano,nature,core,pq-words
+volleyball,fun & hobbies,core,pq-words
+vulture,creature,medium,pq-words
+waffle,food or drink,easy,pq-words
+wagon,vehicle,medium,pq-words
+waist,body part,medium,pq-words
+waiter,person or job,easy,pq-words
+waiting room,places & outdoors,medium,pq-words
+walking stick,object or tool,medium,pq-words
+wallet,clothing or accessory,medium,pq-words
+walrus,creature,medium,pq-words
+wardrobe,around the house,easy,pq-words
+washing machine,appliance or electronics,easy,quickdraw
+wasp,creature,easy,pq-words
+watchtower,places & outdoors,medium,pq-words
+water,food or drink,core,pq-words
+water bottle,object or tool,easy,pq-words
+water wings,clothing or accessory,medium,pq-words
+waterfall,nature,core,pq-words
+watering can,object or tool,medium,pq-words
+watermelon,food or drink,easy,quickdraw
+waterslide,fun & hobbies,medium,quickdraw
+weatherman,person or job,easy,pq-words
+wedding cake,food or drink,medium,pq-words
+weed,nature,medium,pq-words
+weightlifting,fun & hobbies,medium,pq-words
+welder,person or job,medium,pq-words
+well,places & outdoors,easy,pq-words
+werewolf,creature,medium,pq-words
+whale,creature,easy,quickdraw
+wheel,object or tool,easy,quickdraw
+wheelchair,object or tool,easy,pq-words
+whip,object or tool,medium,pq-words
+whipped cream,food or drink,medium,pq-words
+whistle,object or tool,medium,pq-words
+wig,clothing or accessory,easy,pq-words
+wind,nature,core,pq-words
+wind-chime,fun & hobbies,medium,pq-words
+windmill,places & outdoors,easy,quickdraw
+window,around the house,easy,pq-words
+window washer,person or job,medium,pq-words
+wine,food or drink,easy,pq-words
+wine bottle,around the house,easy,quickdraw
+wine glass,around the house,easy,quickdraw
+witch,creature,core,pq-words
+wizard,creature,core,pq-words
+wok,around the house,medium,pq-words
+wolf,creature,easy,pq-words
+wolverine,creature,medium,pq-words
+woman,person or job,core,pq-words
+wombat,creature,hard,pq-words
+wooden shoe,clothing or accessory,medium,pq-words
+woodpecker,creature,medium,pq-words
+woolly mammoth,creature,hard,pq-words
+worm,creature,core,pq-words
+wrap,food or drink,medium,pq-words
+wrench,object or tool,medium,pq-words
+wrestler,person or job,medium,pq-words
+wrinkle,body part,medium,pq-words
+wristwatch,clothing or accessory,medium,quickdraw
+writer,person or job,core,pq-words
+x-ray,object or tool,hard,pq-words
+xylophone,fun & hobbies,medium,pq-words
+yacht,vehicle,hard,pq-words
+yak,creature,hard,pq-words
+yarn,object or tool,medium,pq-words
+yo-yo,toy,easy,pq-words
+yoga,fun & hobbies,easy,quickdraw
+yogurt,food or drink,easy,pq-words
+zebra,creature,easy,quickdraw
+zebra crossing,places & outdoors,hard,pq-words
+zigzag,shape or symbol,easy,quickdraw
+zipper,clothing or accessory,easy,pq-words
+zombie,creature,easy,pq-words
+zoo,places & outdoors,core,pq-words
+zookeeper,person or job,easy,pq-words
+zucchini,food or drink,hard,pq-words

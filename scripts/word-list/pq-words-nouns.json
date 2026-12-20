@@ -1,0 +1,332 @@
+{
+  "core": {
+    "clothes": {
+      "general": ["bag","boot","glasses","hat","headphones","ring","shirt","shoe","skirt","sock"]
+    },
+    "creative": {
+      "gaming": ["card","controller","dice","flag","gun","keyboard","pawn","puzzle","robot"],
+      "visual": ["camera","fire","ghost","microphone","skeleton"],
+      "writing": ["book","fairy tale","poetry"]
+    },
+    "digital": {
+      "general": ["phone","screen","speaker"]
+    },
+    "food": {
+      "general": ["biscuit","bread","carrot","cheese","donut","egg","hamburger","milk","pasta","pizza","potato","sandwich","spaghetti","menu"],
+      "beverages": ["coffee","milk","soup","tea","water","coffee","milk","soup","tea","water","coffee","milk","soup","tea","water"],
+      "fruit": ["apple","banana","orange","pear","tomato","apple","banana","orange","pear","tomato"],
+      "sweets": ["cookie","ice cream","lollipop","pancake","pie","cookie","ice cream","lollipop","pancake","pie"]
+    },
+    "items": {
+      "appliances": ["battery","camera","flashlight","lamp","laptop","phone","robot","screen","television","battery","camera","flashlight","lamp","laptop","phone","robot","screen","television"],
+      "general": ["battery","bomb","coin","hook","key","magnet","tablet","trash can","treasure"],
+      "furniture": ["bath","bed","chair","couch","desk","table","bath","bed","chair","couch","desk","table"],
+      "household": ["backpack","bag","bin","blanket","bottle","candle","clock","door","pan","pillow","plate","rope","vase","backpack","bag","bin","blanket","bottle","candle","clock","door","pan","pillow","plate","rope","vase"],
+      "substances": ["air","clay","diamond","paper","stone","wood","dirt","air","clay","diamond","paper","stone","wood","dirt"],
+      "tools": ["brush","flashlight","fork","hammer","knife","pen","pencil","saw","scissors","shovel","spoon","brush","flashlight","fork","hammer","knife","pen","pencil","saw","scissors","shovel","spoon"],
+      "toys": ["balloon","doll","rubber duck","teddy bear","balloon","doll","rubber duck","teddy bear"]
+    },
+    "music": {
+      "general": ["drum","drummer","flute","guitar","guitarist","pianist","piano","sample","singer"]
+    },
+    "people": {
+      "general": ["alien","baby","boy","brother","dad","dwarf","father","giant","girl","grandma","grandpa","kid","man","mom","mother","parent","sister","witch","wizard","woman","family","son","daughter"]
+    },
+    "sports": {
+      "general": ["baseball","basketball","board","bowling","card","cheerleader","chess","dice","field","football","frisbee","game","golf","hockey","ice hockey","judo","net","ping pong","race","shot","soccer","surfer","swimmer","table tennis","tennis","volleyball"]
+    },
+    "travel": {
+      "general": ["bridge","hotel","map","pilot","sidewalk","stoplight","traffic light","traffic sign","tunnel","way"]
+    },
+    "vehicles": {
+      "general": ["airplane","bike","boat","bus","car","rocket","ship","train","truck"]
+    },
+    "general": {
+      "general": ["warning","freedom","problem"]
+    },
+    "anatomy": {
+      "general": ["arm","ear","eye","face","hair","hand","heart","leg","nose"]
+    },
+    "animals": {
+      "general": ["bat","bear","camel","dinosaur","elephant","fish","giraffe","human","kangaroo","panda"],
+      "birds": ["bird","chicken","crow","duck","owl","penguin","bird","chicken","crow","duck","owl","penguin"],
+      "farm": ["chicken","cow","goat","horse","lamb","pig","sheep","chicken","cow","goat","horse","lamb","pig","sheep"],
+      "insects": ["bee","butterfly","fly","spider","worm","bee","butterfly","fly","spider","worm"],
+      "pets": ["bird","bunny","cat","dog","hamster","mouse","puppy","rabbit","rat","snake","bird","bunny","cat","dog","hamster","mouse","puppy","rabbit","rat","snake"]
+    },
+    "nature": {
+      "general": ["beach","cloud","desert","flower","forest","ice","island","leaf","moon","mountain","ocean","river","sand","sun","tree","volcano","waterfall","wave"],
+      "weather": ["falling star","lightning","rain","rainbow","snow","snowflake","wind","falling star","lightning","rain","rainbow","snow","snowflake","wind"]
+    },
+    "occupations": {
+      "general": ["baker","clown","cook","cowboy","doctor","farmer","musician","ninja","photographer","police","police officer","prince","princess","queen","singer","soldier","superhero","teacher","thief","witch","writer","dancer"]
+    },
+    "places": {
+      "general": ["airport","bakery","bank","castle","cinema","farm","garage","garden","hospital","hotel","house","library","palace","planet","playground","pool","school","shop","supermarket","zoo","airport","bakery","bank","castle","cinema","farm","garage","garden","hospital","hotel","house","library","palace","planet","playground","pool","school","shop","supermarket","zoo"],
+      "inside": ["bathroom","bedroom","kitchen","stairs","toilet","bathroom","bedroom","kitchen","stairs","toilet","bathroom","bedroom","kitchen","stairs","toilet","bathroom","bedroom","kitchen","stairs","toilet"]
+    },
+    "shapes": {
+      "general": ["arrow","circle","cube","cylinder","diamond","ellipse","heart","hexagon","point","polygon","pyramid","sphere","square","star","triangle","arrow","circle","cube","cylinder","diamond","ellipse","heart","hexagon","point","polygon","pyramid","sphere","square","star","triangle"]
+    }
+  },
+  "easy": {
+    "clothes": {
+      "general": ["armband","belt","bikini","cape","clothes","coat","crown","dress","glove","helmet","hoodie","jacket","jeans","necklace","pajamas","pants","pocket","purse","scarf","slippers","sunglasses","sweater","t-shirt","trousers","vest","wig","zipper"]
+    },
+    "creative": {
+      "gaming": ["action","adventure","animation","explosion","flight","game","game console","grenade","headset","horror","joke","joystick","lag","level","lottery","map","mobile game","model","multiplayer","pacman","platform","player","racing game","reward","rocket","secret door","shooter","spam","sport","touch screen","vehicle","weapon","zombie"],
+      "visual": ["agent","assistant","backstory","banner","blur","border","brightness","caption","cinema","circle","clapper","comic book","composer","costume","darkness","decorator","design","designer","director","editor","file","film","film extra","film prop","film score","film set","filter","fluid","font","frame","fur","graph","gravity","guide","horizon","image","landscape","life","line","logo","loop","music","pixel","plot","portrait","poster","printer","reader","rectangle","scan","shadow","sheet","smoke","square","stage prop","storyboard","stunt","stunt double","text","video clip","wardrobe"],
+      "writing": ["act","actor","actress","agent","atmosphere","audience","capital letter","character","color","column","copy","copyright","deadline","dialogue","draft","editor","exclamation mark","font","headline","margin","myth","novel","paperback","parody","period","plot","pun","question mark","row","symbol","writing","speech","reading"]
+    },
+    "digital": {
+      "general": ["alert","antenna","app","browser","button","camera","click","client","code","command","comment","data","design","document","download","error","filter","game","headset","market","message","mobile","model","page","phone number","phone skin","pixel","popup","ringtone","search engine","software","startup","stream","team","text","timer","touch","traffic","upload","url","user","voice","wallpaper","wireless","entertainment"]
+    },
+    "food": {
+      "general": ["bagel","bean","beef","breakfast","broccoli","burger","butter","chili","chips","coconut","cookie jar","corn","crisps","croissant","dinner","dish","dog food","fish","flour","food","fries","ham","honey","jam","ketchup","kitchen","lasagna","lunch","lunchbox","mayo","mayonnaise","meal","meat","mushroom","mustard","noodles","nut","oil","olive","omelette","onion","pan","paprika","pea","peanut","pepper","picnic","pill","poison","popcorn","pork","pretzel","pumpkin","recipe","rice","salad","salsa","salt","sauce","soda","soy","spice","steak","stew","sugar","syrup","taco","toast","tomato sauce","vegetable","vegetable soup","vitamins","yogurt"],
+      "beverages": ["apple juice","beer","drink","hot chocolate","jelly","juice","lemonade","soda","tea bag","wine","apple juice","beer","drink","hot chocolate","jelly","juice","lemonade","soda","tea bag","wine","apple juice","beer","drink","hot chocolate","jelly","juice","lemonade","soda","tea bag","wine"],
+      "fruit": ["banana peel","berry","cherry","fruit","grape","grapefruit","lemon","lime","mango","melon","peach","pear","pineapple","strawberry","watermelon","banana peel","berry","cherry","fruit","grape","grapefruit","lemon","lime","mango","melon","peach","pear","pineapple","strawberry","watermelon"],
+      "sweets": ["birthday cake","biscuit","cake","candy","candy cane","caramel","cheesecake","chocolate","cocoa","cornflakes","cream","cupcake","gum","ice","ice cream cone","muffin","pastry","popsicle","pudding","sugar","sugar cookie","waffle","birthday cake","biscuit","cake","candy","candy cane","caramel","cheesecake","chocolate","cocoa","cornflakes","cream","cupcake","gum","ice","ice cream cone","muffin","pastry","popsicle","pudding","sugar","sugar cookie","waffle"]
+    },
+    "items": {
+      "appliances": ["TV","USB drive","calculator","computer","hair dryer","lawn mower","machine","oven","refrigerator","satellite","washing machine","smartphone","TV","USB drive","calculator","computer","hair dryer","lawn mower","machine","oven","refrigerator","satellite","washing machine","smartphone"],
+      "general": ["bar","bell","bin","book","bubble","cage","code","crayon","diary","film","gift","gravestone","handkerchief","horn","label","laser","lock","magazine","map","mattress","medal","movie","needle","paperclip","pole","present","screen","sickness","straw","tablespoon","test","trampoline","tub"],
+      "furniture": ["bench","bookcase","bookshelf","bureau","cabinet","carpet","cover","mat","mirror","sofa","stool","bench","bookcase","bookshelf","bureau","cabinet","carpet","cover","mat","mirror","sofa","stool"],
+      "household": ["baggage","band aid","basket","bowl","box","bucket","button","cable","can","carton","case","cask","chest","container","cup","envelope","file","glass","jar","lamp","laundry","lid","light","light bulb","link","lucifer","mail","notepad","pocket","pomp","pot","pouch","sack","shower","sponge","tea spoon","teapot","telephone","tissue","toilet paper","towel","trash can","tube","water bottle","baggage","band aid","basket","bowl","box","bucket","button","cable","can","carton","case","cask","chest","container","cup","envelope","file","glass","jar","lamp","laundry","lid","light","light bulb","link","lucifer","mail","notepad","pocket","pomp","pot","pouch","sack","shower","sponge","tea spoon","teapot","telephone","tissue","toilet paper","towel","trash can","tube","water bottle"],
+      "substances": ["ash","asphalt","bronze","cartoon","cement","cloth","coal","copper","dynamite","fat","gas","glass","glitter","gold","mud","oil","paint","perfume","plastic","poison","rubber","shampoo","silver","steel","tin","wool","hay","ash","asphalt","bronze","cartoon","cement","cloth","coal","copper","dynamite","fat","gas","glass","glitter","gold","mud","oil","paint","perfume","plastic","poison","rubber","shampoo","silver","steel","tin","wool","hay"],
+      "tools": ["broom","chalk","eraser","paintbrush","paper","stick","toothbrush","broom","chalk","eraser","paintbrush","paper","stick","toothbrush"],
+      "toys": ["blocks","boomerang","dollhouse","kite","sandbox","swing","yo-yo","blocks","boomerang","dollhouse","kite","sandbox","swing","yo-yo"]
+    },
+    "music": {
+      "general": ["audio","band","banjo","beat","bell","cello","chain","echo","gear","groove","harp","horn","instrument","jingle","loop","media","megaphone","melody","metronome","microphone","monitor","music","music player","musician","note","peak","percussion","playlist","podium","radio","record","repeat","rockband","solo","song","sound","stage","stream","take","tone","trumpet","turntable","vibrato","viola","violin","vocal","volume","wave"],
+      "theory": ["bass","beat","chord","key","major","melody","minor","note","octave","pitch","rhythm","scale","tempo","bass","beat","chord","key","major","melody","minor","note","octave","pitch","rhythm","scale","tempo"]
+    },
+    "people": {
+      "general": ["aunt","elf","friend","ghost","giant","group","grown-up","neighbor","nephew","niece","people","person","supermodel","twins","uncle","vampire","stranger"]
+    },
+    "science": {
+      "general": ["dust","formula","rank","math","addition"],
+      "chemistry": ["acid","atom","molecule","wave","acid","atom","molecule","wave"],
+      "physics": ["calorie","decibel","degree","foot","gram","joule","light","meter","mirror","reflection","second","volt","watt","calorie","decibel","degree","foot","gram","joule","light","meter","mirror","reflection","second","volt","watt"]
+    },
+    "sports": {
+      "general": ["Olympics","archer","arena","arrow","athlete","badminton","bat","batter","bicycle","bike","bow","box","canoe","club","coach","cycling","cyclist","darts","dive","diver","exercise","fitness","goal","goalie","golfer","gym","gymnast","handball","helmet","jumper","karate","loser","mat","match","medal","paddle","pingpong ball","player","pole","puck","racer","referee","rower","rowing","sail","skateboard","skier","skiing","snowboard","soccer field","soccer goal","sport","stadium","stick","team","tennis racket","weight","winner","world cup","yoga"]
+    },
+    "travel": {
+      "general": ["alley","capital","chart","compass","country","dam","delay","destination","dot","driver","exit","flight","gate","highway","holiday","hub","journey","lane","line","march","passenger","passport","path","point","road","road sign","roundabout","seat","space","speed bump","spot","stop sign","street","street lamp","taxi","ticket","tour","traffic","travel","trip"]
+    },
+    "vehicles": {
+      "general": ["aircraft","bicycle","bumper","fire engine","garbage truck","helicopter","motorcycle","sailboat","school bus","tank","taxi cab","tractor","van","wheel","wheelchair"]
+    },
+    "general": {
+      "general": ["agenda","army","award","bag","birthday","box","card","case","column","cough","curtain","cut","dictionary","disease","dream","edge","electricity","firework","flag","fog","gift","high five","homework","hug","kiss","kite","leather","letter","mailbox","money","mop","movie","mug","napkin","nest","newspaper","noise","number","painting","party","password","penny","poem","prayer","radio","roller coaster","roof","row","sandcastle","sleep","slide","snowball fight","snowman","space","spider web","story","straw","stroller","suitcase","swing","talk","tent","video","wedding","window","wire","word","yawn","bedtime","contact","result","double","pro","lap","goodbye","thanks","fact","fiction"]
+    },
+    "anatomy": {
+      "general": ["ankle","back","beard","big toe","body","bone","brain","cheek","chin","elbow","eyebrow","eyeball","finger","first aid","fist","forehead","frown","head","knee","lip","lung","mouth","nail","neck","pregnant","smile","stomach","tail","tattoo","toe","tooth","love","tongue","virus","breath","hearing"]
+    },
+    "animals": {
+      "general": ["alligator","animal","beaver","bulldog","cheetah","chimpanzee","crab","crocodile","deer","dog poop","dolphin","donkey","dragon","fox","frog","giraffe","goldfish","gorilla","hamster","hippo","human","jaguar","jellyfish","kitten","koala","leopard","lion","lioness","lizard","mole","monkey","monster","mosquito","pet store","puma","reptile","salamander","shark","starfish","swan","tiger","tigress","whale","wolf","zebra"],
+      "insects": ["ant","bug","firefly","insect","ladybug","moth","snail","wasp","ant","bug","firefly","insect","ladybug","moth","snail","wasp"],
+      "pets": ["guinea pig","poodle","turtle","guinea pig","poodle","turtle"]
+    },
+    "colors": {
+      "general": ["black","blue","brown","green","orange","pink","purple","red","white","yellow","black","blue","brown","green","orange","pink","purple","red","white","yellow"]
+    },
+    "events": {
+      "general": ["accident","birth","birthday","wedding","exam","election"]
+    },
+    "military": {
+      "general": ["anchor","axe","bandit","base","boat","bow","bunker","cannon","captain","chart","commander","deck","drill","drone","fleet","fort","fortress","gear","grenade","gun","helicopter","hook","knife","ladder","mine","pike","pilot","pistol","radar","revolver","rifle","ship","shooter","shot","sickbay","sniper","spear","sword","tank","trap","wire"]
+    },
+    "nature": {
+      "general": ["bay","bean","birdhouse","branch","cactus","canal","cave","cliff","dune","earth","fire","flame","grain","grass","gulf","harbor","hill","jungle","lake","nature","nut","outside","palm tree","plain","pole","quicksand","ravine","rose","sap","seashell","seaweed","seed","sunflower","thorn","tornado","trunk","twig","valley","waterfall","well","wood","woods"],
+      "weather": ["autumn","hail","meteor","rainwater","season","spring","storm","summer","sunrise","sunset","thunder","winter","autumn","hail","meteor","rainwater","season","spring","storm","summer","sunrise","sunset","thunder","winter"]
+    },
+    "occupations": {
+      "general": ["acrobat","actor","actress","agent","artist","assistent","astronaut","athlete","baby-sitter","babysitter","ballerina","bartender","bodyguard","bus driver","buyer","cashier","cheerleader","chef","clerk","comedian","cowgirl","dentist","designer","developer","director","diver","doctor","engineer","farmer","firefighter","fireman","fisherman","janitor","king","knight","lawyer","magician","mailman","manager","mechanic","mime","model","ninja","nun","nurse","officer","pilot","pirate","plumber","poet","presenter","radio-dj","sailor","spy","student","trainer","viking","waiter","weatherman","weatherwoman","zookeeper","secretary"]
+    },
+    "places": {
+      "general": ["amusement park","apartment","arena","barn","bungalow","cabin","cafeteria","café","camp","camping","church","circus","city","country","disco","elevator","factory","fence","fort","fortress","fountain","grocery store","gym","hall","hangar","haunted house","highway","hostel","hut","jail","keep","laboratory","lighthouse","mill","mosque","museum","office","outer space","park","pharmacy","power plant","prison","restaurant","rollercoaster","shed","shopping mall","sky","stable","stadium","state","station","statue","swimming pool","temple","tent","theatre","theme park","tower","town","university","villa","world","state","amusement park","apartment","arena","barn","bungalow","cabin","cafeteria","café","camp","camping","church","circus","city","country","disco","elevator","factory","fence","fort","fortress","fountain","grocery store","gym","hall","hangar","haunted house","highway","hostel","hut","jail","keep","laboratory","lighthouse","mill","mosque","museum","office","outer space","park","pharmacy","power plant","prison","restaurant","rollercoaster","shed","shopping mall","sky","stable","stadium","state","station","statue","swimming pool","temple","tent","theatre","theme park","tower","town","university","villa","world","state"],
+      "inside": ["basement","beam","bubble bath","dressing room","elevator","escalator","floor","garage","ground","hole","living room","room","tower","wall","classroom","basement","beam","bubble bath","dressing room","elevator","escalator","floor","garage","ground","hole","living room","room","tower","wall","classroom","basement","beam","bubble bath","dressing room","elevator","escalator","floor","garage","ground","hole","living room","room","tower","wall","classroom","basement","beam","bubble bath","dressing room","elevator","escalator","floor","garage","ground","hole","living room","room","tower","wall","classroom"]
+    },
+    "time": {
+      "general": ["afternoon","age","calendar","century","classic","culture","date","day","evening","full moon","history","hour","minute","month","morning","night","time","week","weekend","year","appointment","moment"]
+    }
+  },
+  "medium": {
+    "business": {
+      "general": ["ATM","account","admin","agent","agreement","asset","assumption","attachment","backburner","bandwidth","bargain","benefit","booth","broker","buy-in","buyer","capital","chain","check","claim","community","competition","contract","credit","credit card","debit","deliverable","department","experience","fair","fine","gatekeeper","guaranty","improvement","innovation","interface","language","leadership","lease","material","membership","outlet","owner","platform","portal","practice","price tag","pushback","receipt","refund","rehab","relationship","rent","report","resource","result","return","scenario","shares","shopping cart","skill","skillset","solution","space","stock","strategy","survey","system","talent","technology","total","trust","vision","retail","signature","aspect","efficiency","negotiation","investment","sector"]
+    },
+    "clothes": {
+      "general": ["apron","bath robe","bonnet","bow tie","boxer shorts","bracelet","cloak","costume","dress shirt","earring","eye patch","flippers","flowing dress","handcuffs","jewelry","laundry","leg warmers","mask","mitten","navel piercing","nightgown","parachute","pearl necklace","rag","raincoat","ribbon","robe","rubber boots","shoelace","snow boots","sombrero","sweater vest","sweatpants","tank top","top hat","wallet","water wings","wedding ring","wooden shoe","wristwatch","zipper"]
+    },
+    "creative": {
+      "gaming": ["camp","casino","casual game","character skin","clan","cockpit","combat","competition","cooperation","draw","educational game","endless runner","esport","gambling","game over","geometry","idle game","lives","lootbox","luck","match three","outplay","particle","polygon","pong","powerup","raffle","rail","reflexes","role playing","scene","score","skill","squad","strategy","tactics","team","twitch"],
+      "visual": ["adaptation","alpha","analog camera","atmosphere","boom mic","bounce","buffer","callback","close-up shot","coating","contrast","coverage","credits","crop","curve","depth","digital camera","draft","export","film studio","flow","force","geometry","gradient","gutter","helper","highlight","import","layer","layout","lens","light","logic","margin","mask","material","opacity","palette","particle","producer","protagonist","puppet show","ray","reflection","simulation","spread","step","stock photo","structure","supervisor","support","synopsis","thumbnail","tint","aspect","perspective"],
+      "writing": ["adaptation","antagonist","assignment","biography","bullet point","canon","cliché","ellipsis","genre","gutter","haiku","hardcover","journal","manuscript","metaphor","narrative","novella","outline","pace","premise","proposal","introduction"]
+    },
+    "digital": {
+      "general": ["action","batch","bias","buffer","bug","byte","confusion","container","database","dataset","decision","domain","event","feature","firmware","frame","gallery","graph","grid","hard drive","hardware","input","loop","network","object","refresh","reload","script","server","stylus","subscriber","tab","tap","transfer"]
+    },
+    "food": {
+      "general": ["French fries","applesauce","aroma","baguette","burrito","cabbage","cashew","cauliflower","champignon","cheese fondue","cheeseburger","cherry tomatoes","cinnamon","coffee bean","corn bread","cough syrup","croissant","crumb","curry","dessert","filet","fingerfood","fried chicken","frosted pizza","garlic","green peas","grill","hot dog","ketchup","kidney beans","macaroni","margarine","marinade","mashed potatoes","mint","mousse","nugget","nutmeg","oatmeal","oregano","parsley","pea soup","pesto","pizza sauce","radish","raisin","recipe","rosemary","rotten egg","sage","seasoning","sesame","shrimp","smoked chicken","spare rib","sushi","sweet potato","taste","thyme","vitamins","wheat","wok","wrap","yeast","tofu"],
+      "beverages": ["champagne","cider","gin","liquor","rum","scotch","tequila","vodka","whisky","alcohol","champagne","cider","gin","liquor","rum","scotch","tequila","vodka","whisky","alcohol","champagne","cider","gin","liquor","rum","scotch","tequila","vodka","whisky","alcohol"],
+      "fruit": ["avocado","banana peel","cherry","citrus","coconut","kiwi","lemon juice","peach","raisin","raspberry","avocado","banana peel","cherry","citrus","coconut","kiwi","lemon juice","peach","raisin","raspberry"],
+      "sweets": ["candy floss","chewing gum","cotton candy","fortune cokoie","fruit cake","pastry","strawberry jelly","sugar cube","syrup","wedding cake","whipped cream","candy floss","chewing gum","cotton candy","fortune cokoie","fruit cake","pastry","strawberry jelly","sugar cube","syrup","wedding cake","whipped cream"]
+    },
+    "items": {
+      "appliances": ["adapter","baby monitor","ceiling fan","damper","dishwasher","extension cord","fuse","grill","heater","ironing board","paper shredder","phone charger","power strip","radiator","remote control","sensor","stove","time machine","typewriter","vacuum cleaner","valve","ventilator","adapter","baby monitor","ceiling fan","damper","dishwasher","extension cord","fuse","grill","heater","ironing board","paper shredder","phone charger","power strip","radiator","remote control","sensor","stove","time machine","typewriter","vacuum cleaner","valve","ventilator"],
+      "general": ["aquarium","badge","bottleneck","candle holder","candlestick","cash register","clamp","clock-hand","cone","cow bell","cradle","crutch","crystal ball","dog bed","feather","fire hydrant","goggles","hairball","journal","lipstick","mailbox","pointer","punching bag","reading glasses","ribbon","scarecrow","spinning wheel","suitcase","tile","totem","treasure map","walking stick","well cover","whip","quantity","protection"],
+      "furniture": ["corner desk","futon","garden swing","lazy chair","loveseat","corner desk","futon","garden swing","lazy chair","loveseat"],
+      "household": ["air freshener","barrel","basin","bathroom scale","briefcase","bunk bed","cabinet","can opener","canister","canteen","casket","chip","closet","clothesline","coffer","colander","container","cooler","crane","crate","diaper","drain","drawer","duster","egg-cup","faucet","fly swatter","garden hose","glue stick","guestbook","holder","jug","kettle","key ring","locker","luggage","packet","pail","paper towel","pin","pipe","pitcher","pod","pouch","purse","rack","satchel","saucepan","seal","sheet","shower curtain","staff","suitcase","tap","thread","tin","tray","trunk","tub","umbrella","urn","vault","vial","water jar","yarn","air freshener","barrel","basin","bathroom scale","briefcase","bunk bed","cabinet","can opener","canister","canteen","casket","chip","closet","clothesline","coffer","colander","container","cooler","crane","crate","diaper","drain","drawer","duster","egg-cup","faucet","fly swatter","garden hose","glue stick","guestbook","holder","jug","kettle","key ring","locker","luggage","packet","pail","paper towel","pin","pipe","pitcher","pod","pouch","purse","rack","satchel","saucepan","seal","sheet","shower curtain","staff","suitcase","tap","thread","tin","tray","trunk","tub","umbrella","urn","vault","vial","water jar","yarn"],
+      "substances": ["adhesive","aluminium foil","aluminum","cardboard","chrome","concrete","cotton","drywall","eyeliner","eyeshadow","gasoline","gem","granite","gravel","hot air","iron","lace","lead","lumber","marble","mascara","mercury","nail polish","nickel","plaster","platinum","pollution","sheep's wool","suntan","titanium","wallpaper","adhesive","aluminium foil","aluminum","cardboard","chrome","concrete","cotton","drywall","eyeliner","eyeshadow","gasoline","gem","granite","gravel","hot air","iron","lace","lead","lumber","marble","mascara","mercury","nail polish","nickel","plaster","platinum","pollution","sheep's wool","suntan","titanium","wallpaper"],
+      "tools": ["ballpoint pen","ice-pick","letter opener","microscope","nail","pickaxe","plow","pocket knife","rake","rubber band","rubber gloves","scotchtape","screw","tape measure","wrench","ballpoint pen","ice-pick","letter opener","microscope","nail","pickaxe","plow","pocket knife","rake","rubber band","rubber gloves","scotchtape","screw","tape measure","wrench"],
+      "toys": ["balloon animal","climbing frame","fart cushion","pogo stick","rag doll","rocking horse","sandpit","seesaw","water slide","balloon animal","climbing frame","fart cushion","pogo stick","rag doll","rocking horse","sandpit","seesaw","water slide"]
+    },
+    "music": {
+      "general": ["CD","air guitar","amplifier","announcer","arrangement","bagpipes","billboard","bit","broadcast","channel","circuit","clarinet","click track","concerts","console","credits","cue","cymbal","delay","disk","drum stick","effect","elevator music","engineer","fader","feed","fiddle","gong","jazz","latency","layer","lyrics","marker","mouth organ","narrator","opera","orchestra","pause","pitch","plugin","producer","programming","promo","pulse","queue","ramp","rating","reverb","riff","rock concert","saxophone","session","shortcut","single","snare","spot","staff","string","surround sound","sweep","synth","tambourine","teaser","template","timing","transmitter","triangle","trumpet","tuba","voice","waltz","wind-chime","xylophone","performance"],
+      "theory": ["accent","arpeggio","bar","cadence","canon","clef","climax","coda","crescendo","dissonance","flat","interval","measure","meter","repeat","rest","sharp","staff","stave","symphony","tonic","treble","accent","arpeggio","bar","cadence","canon","clef","climax","coda","crescendo","dissonance","flat","interval","measure","meter","repeat","rest","sharp","staff","stave","symphony","tonic","treble"]
+    },
+    "people": {
+      "general": ["Gypsy","Native American","angel","animal lover","bandit","beauty queen","bodybuilder","boyfriend","bride","bridesmaid","brunette","buddy","caveman","clan","colleague","cookie monster","crew","cry-baby","demon","figure","gang","genius","ghost","girlfriend","gnome","goblin","groom","half-brother","half-sister","husband","inmate","lovebirds","macho","mermaid","mob","roommate","royal family","secret admirer","sibling","simpleton","soul","stepfather","stepmother","sweetheart","teenager","toddler","tribe","wife","witness"]
+    },
+    "science": {
+      "general": ["axis","base","brightness","center","circuit","coordinate","electricity","grid","halo","height","mean","median","midpoint","perimeter","safety goggles","symmetry","measurement"],
+      "chemistry": ["base","catalyst","charge","element","energy","force","mole","particle","velocity","volume","wavelength","base","catalyst","charge","element","energy","force","mole","particle","velocity","volume","wavelength"],
+      "physics": ["ampere","angle","electricity","energy","field","fluid","focus","force","frequency","gravity","heat","hertz","image","inch","league","lens","mile","ohm","ounce","pascal","period","pound","projectile","stress","velocity","volume","wave","wavelength","weight","work","yard","ampere","angle","electricity","energy","field","fluid","focus","force","frequency","gravity","heat","hertz","image","inch","league","lens","mile","ohm","ounce","pascal","period","pound","projectile","stress","velocity","volume","wave","wavelength","weight","work","yard"]
+    },
+    "sports": {
+      "general": ["base","beach volleybal","bobsled","catch","champion","checkmate","cricket","darts","decathlon","defense","dugout","fencing","free kick","gear","guard","gymnastics","hide and seek","high jump","home","hoops","jog","kayak","league","mascot","minigolf","offense","penalty","pitch","play","polo","punching bag","quarter","ride","rink","rodeo","roulette","skating","slalom","slam dunk","sled","slot machine","snowboard","softball","squash","street soccer","surfboard","tag","target","tee","tennis shoes","tie","tournament","triathlon","volley","weightlifting","wrestler","wrestling"]
+    },
+    "travel": {
+      "general": ["aqueduct","atlas","avenue","border","boulevard","bus stop","carrier","chair lift","checkout","cobblestone","continent","crosswalk","cruise","cruise ship","curb","curve","drawbridge","drive","fare","ferry","freeway","globe","gutter","honeymoon","intersection","legend","loop","motorway","nation","overpass","pass","ramp","rate","region","roadway","safari","shipwreck","space travel","speed bump","submarine","suite","track","trail","transfer","transit","tunnel","underpass","viaduct","direction"]
+    },
+    "vehicles": {
+      "general": ["UFO","ambulance","bulldozer","bumper cars","cabrio","cockpit","engine","ferry","golf cart","ice cream truck","jeep","limousine","motorcycle","scooter","shipwreck","shuttle","sleigh","snow scooter","station wagon","steamship","submarine","tow truck","tram","wagon"]
+    },
+    "general": {
+      "general": ["Christmas carolers","accident","acne","advertisement","airbag","alarm clock","alphabet","art","attack","banister","bedbug","bedspread","bell pepper","bite","blond","brass","bulldozer","business","candlestick","carnival","ceiling fan","celebrity","clap","clue","coach","community","contract","corner","crumb","cycle","dance","date","daydream","degree","dictionary","diploma","dock","doghouse","dollar","dominoes","doormat","draught","earache","fanfare","fang","fire escape","fire ladder","fishing pole","flagpole","flock","foil","formula","furniture","garbage","gate","gift card","gingerbread man","glide","glue stick","goblin","graph","grid","gumball","headache","health","history","home movies","hurdle","iPad","iPod","internet","job","kiss","law","lighter","lighthouse","lightsaber","lizard","magazine","magic","matchstick","mattress","meditation app","member","mess","money","mute","nightmare","paperback","pattern","pawn","phone case","photograph","pile","pinch","pinwheel","pitfall","pogo stick","power","president","prize","puppet","puppy love","puzzle piece","rocking chair","rollerblades","root","rotation","rug","saddle","seesaw","shadow","shelf","shipwreck","shopping cart","silverware","ski","smog","snowball","spell","sprinkler","stack","standing ovation","suitcase","sum","sunburn","symbol","teapot","text message","throne","ticket","tool","trapeze","video camera","war","watering can","web","whistle","windmill","wristwatch","endings","drawback","wag","punk","eureka","backbone","permission","reaction","quantity","suggestion","appearance","description","communication","independence","difficulty","politics","courage","society","awareness","knowledge"]
+    },
+    "anatomy": {
+      "general": ["bad breath","bald","beer belly","braid","bruise","carsickness","curly head","dimple","double chin","earache","facelift","false teeth","fingerprint","freckle","freckles","frostbite","glass eye","green fingers","left wing","muscle","organ","palm","ponytail","pupil","rib","ribcage","right wing","ring finger","seasick","sixpack","spine","tentacle","thumb","waist","wisdom tooth","wrinkle","anxiety","emotion","tension"]
+    },
+    "animals": {
+      "general": ["anteater","badger","beehive","bison","blowfish","boa","boar","buck","buffalo","bull","carp","chameleon","cheetah","chihuahua","chimpanzee","clownfish","cobra","dairy cow","dog biscuit","eel","empty nest","ferret","field mouse","flamingo","flying squirrel","fur","golden retriever","hedgehog","hippo","hound","husky","leopard","litter box","lizard","llama","lobster","lynx","mammal","meerkat","mule","octopus","ostrich","ox","panther","pelican","piranha","platypus","polar bear","police dog","pug","puma","python","racehorse","racoon","rhino","rooster","salamander","salmon","sandcrab","scorpion","seahorse","seal","shepherd","squid","squirrel","stingray","terrier","toad","unicorn","viper","walrus","werewolf","wolverine"],
+      "birds": ["canary","chick","crow","dove","eagle","falcon","finch","flamingo","hawk","hummingbird","ostrich","owl","parrot","pelican","pigeon","raven","seagull","sparrow","turkey","vulture","woodpecker","canary","chick","crow","dove","eagle","falcon","finch","flamingo","hawk","hummingbird","ostrich","owl","parrot","pelican","pigeon","raven","seagull","sparrow","turkey","vulture","woodpecker"],
+      "insects": ["beetle","blowfly","bumblebee","caterpillar","centipede","cockroach","cocoon","dragonfly","fruit fly","grasshopper","inchworm","leech","queen bee","roly-poly","tapeworm","beetle","blowfly","bumblebee","caterpillar","centipede","cockroach","cocoon","dragonfly","fruit fly","grasshopper","inchworm","leech","queen bee","roly-poly","tapeworm"]
+    },
+    "colors": {
+      "general": ["beige","cream","gray","lime","magenta","violet","beige","cream","gray","lime","magenta","violet"]
+    },
+    "events": {
+      "general": ["blind date","divorce","funeral","graduation","summer camp","tea party","revolution","entry","discussion"]
+    },
+    "military": {
+      "general": ["ambush","artillery","battery","bayonet","bearing","blockade","breach","breakout","buoy","cabin","charge","chief","cover","dagger","director","division","draft","engine","engineer","file","first mate","flank","formation","freighter","galley","gang","helm","hull","infantry","mainmast","mast","melee","mortar","pier","pocket","post","quarter","raid","rank","shotgun","siege","skirmish","sonar","tanker","tap","torpedo","watch","wingman","protection"]
+    },
+    "nature": {
+      "general": ["acorn","acre","alfalfa","ant hill","area","atoll","bamboo","bark","bay","beehive","bird's nest","brush","bud","bush","cane","canyon","cape","cave","channel","cherry tree","chestnut","cliff","clover","cold","coral","cornfield","cove","creek","crow's nest","daisy","dam","drought","dyke","earthquake","equator","fern","fir","fjord","flower box","flowerpot","frost","grapevine","grove","hedge","herb","ivy","landfill","landscape","lemon peel","lily","log","maple","marsh","moss","nectar","oak","oasis","olive branch","peak","petal","pine","pit","pollen","pond","prairie","reed","reeds","reef","river bed","root","rosebud","safari","sandbank","shrub","stem","stream","swamp","tide","tropics","tulip","tundra","uninhabited island","valley","vine","wallflower","waves","weed","wetland"],
+      "weather": ["shooting star","shooting star"]
+    },
+    "occupations": {
+      "general": ["accountant","analyst","archeologist","architect","astronomer","ballet dancer","barber","bartender","belly dancer","birdfeeder","blacksmith","bouncer","bus driver","commander","curator","dentist","economist","fashion designer","fire breather","fitness trainer","flower girl","general","hair stylist","hairstylist","handyman","historian","housekeeper","instructor","journalist","lawyer","leader","librarian","lifeguard","locksmith","maid","manager","millionaire","mime","mountain climber","newsboy","palm reader","pharmacist","philosopher","physical therapist","planner","plumber","politician","priest","producer","professor","psychologist","publisher","receptionist","scientist","sheriff","shop assistant","smuggler","specialist","stewardess","store manager","street artist","sumo wrestler","technician","tutor","veterinarian","welder","window washer","woodward","zookeeper","dealer","inspector"]
+    },
+    "places": {
+      "general": ["Milky Way","abandoned home","abbey","arch","armory","art gallery","asylum","bar","barn","barracks","blood bank","bomb shelter","booth","bunker","cabin","campsite","car dealership","carousel","casino","cathedral","cell","cellphone tower","chapel","club","college","construction site","convenience store","cot","cottage","courthouse","crypt","dance studio","depot","derelict warehouse","diner","discount store","dome","dormitory","drug store","dry cleaner","duck pond","dump","elementary school","embassy","flea market","foundry","front porch","gallery","golf course","graveyard","greenhouse","hair salon","harbor","hardware store","heaven","homeland","hut","igloo","inn","kiosk","laundromat","log cabin","manor","mansion","mine","moat","monument","motel","nuclear reactor","nursery","opera house","outpost","parking garage","petting zoo","post","post office","radio tower","sculpture","shed","shelter","shipyard","shopping district","silo","skyscraper","spa","sphinx","station","studio","summer cottage","terminal","town hall","town square","tree house","turret","vault","watchtower","wine shop","radio station","setting","Milky Way","abandoned home","abbey","arch","armory","art gallery","asylum","bar","barn","barracks","blood bank","bomb shelter","booth","bunker","cabin","campsite","car dealership","carousel","casino","cathedral","cell","cellphone tower","chapel","club","college","construction site","convenience store","cot","cottage","courthouse","crypt","dance studio","depot","derelict warehouse","diner","discount store","dome","dormitory","drug store","dry cleaner","duck pond","dump","elementary school","embassy","flea market","foundry","front porch","gallery","golf course","graveyard","greenhouse","hair salon","harbor","hardware store","heaven","homeland","hut","igloo","inn","kiosk","laundromat","log cabin","manor","mansion","mine","moat","monument","motel","nuclear reactor","nursery","opera house","outpost","parking garage","petting zoo","post","post office","radio tower","sculpture","shed","shelter","shipyard","shopping district","silo","skyscraper","spa","sphinx","station","studio","summer cottage","terminal","town hall","town square","tree house","turret","vault","watchtower","wine shop","radio station","setting"],
+      "architecture": ["airway","arch","archway","balcony","column","footing","frame","gallery","hearth","molding","panel","pavilion","pedestal","porch","roof terrace","scaffold","spire","terrace","veranda","construction","airway","arch","archway","balcony","column","footing","frame","gallery","hearth","molding","panel","pavilion","pedestal","porch","roof terrace","scaffold","spire","terrace","veranda","construction","airway","arch","archway","balcony","column","footing","frame","gallery","hearth","molding","panel","pavilion","pedestal","porch","roof terrace","scaffold","spire","terrace","veranda","construction","airway","arch","archway","balcony","column","footing","frame","gallery","hearth","molding","panel","pavilion","pedestal","porch","roof terrace","scaffold","spire","terrace","veranda","construction"],
+      "inside": ["attic","cellar","hotel room","pantry","waiting room","attic","cellar","hotel room","pantry","waiting room","attic","cellar","hotel room","pantry","waiting room","attic","cellar","hotel room","pantry","waiting room"]
+    },
+    "shapes": {
+      "general": ["area","crescent","cross","cylinder","form","hexagon","octagon","parallelogram","pentagon","plane","polygon","shape","sphere","web","area","crescent","cross","cylinder","form","hexagon","octagon","parallelogram","pentagon","plane","polygon","shape","sphere","web"]
+    },
+    "time": {
+      "general": ["archive","calendar","century","cuckoo clock","dawn","decade","dusk","era","forever","fortnight","journal","manuscript","midsummer","millennium","mythology"]
+    }
+  },
+  "hard": {
+    "business": {
+      "general": ["agreeance","application","architecture","audit","availability","bankruptcy","baseline","bazaar","beneficiary","bond","boondoggle","boutique","buyout","checkbooko","clause","commission","convergence","coopetition","coverage","deck","dialogue","disconnect","emporium","empowerment","entrepreneur","expertise","flunky","founder","functionality","funding","gofer","goldbricker","grant","growth","hardball","ideation","imperative","inflation","infomediary","information","infrastructure","initiative","interest","interface","inventory","investor","kicker","kudos","leverage","liability","methodology","metrics","mindshare","mortgage","niche","opportunity","ownership","paradigm","partnership","pivot","potentiality","procedure","process","rebate","retail","runway","schema","scrub","shopping arcade","silo","source","statement","synergy","tenant","upside","value","vector","vendor","verbiage","zoning","guidance","analysis","distribution","development","advertising","assistance"]
+    },
+    "clothes": {
+      "general": ["athletic top","bell bottoms","belted shorts","braces","bulletproof vest","button-down shirt","cable sweater","chinos","cocktail dress","cuff","cufflink","exercise shorts","floaties","gumboots","hem","joggers","kilt","loungewear shorts","muumuu","pantaloons","plaid","polo shirt","safety pin","sash","sequins","shoulder pad","ski goggles","straight jacket","tent dress","toga","veil","wardrobe"]
+    },
+    "creative": {
+      "gaming": ["DLC","FPS","HUD","control scheme","key bind","king of clubs","king of diamonds","king of hearts","king of spades","plasma","queen of clubs","queen of diamonds","queen of hearts","queen of spades","texture","trigger"],
+      "visual": ["accuracy","attenuation","bevel","bezier curve","bleed","bounce","carriage","catalyst","concept","dailies","deposition","dither","dolly","emboss","envelope","facet","falloff","filament","filler","foley","gaffer","genre","gofer","grip","halftone","hue","hull","intensity","key","loader","model rig","occlusion","operator","overhang","pantone","pipeline","proof","publicist","ragdoll","raster","recordist","resolution","saturation","scale","serif","sharp","shell","skew","slice","smooth","squib","swatch","template","texture","transform","vector","vertex","vignette","voxel"],
+      "writing": ["advance","allegory","ambiance","analogy","anthology","archetype","ascender","aside","autobiography","backlist","baseline","bibliography","boilerplate","bold text","byline","denotation","denouement","diction","editorial","epigram","euphemism","formatting","frontlist","gothic font","hieroglyphs","hinting","hook","humanist font","imprint","indented text","italic text","kerning","leading","ligatures","modern font","motif","oblique","orphan","parable","pica","point","pseudonym","ragged","roman style","serif font","slab font","emphasis"]
+    },
+    "digital": {
+      "general": ["accuracy","align","argument","artifact","boundary","build","chart","class","cluster","commit","convergence","correlation","debug","dimension","dynamic","embed","ensemble","entropy","exception","expression","function","gradient","histogram","host","hypothesis","keyword","latency","modal","module","outlier","output","parameter","precision","prefix","profile","program","property","query","regression","syntax","transfer","variable","variance","wireframe"]
+    },
+    "food": {
+      "general": ["Chinese takeaway","Peking duck","arrowroot","baguette","basil","batter","bay","broth","brussels sprouts","caviar","cayenne","chimichanga","chives","chutney","cilantro","cobbler","coriander","corn on the cob","croquette","crumble","cuisine","cumin","curd","currant bun","dill","egg roll","empanada","enchilada","entree","fennel","foie gras","food chain","garlic powder","ginger","glaze","grape jelly","grilled cheese sandwich","hard-boiled egg","horseradish","kale","lard","liverwurst","mace","mozzarella","mussel","onion rings","panini","paste","pine nut","pita","prawn","raclette","roll","sauerkraut","shawarma","skillet","swiss cheese","tarragon","tartar","turmeric","veal","venison","vinegar","wasabi","yolk","zucchini"],
+      "beverages": ["bourbon","brandy","cognac","liqueur","pina colada","port","prosecco","rosé","sherry","shrimp cocktail","bourbon","brandy","cognac","liqueur","pina colada","port","prosecco","rosé","sherry","shrimp cocktail","bourbon","brandy","cognac","liqueur","pina colada","port","prosecco","rosé","sherry","shrimp cocktail"],
+      "fruit": ["apricot","cantaloupe","citron","date","fig","guava","mulberry","nectarine","papaya","plum","prune","tangerine","apricot","cantaloupe","citron","date","fig","guava","mulberry","nectarine","papaya","plum","prune","tangerine"],
+      "sweets": ["cake batter","flan","moorhead","s'mores","spiced biscuit","sundae ice cream","cake batter","flan","moorhead","s'mores","spiced biscuit","sundae ice cream"]
+    },
+    "items": {
+      "appliances": ["metal detector","satellite dish","metal detector","satellite dish"],
+      "general": ["buffet","cattle bell","credenza","electric chair","hammock","lucky coin","mannequin","pendulum","pincushion","shackle","shrink ray","sideboard","stilt","possession"],
+      "furniture": ["banquette","chaise","hearth","ottoman","pouf","sectional","settee","banquette","chaise","hearth","ottoman","pouf","sectional","settee"],
+      "household": ["attache","beaker","carpet cleaner","carrier","casserole","dryer sheets","flask","folder","hutch","kitchen knife set","ladle","loveseat","mini blinds","patchwork quilt","tin-plate","tote","tweezers","weed killer","attache","beaker","carpet cleaner","carrier","casserole","dryer sheets","flask","folder","hutch","kitchen knife set","ladle","loveseat","mini blinds","patchwork quilt","tin-plate","tote","tweezers","weed killer"],
+      "substances": ["alloy","bismuth","bleach","bodylotion","brass","cast","corduroy","ebony","emerald","fabric","graphite","halite","hydrogen","ivory","jade","lacquer","laminate","limestone","oxygen","plywood","quartz","resin","sandstone","shaving foam","shoe polish","tungsten","varnish","veneer","zinc","alloy","bismuth","bleach","bodylotion","brass","cast","corduroy","ebony","emerald","fabric","graphite","halite","hydrogen","ivory","jade","lacquer","laminate","limestone","oxygen","plywood","quartz","resin","sandstone","shaving foam","shoe polish","tungsten","varnish","veneer","zinc"],
+      "tools": ["altimeter","barometer","binoculars","blowtorch","crowbar","jig","periscope","satellite","sextant","tachometer","telescope","thermometer","trowel","altimeter","barometer","binoculars","blowtorch","crowbar","jig","periscope","satellite","sextant","tachometer","telescope","thermometer","trowel"],
+      "toys": ["moppet","moppet"]
+    },
+    "music": {
+      "general": ["a cappella","ambient noise","aria","auxiliary","ballroom dance","bassoon","bongo","bugle","bus","cache","celesta","coda","compression","compressor","convolution","copy","crescendo","duplet","dynamic","envelope","equalizer","formant","gain","glide","gong","inflection","interference","limiter","marimba","midi","modulation","mono","notation","oboe","overture","pad","panning","piccolo","saxophone","segue","stager","stereo","sting","string quartet","sweeper","timpani","triplet","trombone","tuba","tube","vibes","vocoder","xylophone","twang"],
+      "theory": ["counterpoint","diatonic","dominant","forte","fugue","modulation","overtone","pentatonic","phrase","quaver","sonata","stem","theme","triad","trill","triplet","tritone","counterpoint","diatonic","dominant","forte","fugue","modulation","overtone","pentatonic","phrase","quaver","sonata","stem","theme","triad","trill","triplet","tritone"]
+    },
+    "people": {
+      "general": ["airhead","ancestor","animal abuser","apparition","aristocrat","barbarian","bubblehead","crazy professor","czar","eskimo","fibber","ghoul","ginger","graduate","highwayman","identical twins","identity crisis","leprechaun","nincompoop","nitwit","peasant","phantom","poltergeist","population","protestant","ringleader","spirit","spook","step-daughter","step-son","stowaway","wraith"]
+    },
+    "science": {
+      "general": ["Ursa Major","apex","blood test","core","cosine","diagonal","diameter","flux","fusion","hypotenuse","magnitude","opacity","parallax","relativity","singularity","supernova"],
+      "chemistry": ["combustion","compound","concentration","decay","effusion","electrolysis","electron","entropy","frequency","hydrolysis","ion","mixture","neutron","nucleus","photon","proton","radiation","solvent","term","combustion","compound","concentration","decay","effusion","electrolysis","electron","entropy","frequency","hydrolysis","ion","mixture","neutron","nucleus","photon","proton","radiation","solvent","term"],
+      "physics": ["aberration","absorption","acceleration","acre","albedo","amplitude","aperture","bar","beat","bifocal","candela","capacitor","chain","conduction","coulomb","crest","current","cycle","density","diffraction","diffusion","dispersion","displacement","distance","distortion","electron","farad","focus","gallon","grain","henry","hertz","impulse","inertia","isotope","laser","lumen","luminosity","magnification","mass","mole","momentum","newton","nucleus","particle","phase","photon","pint","plasma","polarization","positron","power","pressure","prism","quark","quart","radian","radiation","refraction","resonance","scattering","shift","speed","strain","surface","tesla","thrust","ton","vector","vibration","voltage","aberration","absorption","acceleration","acre","albedo","amplitude","aperture","bar","beat","bifocal","candela","capacitor","chain","conduction","coulomb","crest","current","cycle","density","diffraction","diffusion","dispersion","displacement","distance","distortion","electron","farad","focus","gallon","grain","henry","hertz","impulse","inertia","isotope","laser","lumen","luminosity","magnification","mass","mole","momentum","newton","nucleus","particle","phase","photon","pint","plasma","polarization","positron","power","pressure","prism","quark","quart","radian","radiation","refraction","resonance","scattering","shift","speed","strain","surface","tesla","thrust","ton","vector","vibration","voltage"]
+    },
+    "sports": {
+      "general": ["Olympian","athlete's foot","axel","billiards","blackjack","bocce","cleats","game plan","hang ten","infield","inning","javelin","lacrosse","loser","mallet","mitt","pentathlon","pole dancing","quarterback","quiver","relay","rounders","scuba diving","sledder","umpire"]
+    },
+    "travel": {
+      "general": ["barrier","business trip","causeway","cistern","cloverleaf","concourse","conference","confirmation","consulate","contour","hairpin bend","itinerary","layover","leg","leisure","levee","operator","parkway","petrol station","porter","rut","skyway","terrace","toll road","zebra crossing","transportation"]
+    },
+    "vehicles": {
+      "general": ["SUV","aircraft carrier","armored car","biplane","blimp","cabriolet","convertible","dogsled","exhaust pipe","flotsam","freight train","hearse","houseboat","ladder truck","license plate","mine car","minivan","raft","roadster","spare tyre","tailgater","yacht","transportation"]
+    },
+    "general": {
+      "general": ["Ferris wheel","addendum","adversary","advice","aisle","algorithm","applause","application","armada","baggage","banister","bargain","baseboards","beam","beanstalk","bib","bill","billboard","blueprint","bowtie","brainstorm","brainwashed","broadcast","capitalism","caravan","cartography","cartwheel","catalog","certificate","chain","chime","circuit","clam","cliff","clockwork","closed","cog","collision","combination","comfort zone","commercial","company","condensation","conversation","council","cramp","crib","crust","cuticle","darkness","dashboard","death","defect","dent","ditch","divorce","download","dust bunny","déjà vu","eagle eye","easel","education","eggplant","evolution","exchange","exercise","experiment","feudalism","figment","fireman pole","fireside","first mate","fishing license","flannel","flash","flu","french kiss","gallop","gender","glance","government","gratitude","gray hairs","handle","handwriting","hangover","hatch","honk","hot flash","hot tub","humidifier","hurdle","ice fishing","inch","inquisition","insulation","insurance","intern","invitation","jackal","jet lag","knot","ladder rung","leak","lie","life","lifestyle","logo","loyalty","luck","market","mass","mast","matrix","mess","meter","mold","mouse trap","myth","neighborhood","network","neutron","oar","obelisk","opaque","orbit","oyster","parody","pattern","peck","piece","plank","pomp","portfolio","portion","power pole","press","proof","pylon","quarantine","quill","quilt","ray","reimbursement","research","revolution","riddle","rim","roulette","rule","safe","sandbox","scale","scar tissue","scoundrel","scream","scuff mark","second thoughts","sentence","sequence","service","share","shrink ray","shut","siesta","silhouette","sip","skating rink","sling","slip","slump","snag","source","space-time continuum","speakers","spool","stain","standing ovation","stiff","sting","strip","stripe","substitution","sunburn","suntan","swarm","time","torch","trebuchet","tusk","unemployed","upgrade","vegetarian","vision","vulture","wax","whiplash","wish","yak","yardstick","zen","zero","personal bubble","apathy","jumping jack","hopscotch","sow's ear","fringe","contribution","criticism","recognition","attention","understanding","context","consequence","indication","explanation"]
+    },
+    "anatomy": {
+      "general": ["achilles heel","appendix","denture","dog-tired","goatee","hay fever","knuckle","ligament","liposuction","mad cow disease","navel cord","shoulder blade","stout","tinsel","udder","wishbone","x-ray"]
+    },
+    "animals": {
+      "general": ["amphibian","anchovy","antelope","armadillo","barracuda","bighorn sheep","biped","bird bath","boa constrictor","border collie","carrier pigeon","catfish","chicken coop","chinchilla","chipmunk","civet","cobbler","cod","codfish","corgi","cougar","coyote","dachshund","dingo","electric eel","elk","emu","flea collar","fossa","great white shark","herring","hippopotamus","humpback whale","impala","komodo dragon","mackerel","mamba","mandrill","marlin","meerkat","ocelot","opossum","osprey","pack mule","pheasant","polecat","prairie dog","puffin","quail","rainbow trout","ray","rhinoceros","rottweiler","runt","sardine","sea pike","sea urchin","serval","sheep dog","shrew","skua","skunk","sloth","sport whale","stoat","sunfish","swordfish","tadpole","tree frog","trout","tuna","water buffalo","wildcat","wombat","woolly mammoth","wooly mammoth","yak"],
+      "birds": ["albatross","barn owl","bird of prey","cuckoo","finch","flamingo","fowl","goldfinch","goose","house sparrow","jay","macaw","parakeet","pelican","quail","stork","toucan","vulture","albatross","barn owl","bird of prey","cuckoo","finch","flamingo","fowl","goldfinch","goose","house sparrow","jay","macaw","parakeet","pelican","quail","stork","toucan","vulture"],
+      "insects": ["bluebottle","monarch butterfly","red ant","tarantula","bluebottle","monarch butterfly","red ant","tarantula"]
+    },
+    "colors": {
+      "general": ["amber","aqua","azure","blue-green","burgundy","ivory","maroon","mauve","mustard","navy","olive","periwinkle","plum","rose","russet","scarlet","tan","teal","turquoise","amber","aqua","azure","blue-green","burgundy","ivory","maroon","mauve","mustard","navy","olive","periwinkle","plum","rose","russet","scarlet","tan","teal","turquoise"]
+    },
+    "military": {
+      "general": ["alignment","armament","azimuth","barnacles","barrage","bastion","brig","bulwark","cadet","delta","directive","driver","echelon","ensign","envelope","extraction","foremast","funnel","gizmo","gunwale","halbert","keel","knot","latitude","leadsman","liberty","lightship","longitude","longshoreman","napalm","ordnance","phalanx","recon","retreat","rout","semaphore","shell","sniffer","surrender","trench","wharf","withdrawal","yard"]
+    },
+    "nature": {
+      "general": ["acacia","archipelago","avalanche","azimuth","basin","beanstalk","birch","blade","brook","bulb","butte","canal","cedar","cork","corolla","dandelion","eclipse","elevation","elm","estuary","flesh eating plant","floodplain","geyser","glacier","gorge","gulf","gully","lagoon","lily","mahogany","marguerite","mesa","moat","orchard","peninsula","plain","plateau","poplar","rapids","reservoir","resin","shallows","shoot","spore","spring","sprout","spruce","stalk","strait","surf","territory","thistle","tiger lily","tributary","vein"],
+      "weather": ["greenhouse effect","star shower","greenhouse effect","star shower"]
+    },
+    "occupations": {
+      "general": ["administrative assistant","administrator","associate","bank clerk","bank teller","bookbinder","botanist","carpenter","chairman","chairwoman","colonist","comptroller","consultant","controller","coordinator","electrical engineer","executive","facilitator","florist","forester","glass blower","house painter","interior designer","leatherworker","liason","mason","night nurse","occupational therapist","orchestrator","paleontologist","potter","private driver","quilter","representative","sailmaker","sanitation engineer","social media manager","speech therapist","stay-at-home dad","stay-at-home mom","stockbroker","stockholder","strategist","supervisor","used car salesman","manufacturer"]
+    },
+    "places": {
+      "general": ["aviary","botanical gardens","brownstone","burial mound","butterfly garden","cabana","capitol","cavity","chalet","chateau","condominium","department store","duplex","embassy","gazebo","laundromat","lodge","loft","log cabin","marina","mine shaft","monastery","municipality","observatory","pagoda","palisade","pharmacy","phone booth","province","ranch","rectory","refinery","rowhouse","shack","shrine","skating rink","stockade","tenement","townhouse","triplex","aviary","botanical gardens","brownstone","burial mound","butterfly garden","cabana","capitol","cavity","chalet","chateau","condominium","department store","duplex","embassy","gazebo","laundromat","lodge","loft","log cabin","marina","mine shaft","monastery","municipality","observatory","pagoda","palisade","pharmacy","phone booth","province","ranch","rectory","refinery","rowhouse","shack","shrine","skating rink","stockade","tenement","townhouse","triplex"],
+      "architecture": ["arcade","baluster","balustrade","bay window","belvedere","brace","bracket","breezeway","colonnade","cornice","courtyard","cupola","facade","frieze","parapet","patio","pediment","pergola","pilaster","portico","projection","roundel","setback","truss","turret","arcade","baluster","balustrade","bay window","belvedere","brace","bracket","breezeway","colonnade","cornice","courtyard","cupola","facade","frieze","parapet","patio","pediment","pergola","pilaster","portico","projection","roundel","setback","truss","turret","arcade","baluster","balustrade","bay window","belvedere","brace","bracket","breezeway","colonnade","cornice","courtyard","cupola","facade","frieze","parapet","patio","pediment","pergola","pilaster","portico","projection","roundel","setback","truss","turret","arcade","baluster","balustrade","bay window","belvedere","brace","bracket","breezeway","colonnade","cornice","courtyard","cupola","facade","frieze","parapet","patio","pediment","pergola","pilaster","portico","projection","roundel","setback","truss","turret"],
+      "inside": ["crawl space","scullery","crawl space","scullery","crawl space","scullery","crawl space","scullery"]
+    },
+    "shapes": {
+      "general": ["cone","curve","disk","dodecagon","edge","envelope","face","fractal","lattice","mesh","metaball","prism","rhombus","surface","torus","vertex","cone","curve","disk","dodecagon","edge","envelope","face","fractal","lattice","mesh","metaball","prism","rhombus","surface","torus","vertex"]
+    },
+    "time": {
+      "general": ["antiquity","artifact","biography","chronology","epoch","provenance","time zone"]
+    }
+  }
+}
