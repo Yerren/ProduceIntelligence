@@ -34,11 +34,13 @@ scripts/word-list/               builds worker/daily-words.json (Draw The Thing'
 ## Scoring and rate limiting
 
 Every score is a paid call to Jev, so the worker only scores drawings from a session that passed a
-[Turnstile](https://developers.cloudflare.com/turnstile/) check (a cookie, good for 24 hours), and at
-most 50 per 10 seconds per session (the `JEV_LIMITER` rate limit binding in `wrangler.jsonc`). The
-page keeps under that itself (`src/projects/shared/scoring.js`): it sends at most one drawing every
-220 ms, and a drawing still waiting when the next stroke goes down is skipped, so every score is for
-the latest drawing.
+[Turnstile](https://developers.cloudflare.com/turnstile/) check (a cookie, good for 24 hours), at
+most 50 per 10 seconds per session (the `JEV_LIMITER` rate limit binding in `wrangler.jsonc`), and at
+most 10,000 per session in all (`SESSION_JEV_CALLS` in `worker/index.js`, counted in D1's
+`jev_sessions` table, since the rate limit binding counts each Cloudflare location separately). The
+page keeps under the per-second limit itself (`src/projects/shared/scoring.js`): it sends at most one
+drawing every 220 ms, and a drawing still waiting when the next stroke goes down is skipped, so every
+score is for the latest drawing. Once a session reaches 10,000, the page stops sending and says so.
 
 Setting it up takes a Turnstile widget (Cloudflare dashboard → Turnstile, managed mode) with
 produceintelligence.co.nz, www.produceintelligence.co.nz, dev.produceintelligence.co.nz and localhost

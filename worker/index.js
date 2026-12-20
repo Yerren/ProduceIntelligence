@@ -163,26 +163,29 @@ async function dailyAttempt(player, day) {
 
 const readWordToken = (request, env) => unseal(request.headers.get('X-Word-Token') ?? '', 'word', env)
 
-// Every drawing sent to Jev needs a session, which the page gets by passing a Turnstile check, and
-// each session can only start JEV_LIMITER's share of Jev calls (see wrangler.jsonc). Getting a new
-// session means passing another check, so the limit can't be dodged by throwing sessions away the
-// way it could with a player id. The page spaces its drawings out to stay under the limit, skipping
-// any that a newer one replaces before it's sent.
+// Every drawing sent to Jev needs a session, which the page gets by passing a Turnstile check. Each
+// session can only start JEV_LIMITER's share of Jev calls a second (see wrangler.jsonc), and
+// SESSION_JEV_CALLS over its whole life (a day), counted in the database. JEV_LIMITER counts each
+// Cloudflare location on its own and only roughly, so it's the database's count that caps what one
+// check can cost. Getting a new session means passing another check, so the limits can't be dodged
+// by throwing sessions away the way they could with a player id. The page spaces its drawings out to
+// stay under JEV_LIMITER, skipping any that a newer one replaces before it's sent.
 const SESSION_COOKIE = 'pi_session'
 const SESSION_MAX_AGE = 24 * 60 * 60
+const SESSION_JEV_CALLS = 10_000
 
-// The session id from the request's cookie, or null for a missing, tampered or expired one.
+// The request's session ({ id, expires }), or null for a missing, tampered or expired one.
 async function readSession(request, env) {
   const prefix = `${SESSION_COOKIE}=`
   const value = (request.headers.get('Cookie') ?? '').split(/;\s*/).find(c => c.startsWith(prefix))?.slice(prefix.length)
   const session = value ? await unseal(value, 'session', env) : null
-  return session !== null && session.expires > Date.now() ? session.id : null
+  return session !== null && session.expires > Date.now() ? session : null
 }
 
 // GET says whether the request has a session ({ session: true or false }; not a 401, which the
 // browser would log as an error on every first visit). POST swaps a Turnstile token ({ token }) for a
-// session in a cookie.
-async function session(request, env) {
+// session in a cookie (a 403 if the token doesn't pass), and clears out expired sessions' counts.
+async function session(request, env, ctx) {
   if (request.method === 'GET') return Response.json({ session: (await readSession(request, env)) !== null })
   if (request.method !== 'POST') return new Response(null, { status: 405 })
   let body
@@ -203,6 +206,8 @@ async function session(request, env) {
     return new Response(null, { status: 403 })
   }
   const value = await seal({ kind: 'session', id: crypto.randomUUID(), expires: Date.now() + SESSION_MAX_AGE * 1000 }, env)
+  ctx.waitUntil(env.DB.prepare('DELETE FROM jev_sessions WHERE expires < ?').bind(Date.now()).run()
+    .catch(err => console.error('Clearing expired sessions failed', err)))
   return new Response(null, {
     status: 204,
     headers: { 'Set-Cookie': `${SESSION_COOKIE}=${value}; Path=/api; Max-Age=${SESSION_MAX_AGE}; HttpOnly; Secure; SameSite=Lax` },
@@ -210,12 +215,28 @@ async function session(request, env) {
 }
 
 // Null if the request may go on to call Jev, or else the Response to send back instead: 401 without
-// a session (the page gets a new one and sends the drawing again), 429 over the session's limit.
+// a session (the page gets a new one and sends the drawing again), 429 over JEV_LIMITER's limit (the
+// page waits and sends it again), 429 with { limit: 'daily' } once the session's used up all its
+// calls (the page stops sending), and 503 if they couldn't be counted. A call's counted once it's
+// let through, even if Jev then fails.
 async function admitJevCall(request, env) {
-  const id = await readSession(request, env)
-  if (id === null) return new Response(null, { status: 401 })
-  const { success } = await env.JEV_LIMITER.limit({ key: id })
-  return success ? null : new Response(null, { status: 429 })
+  const session = await readSession(request, env)
+  if (session === null) return new Response(null, { status: 401 })
+  const { success } = await env.JEV_LIMITER.limit({ key: session.id })
+  if (!success) return new Response(null, { status: 429 })
+  let counted
+  try {
+    // Gives back no row, and changes nothing, once the session's at its limit.
+    counted = await env.DB
+      .prepare(`INSERT INTO jev_sessions (id, expires, calls) VALUES (?, ?, 1)
+        ON CONFLICT (id) DO UPDATE SET calls = calls + 1 WHERE calls < ? RETURNING calls`)
+      .bind(session.id, session.expires, SESSION_JEV_CALLS)
+      .first()
+  } catch (err) {
+    console.error('Counting Jev call failed', err)
+    return new Response(null, { status: 503 })
+  }
+  return counted ? null : Response.json({ limit: 'daily' }, { status: 429 })
 }
 
 // The daily word changes over at midnight New Zealand time.
@@ -552,9 +573,9 @@ async function drawTheThing(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url)
-    if (pathname === '/api/session') return session(request, env)
+    if (pathname === '/api/session') return session(request, env, ctx)
     if (pathname === '/api/rate-hog') return rateHog(request, env)
     if (pathname === '/api/draw-the-thing') return drawTheThing(request, env)
     if (pathname === '/api/draw-the-thing/daily') return daily(request, env)

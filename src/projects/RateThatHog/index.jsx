@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import DrawingCanvas from '../shared/DrawingCanvas.jsx'
 import ScoreGraph from '../shared/ScoreGraph.jsx'
 import { CANVAS_SIZE, sizeSvg, svgCursor, useFixedPageWidth } from '../shared/drawing.js'
-import { createScoringQueue, session } from '../shared/scoring.js'
+import { createScoringQueue, leaveScoring, session } from '../shared/scoring.js'
 import cursorSvg from './assets/cursor.svg?raw'
 import meterUrl from './assets/Meter.svg'
 import meterAngryUrl from './assets/Meter_Angry.svg'
@@ -110,10 +110,14 @@ function RateThatHog() {
   useFixedPageWidth(PAGE_WIDTH)
 
   // Gets a session for scoring straight away, so the first stroke doesn't wait for the Turnstile
-  // check (a failure shows its own message). Leaving the page drops anything still to be sent.
+  // check (a failure shows its own message). Leaving the page drops anything still to be sent, and
+  // calls off a check still under way, taking its box with it.
   useEffect(() => {
     session().catch(err => console.error(err))
-    return () => queueRef.current?.reset()
+    return () => {
+      queueRef.current?.reset()
+      leaveScoring()
+    }
   }, [])
 
   function scoringQueue() {

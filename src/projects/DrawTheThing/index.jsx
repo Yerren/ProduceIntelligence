@@ -4,7 +4,7 @@ import DrawingCanvas from '../shared/DrawingCanvas.jsx'
 import ScoreGraph from '../shared/ScoreGraph.jsx'
 import { HEIGHT as SHARE_HEIGHT, WIDTH as SHARE_WIDTH, shareGif } from './share.js'
 import { CANVAS_SIZE, useFixedPageWidth } from '../shared/drawing.js'
-import { createScoringQueue, session } from '../shared/scoring.js'
+import { createScoringQueue, leaveScoring, session } from '../shared/scoring.js'
 import eraserUrl from '../shared/assets/eraser.svg'
 import pencilUrl from '../shared/assets/pencil.svg'
 import undoUrl from './assets/undo.svg'
@@ -479,10 +479,14 @@ function DrawTheThing() {
   }
 
   // Gets a session for scoring straight away, so the first stroke doesn't wait for the Turnstile
-  // check (a failure shows its own message). Leaving the page drops anything still to be sent.
+  // check (a failure shows its own message). Leaving the page drops anything still to be sent, and
+  // calls off a check still under way, taking its box with it.
   useEffect(() => {
     session().catch(err => console.error(err))
-    return () => queueRef.current?.reset()
+    return () => {
+      queueRef.current?.reset()
+      leaveScoring()
+    }
   }, [])
 
   // Today's word, carrying on from the saved attempt if there's one for today. Runs once.
