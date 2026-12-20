@@ -490,12 +490,65 @@ async function recordResult(request, env) {
   return Response.json({ ...(await dailyStats(proof.day, env)), recorded, share: row.share_id })
 }
 
+// A solved bonus word's proof is good for this long, so it can still be shared a while after.
+const BONUS_PROOF_MS = DAY_MS
+// The time and brush strokes for a bonus word are the page's own (the worker doesn't keep bonus
+// attempts), so they're only kept within reason.
+const MAX_BONUS_SECONDS = 7 * 24 * 60 * 60
+const MAX_BONUS_STROKES = 100_000
+
+const wholeNumber = (value, max) => (Number.isInteger(value) && value >= 0 && value <= max ? value : null)
+
+// A solved bonus word, recorded so it can be shared: its drawing, with the time and brush strokes
+// the page gives, captioned with the word from the proof of solving it. Sends back the id for
+// sharing it. Sending it again for the same bonus word gets the same id back and changes nothing.
+async function recordBonus(request, env) {
+  if (request.method !== 'POST') return new Response(null, { status: 405 })
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return new Response(null, { status: 400 })
+  }
+  const proof = await unseal(String(body?.proof ?? ''), 'bonus-solved', env)
+  if (proof === null) return new Response(null, { status: 403 })
+  if (Date.now() - proof.at > BONUS_PROOF_MS) return new Response(null, { status: 410 })
+  const seconds = wholeNumber(body.seconds, MAX_BONUS_SECONDS)
+  const strokes = wholeNumber(body.strokes, MAX_BONUS_STROKES)
+  if (seconds === null || strokes === null) return new Response(null, { status: 400 })
+  // A friend sees nothing but the drawing, so there's no sharing one that can't be kept.
+  const replay = replayJson(body.replay)
+  if (replay === null) return new Response(null, { status: 413 })
+
+  const [, row] = await env.DB.batch([
+    env.DB
+      .prepare(`INSERT OR IGNORE INTO draw_the_thing_bonus_shares (attempt, share_id, word, seconds, strokes, replay, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      .bind(proof.attempt, crypto.randomUUID(), proof.word, seconds, strokes, replay, Date.now()),
+    env.DB
+      .prepare('SELECT share_id FROM draw_the_thing_bonus_shares WHERE attempt = ?')
+      .bind(proof.attempt),
+  ])
+  return Response.json({ share: row.results[0].share_id })
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
-// A shared drawing, for the friend who followed the link. Its time and brush strokes are no
-// spoiler, but the drawing is only handed over with proof of having solved the same day's word.
-// `mine` says it's the player's own; `past` that it was for an earlier day's word, too late to
-// compare.
+// A shared bonus drawing, or null if `share` isn't one. Nobody else draws the same bonus word, so
+// there's nothing to hide: the drawing comes straight away, with the word it's captioned with.
+async function bonusFriend(share, env) {
+  const row = await env.DB
+    .prepare('SELECT word, seconds, strokes, replay FROM draw_the_thing_bonus_shares WHERE share_id = ?')
+    .bind(share)
+    .first()
+  if (!row) return null
+  return { bonus: true, word: row.word, seconds: row.seconds, strokes: row.strokes, past: false, mine: false, locked: false, replay: JSON.parse(row.replay) }
+}
+
+// A shared drawing, for the friend who followed the link. For a daily word, its time and brush
+// strokes are no spoiler, but the drawing is only handed over with proof of having solved the same
+// day's word. `mine` says it's the player's own; `past` that it was for an earlier day's word, too
+// late to compare. A bonus word's comes with `bonus` (see bonusFriend).
 async function friend(request, env) {
   if (request.method !== 'POST') return new Response(null, { status: 405 })
   let body
@@ -510,7 +563,10 @@ async function friend(request, env) {
     .prepare('SELECT day, attempt, seconds, strokes, replay FROM draw_the_thing_results WHERE share_id = ?')
     .bind(share)
     .first()
-  if (!row) return new Response(null, { status: 404 })
+  if (!row) {
+    const bonus = await bonusFriend(share, env)
+    return bonus ? Response.json(bonus) : new Response(null, { status: 404 })
+  }
 
   const proof = body.proof ? await unseal(String(body.proof), 'solved', env) : null
   const unlocked = proof !== null && proof.day === row.day
@@ -565,11 +621,16 @@ async function drawTheThing(request, env) {
 
   const score = (answers.closeness.score - MIDDLE_LEVEL) / MIDDLE_LEVEL
   const pattern = patternFor(word, score)
-  // Solving a daily word stops its clock and comes with proof of it, needed to have the result
-  // recorded.
-  const solved = isDaily && pattern !== null && !pattern.includes('_')
-  if (solved) await markSolved(token, arrived, env).catch(err => console.error('Marking solved failed', err))
-  const proof = solved ? await seal({ kind: 'solved', day: token.day, attempt: token.attempt }, env) : null
+  // Solving a word comes with proof of it, needed to have the result recorded. A daily word's also
+  // stops its clock; a bonus word's carries the word, which the shared drawing is captioned with.
+  const solved = pattern !== null && !pattern.includes('_')
+  if (solved && isDaily) await markSolved(token, arrived, env).catch(err => console.error('Marking solved failed', err))
+  let proof = null
+  if (solved) {
+    proof = isDaily
+      ? await seal({ kind: 'solved', day: token.day, attempt: token.attempt }, env)
+      : await seal({ kind: 'bonus-solved', word, attempt: token.attempt, at: arrived }, env)
+  }
   return Response.json({ score, pattern, proof })
 }
 
@@ -582,6 +643,7 @@ export default {
     if (pathname === '/api/draw-the-thing/daily') return daily(request, env)
     if (pathname === '/api/draw-the-thing/new-word') return newWord(request, env)
     if (pathname === '/api/draw-the-thing/result') return recordResult(request, env)
+    if (pathname === '/api/draw-the-thing/bonus-result') return recordBonus(request, env)
     if (pathname === '/api/draw-the-thing/stats') return stats(request, env)
     if (pathname === '/api/draw-the-thing/friend') return friend(request, env)
     return env.ASSETS.fetch(request)

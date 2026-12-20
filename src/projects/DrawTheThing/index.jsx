@@ -104,9 +104,25 @@ async function submitResult(proof, seconds, strokes, replay) {
   return await res.json()
 }
 
+// Records a solved bonus word's drawing (its replay), time and brush strokes, with the proof of
+// solving it that came with the winning score. Gets back { share }: the id that links friends to it.
+async function submitBonus(proof, seconds, strokes, replay) {
+  const res = await fetch('/api/draw-the-thing/bonus-result', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ proof, seconds, strokes, replay }),
+  })
+  if (!res.ok) {
+    if (noDevWorker(res)) return { share: DEV_BONUS }
+    throw new Error(`bonus-result failed: ${res.status}`)
+  }
+  return await res.json()
+}
+
 // The drawing a friend shared: { day, seconds, strokes, locked, past, mine, replay }. The drawing
 // itself (`replay`) only comes with proof of having solved the same day's word; `devSolved` stands
-// in for that on the dev server.
+// in for that on the dev server. A bonus word's drawing comes with `bonus` and its `word` instead,
+// and is never locked.
 async function fetchFriend(share, proof, devSolved) {
   const res = await fetch('/api/draw-the-thing/friend', {
     method: 'POST',
@@ -144,10 +160,12 @@ function replayStates(replay) {
   })
 }
 
-// Dev: the share id for the player's own result, and links to try a friend's ('dev-friend', or
-// 'dev-past' for one from an earlier day). The page's dev L button opens the first.
+// Dev: the share id for the player's own result, and links to try a friend's ('dev-friend',
+// 'dev-past' for one from an earlier day, or 'dev-bonus' for a bonus word's). The page's dev L
+// button opens the first and B the last.
 const DEV_SHARE = 'dev-mine'
 const DEV_FRIEND = 'dev-friend'
+const DEV_BONUS = 'dev-bonus'
 
 function devFriend(share, solved) {
   const line = (x1, y1, x2, y2) => ({
@@ -160,6 +178,7 @@ function devFriend(share, solved) {
     line(255, 120, 400, 250), line(150, 150, 350, 350), 'u', line(225, 400, 225, 320), line(225, 320, 285, 320),
     line(285, 320, 285, 400),
   ]
+  if (share === DEV_BONUS) return { bonus: true, word: DEV_WORD.word, seconds: 95, strokes: 9, past: false, mine: false, locked: false, replay }
   return { day: '', seconds: 95, strokes: 9, past: share === 'dev-past', mine: share === DEV_SHARE, locked: !solved, replay: solved ? replay : null }
 }
 
@@ -282,6 +301,8 @@ function DrawTheThing() {
   const [shareId, setShareId] = useState(null)
   // Whether recording the result (or failing that, fetching everyone's) has finished, either way.
   const [resultSettled, setResultSettled] = useState(false)
+  // The same for the current bonus word: its share id once recorded, and whether that's finished.
+  const [bonusShare, setBonusShare] = useState({ id: null, settled: false })
   // The drawing as a replay (see packPath), recorded for sharing.
   const ops = useRef([])
   // The share id from a friend's link, and what's come back for it (see fetchFriend). The teaser
@@ -289,6 +310,9 @@ function DrawTheThing() {
   const [friendShare] = useState(() => new URLSearchParams(location.search).get('friend'))
   const [friend, setFriend] = useState(null)
   const [teaserOpen, setTeaserOpen] = useState(false)
+  // A friend's bonus drawing from the link, shown straight away in a popup of its own.
+  const [bonusFriend, setBonusFriend] = useState(null)
+  const [bonusFriendOpen, setBonusFriendOpen] = useState(false)
   // Bumped for changes to the daily attempt that live only in refs or the canvas, so they get saved.
   const [saveTick, setSaveTick] = useState(0)
   const saveSeq = useRef(0)
@@ -366,11 +390,19 @@ function DrawTheThing() {
   // Looks up the friend's drawing from the link, if there is one. Their time and brush strokes
   // come back either way; the drawing only once today's word is solved. Opening the page shows
   // the teaser until then, or straight away the share popup with both drawings side by side; a
-  // win while the teaser's been seen brings their drawing into the popup that opens anyway.
+  // win while the teaser's been seen brings their drawing into the popup that opens anyway. A bonus
+  // word's drawing has nothing to compare with, so it just shows on opening the page.
   async function loadFriend(proofToken, solved, fromWin) {
     if (!friendShare) return
     try {
       const data = await fetchFriend(friendShare, proofToken, solved)
+      if (data.bonus) {
+        if (!fromWin) {
+          setBonusFriend(data)
+          setBonusFriendOpen(true)
+        }
+        return
+      }
       if (data.mine) return
       setFriend(data)
       if (fromWin) return
@@ -448,14 +480,17 @@ function DrawTheThing() {
     })
   }
 
-  // The word's been guessed: the clock stops, the share popup opens, and a daily result is recorded.
+  // The word's been guessed: the clock stops, the share popup opens, and the result is recorded.
   function finish(proofToken) {
     if (endTime.current !== null) return
     endTime.current = now()
     const ms = startTime.current === null ? 0 : endTime.current - startTime.current
     setDuration(ms)
     setSharing(true)
-    if (mode !== 'daily') return
+    if (mode !== 'daily') {
+      reportBonus(proofToken ?? null, Math.floor(ms / 1000), strokeTotal.current)
+      return
+    }
     proof.current = proofToken ?? null
     setSaveTick(t => t + 1)
     reportResult(today.day, Math.floor(ms / 1000), strokeTotal.current)
@@ -493,6 +528,21 @@ function DrawTheThing() {
     } finally {
       setResultSettled(true)
     }
+  }
+
+  // Records the solved bonus word for sharing. Either way it settles, which lets the Share button
+  // go (with a link to the game if there's no share id). Moving on to another bonus word in the
+  // meantime drops the reply.
+  async function reportBonus(proofToken, seconds, strokeCount) {
+    const current = word.current
+    let id = null
+    try {
+      // Dev has no proof to record with, but stands in for the reply all the same.
+      if (proofToken || import.meta.env.DEV) id = (await submitBonus(proofToken, seconds, strokeCount, [...ops.current])).share
+    } catch (err) {
+      console.error(err)
+    }
+    if (word.current === current) setBonusShare({ id, settled: true })
   }
 
   // Gets a session for scoring straight away, so the first stroke doesn't wait for the Turnstile
@@ -597,6 +647,7 @@ function DrawTheThing() {
     endTime.current = null
     setDuration(0)
     proof.current = null
+    setBonusShare({ id: null, settled: false })
   }
 
   // Dev only: fills in a word as if it had been guessed, to get straight to the win. The worker
@@ -761,6 +812,9 @@ function DrawTheThing() {
                 {import.meta.env.DEV && (
                   <a className="border px-2 self-center text-2xl" title="Open a friend's link" href={`?friend=${DEV_FRIEND}`}>L</a>
                 )}
+                {import.meta.env.DEV && (
+                  <a className="border px-2 self-center text-2xl" title="Open a friend's bonus link" href={`?friend=${DEV_BONUS}`}>B</a>
+                )}
                 <PressButton className={`${TOOL_BUTTON} ml-auto`} title="Clear" aria-label="Clear" onClick={() => setConfirmingClear(true)}>
                   <img src={binUrl} alt="" draggable={false} className="size-14 [@media(hover:hover)_and_(pointer:fine)]:size-7" />
                 </PressButton>
@@ -819,9 +873,10 @@ function DrawTheThing() {
       >
         ?
       </PressButton>
-      {/* A first visit from a friend's link sees the teaser first, then How to play. */}
+      {/* A first visit from a friend's link sees the teaser (or their bonus drawing) first, then
+          How to play. */}
       <HowToPlay
-        open={helpOpen && !teaserOpen}
+        open={helpOpen && !teaserOpen && !bonusFriendOpen}
         onClose={() => {
           setHelpOpen(false)
           try {
@@ -838,8 +893,8 @@ function DrawTheThing() {
         duration={duration}
         daily={mode === 'daily'}
         stats={stats}
-        shareId={shareId}
-        resultSettled={resultSettled}
+        shareId={mode === 'daily' ? shareId : bonusShare.id}
+        resultSettled={mode === 'daily' ? resultSettled : bonusShare.settled}
         friend={mode === 'daily' && friend && !friend.locked && !friend.past ? friend : null}
         onDevStats={kind => setStats(devStats(Math.floor(duration / 1000), strokeCount, kind))}
         nextAt={today?.nextAt}
@@ -848,6 +903,7 @@ function DrawTheThing() {
         onClose={() => setSharing(false)}
       />
       <FriendTeaser open={teaserOpen} friend={friend} onClose={() => setTeaserOpen(false)} />
+      <BonusFriendDialog open={bonusFriendOpen} friend={bonusFriend} onClose={() => setBonusFriendOpen(false)} />
       <MessageDialog
         open={capOpen}
         message="You've drawn a lot of things today, come back tomorrow to draw some more"
@@ -1061,8 +1117,9 @@ function ConfirmDialog({ open, message, confirmLabel, cancelLabel = 'Cancel', on
 // Opens on a win with the whole drawing history as an animation, the word underneath, and how
 // long and how many strokes it took. The animation is made when the dialog opens. For the daily
 // word it also shows how that compares with everyone else's, and when the next word comes up.
-// Sharing sends just a line of text: for the daily word, a link to the drawing (see FriendTeaser
-// and `friend` below for what the friend who follows it sees); for a bonus word, one to the game.
+// Sharing sends just a line of text with a link to the drawing: for the daily word, see
+// FriendTeaser and `friend` below for what the friend who follows it sees; for a bonus word,
+// BonusFriendDialog.
 // With a friend's drawing unlocked (`friend`, see fetchFriend), it goes side by side with the
 // player's, and both are marked on the histograms.
 function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId, resultSettled, friend, onDevStats, nextAt, frames, canvasRef, onClose: close }) {
@@ -1098,7 +1155,9 @@ function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId,
   // Without a share id (the result couldn't be recorded), the link goes to the game instead.
   const text = daily
     ? `I drew today's thing in ${time} and ${brushStrokes(strokeCount)}! See my drawing here ${shareId ? `${game}?friend=${shareId}` : game}`
-    : `I drew a bonus thing in ${time} and ${brushStrokes(strokeCount)}! Draw your own thing at ${game}`
+    : shareId
+      ? `I drew a bonus thing in ${time} and ${brushStrokes(strokeCount)}! See my drawing here ${game}?friend=${shareId}`
+      : `I drew a bonus thing in ${time} and ${brushStrokes(strokeCount)}! Draw your own thing at ${game}`
 
   // The share sheet on mobile (phones, tablets), or else the clipboard.
   // Desktop browsers like Chrome expose navigator.share too, but copying is nicer there.
@@ -1189,11 +1248,11 @@ function ShareDialog({ open, word, strokeCount, duration, daily, stats, shareId,
           >
             {copied ? 'Copied to clipboard' : ''}
           </p>
-          {/* The daily link waits for the result to be recorded, which gives it its share id (or for
-              that to fail, when it goes to the game instead). */}
+          {/* The link waits for the result to be recorded, which gives it its share id (or for that
+              to fail, when it goes to the game instead). */}
           <PressButton
             className="flex flex-col items-center border-2 bg-white px-6 pt-1 pb-1.5 min-w-28 shadow-[3px_3px_0_black] disabled:opacity-40 disabled:cursor-wait"
-            disabled={daily && !resultSettled}
+            disabled={!resultSettled}
             onClick={share}
           >
             <span className="text-3xl leading-tight">Share</span>
@@ -1456,7 +1515,7 @@ function frameSteps(n) {
 // A friend's drawing as an animation like the player's own, made from its replay: steps are drawn
 // on a hidden canvas and captured, the same as the player's frames were as they drew. Strokes
 // added since the last frame are drawn on top; only an undo or clear in between redraws it all.
-function FriendReplay({ replay, word }) {
+function FriendReplay({ replay, word, reserve = '36rem' }) {
   const canvas = useRef(null)
   const [file, setFile] = useState(null)
 
@@ -1497,7 +1556,7 @@ function FriendReplay({ replay, word }) {
 
   return (
     <>
-      <GifPreview file={file} reserve="36rem" alt="Replay of your friend's drawing" friend />
+      <GifPreview file={file} reserve={reserve} alt="Replay of your friend's drawing" friend />
       <div className="fixed -left-[10000px] top-0" aria-hidden="true">
         <DrawingCanvas ref={canvas} readOnly />
       </div>
@@ -1559,6 +1618,49 @@ function FriendTeaser({ open, friend, onClose }) {
       )}
       <div className="flex justify-center">
         <PressButton className="border-2 px-4 py-1 text-3xl min-w-28" autoFocus onClick={onClose}>Let&apos;s go!</PressButton>
+      </div>
+    </dialog>
+  )
+}
+
+// Opens from a friend's link to a bonus word they drew: their drawing as an animation, captioned
+// with the word, and their time and brush strokes beneath it. Nobody else draws the same bonus
+// word, so there's nothing to solve first or compare with.
+function BonusFriendDialog({ open, friend, onClose }) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const dialog = ref.current
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+  }, [open])
+
+  return (
+    <dialog
+      ref={ref}
+      className="m-auto w-[min(29rem,calc(100vw-2rem))] border-2 border-black bg-white text-black p-6 backdrop:bg-black/40"
+      style={{ fontFamily: FONT }}
+      onCancel={e => {
+        e.preventDefault()
+        onClose()
+      }}
+      onClick={e => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <CloseButton onClick={onClose} />
+      <p className="text-4xl leading-tight text-center mt-6 mb-4">Your friend drew a bonus thing!</p>
+      {friend && (
+        <>
+          <FriendReplay replay={friend.replay} word={friend.word} reserve="22rem" />
+          <p className="text-2xl leading-tight text-center mt-5">
+            They drew it in <b className="text-3xl">{formatDuration(friend.seconds * 1000)}</b> and{' '}
+            <b className="text-3xl">{friend.strokes}</b> brush stroke{friend.strokes === 1 ? '' : 's'}.
+          </p>
+        </>
+      )}
+      <div className="flex justify-center mt-6">
+        <PressButton className="border-2 px-4 py-1 text-3xl min-w-28" autoFocus onClick={onClose}>Draw your own</PressButton>
       </div>
     </dialog>
   )
