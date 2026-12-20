@@ -217,8 +217,9 @@ async function session(request, env, ctx) {
 // Null if the request may go on to call Jev, or else the Response to send back instead: 401 without
 // a session (the page gets a new one and sends the drawing again), 429 over JEV_LIMITER's limit (the
 // page waits and sends it again), 429 with { limit: 'daily' } once the session's used up all its
-// calls (the page stops sending), and 503 if they couldn't be counted. A call's counted once it's
-// let through, even if Jev then fails.
+// calls (the page stops sending), and 503 if they couldn't be counted (the page waits and sends it
+// again). None of these count the drawing's strokes, so the page carries them over. A call's
+// counted once it's let through, even if Jev then fails.
 async function admitJevCall(request, env) {
   const session = await readSession(request, env)
   if (session === null) return new Response(null, { status: 401 })

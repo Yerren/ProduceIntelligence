@@ -313,10 +313,12 @@ export function createScoringQueue({ url, onUnscored }) {
         schedule()
         return
       }
-      // Turned away without being counted: the strokes go with the next drawing, which is this one
-      // again unless a newer one is already waiting.
-      if (res.status === 401 || res.status === 429) {
+      // Turned away without being counted (a 503 is the worker failing to count the call): the
+      // strokes go with the next drawing, which is this one again unless a newer one is already
+      // waiting.
+      if (res.status === 401 || res.status === 429 || res.status === 503) {
         carried += strokes
+        if (res.status === 503) console.error(`${url} failed: 503, trying again`)
         if (res.status === 401) renewSession(sessionUsed).catch(() => {})
         else nextAt = Math.max(nextAt, Date.now() + RETRY_MS)
         if (pending === null && !cancelled.has(item.id)) pending = item
