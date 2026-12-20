@@ -10,6 +10,7 @@ import pencilUrl from '../shared/assets/pencil.svg'
 import undoUrl from './assets/undo.svg'
 import binUrl from './assets/bin.svg'
 import titleUrl from './assets/DTT_Title.svg'
+import helpSvgRaw from './assets/help.svg?raw'
 import Gauge, { GAUGE_ASPECT } from './Gauge.jsx'
 
 // Canvas plus the page padding.
@@ -25,6 +26,22 @@ const TITLE_RATIO = 174.9 / 884.2
 // Roughly the height of the page besides the title and gauge in the wide layout (padding, gaps,
 // word lines, toolbar, canvas and buttons), so the title only grows into spare height.
 const BELOW_TITLE = 840
+
+// help.svg is inlined rather than shown as an <img>, since an image can't use the page's web font
+// and its text would fall back to a serif one. Illustrator names that font
+// 'DeliciousHandrawn-Regular', so it's pointed at the one index.css loads. Its classes (.st0…) and
+// ids are global once inlined and clash with other Illustrator exports (guage.svg has an
+// XMLID_331_ too), so they get a prefix.
+const HELP_SVG = helpSvgRaw
+  .replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '')
+  .replace(/'DeliciousHandrawn-Regular'/g, `${FONT}, cursive`)
+  .replace(/\.st(\d+)/g, '.help-st$1')
+  .replace(/class="([^"]*)"/g, (_, names) => `class="${names.replace(/\bst(\d+)/g, 'help-st$1')}"`)
+  .replace(/id="([^"]*)"/g, 'id="help-$1"')
+  .replace(/url\(#([^)]*)\)/g, 'url(#help-$1)')
+  .replace(/<svg /, '<svg role="img" aria-label="How to play" class="block size-full" ')
+// Width over height of help.svg's viewBox.
+const HELP_RATIO = 772.3 / 1218.8
 
 // Only ever called from event handlers and async replies; React's purity lint can't tell that
 // apart from a call during render.
@@ -1571,11 +1588,14 @@ function HowToPlay({ open, onClose }) {
     if (!open && dialog.open) dialog.close()
   }, [open])
 
+  // The whole sheet always fits on screen: the dialog is as wide as the picture can be at the
+  // height left over beside the margin, padding and button (7.25rem + 8px), but never so narrow
+  // that the button wraps; the picture then shrinks within it to fit the height.
   return (
     <dialog
       ref={ref}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] border-2 border-black bg-white text-black p-6 backdrop:bg-black/40"
-      style={{ fontFamily: FONT }}
+      className="m-auto max-w-none max-h-[calc(100dvh-1rem)] w-[min(32rem,calc(100vw-1rem),max(13rem,calc((100dvh-7.25rem-8px)*var(--help-ratio)+2rem+4px)))] overflow-hidden border-2 border-black bg-white text-black p-4 open:flex flex-col backdrop:bg-black/40"
+      style={{ fontFamily: FONT, '--help-ratio': HELP_RATIO }}
       onCancel={e => {
         e.preventDefault()
         onClose()
@@ -1585,20 +1605,13 @@ function HowToPlay({ open, onClose }) {
       }}
     >
       <CloseButton onClick={onClose} />
-      <img src={titleUrl} alt="Draw The Thing" draggable={false} className="w-full mb-4 mt-4" />
-      <div className="flex flex-col gap-3 text-2xl leading-tight text-center mb-6">
-        <p className="text-3xl">Goal: Uncover the <span className="underline">secret word</span> via drawing</p>
-        {/* Hot and cold in the gauge's own red and blue. */}
-        <p>
-          You'll be told how close (<span className="text-[#FF0000]">hot</span>) or far away (
-          <span className="text-[#0013FF]">cold</span>) you are after every brush stroke
-        </p>
-        <p>The category is there to get you started</p>
-        <p>The hotter you get, the more information will be revealed</p>
-        <p>Reveal the full word to win!</p>
-      </div>
-      <div className="flex justify-center">
-        <PressButton className="border-2 px-4 py-1 text-3xl min-w-28" autoFocus onClick={onClose}>Let's go!</PressButton>
+      <div
+        className="min-h-0 shrink select-none"
+        style={{ aspectRatio: HELP_RATIO }}
+        dangerouslySetInnerHTML={{ __html: HELP_SVG }}
+      />
+      <div className="flex justify-center mt-4">
+        <PressButton className="border-2 px-4 py-1 text-3xl min-w-28 whitespace-nowrap" autoFocus onClick={onClose}>Let's go!</PressButton>
       </div>
     </dialog>
   )
