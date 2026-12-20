@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import DrawingCanvas from '../shared/DrawingCanvas.jsx'
 import ScoreGraph from '../shared/ScoreGraph.jsx'
 import { HEIGHT as SHARE_HEIGHT, WIDTH as SHARE_WIDTH, shareGif } from './share.js'
-import { CANVAS_SIZE, postDrawing, useFixedPageWidth } from '../shared/drawing.js'
+import { CANVAS_SIZE, useFixedPageWidth } from '../shared/drawing.js'
+import { createScoringQueue, session } from '../shared/scoring.js'
 import eraserUrl from '../shared/assets/eraser.svg'
 import pencilUrl from '../shared/assets/pencil.svg'
 import undoUrl from './assets/undo.svg'
@@ -66,10 +67,6 @@ const noDevWorker = res => import.meta.env.DEV && (res.status === 404 || res.hea
 // the player wins when there are no blanks left.
 function blanks(pattern) {
   return pattern.split('_').length - 1
-}
-
-function rateDrawing(dataUrl, wordToken) {
-  return postDrawing('/api/draw-the-thing', dataUrl, { 'X-Word-Token': wordToken })
 }
 
 // Records a solved daily word's drawing (its replay), with the proof of solving it that came with
@@ -228,6 +225,11 @@ function DrawTheThing() {
   // The submission id for each stroke currently on the canvas (mirrors the canvas undo stack), so
   // undoing a stroke can reuse the score from before it instead of resubmitting.
   const strokes = useRef([])
+  // Submissions that will never get a score: skipped for a newer drawing, cancelled, or failed.
+  // They're taken off the graph, and undo falls back past them.
+  const unscored = useRef(new Set())
+  // Made on first use, from event handlers (see scoringQueue).
+  const queueRef = useRef(null)
   // A promise of the canvas image after every stroke, undo and clear (null for blank), in order,
   // for the shareable replay.
   const frames = useRef([])
@@ -327,6 +329,7 @@ function DrawTheThing() {
     const ms = endTime.current !== null && startTime.current !== null ? endTime.current - startTime.current : 0
     setDuration(ms)
     strokes.current = saved.strokes ?? []
+    for (const id of strokes.current) if (!(id in savedScores)) unscored.current.add(id)
     nextId.current = saved.nextId ?? 0
     frames.current = (saved.frames ?? []).map(frame => Promise.resolve(frame))
     for (const path of saved.paths ?? []) canvasRef.current.loadPaths([path])
@@ -388,8 +391,20 @@ function DrawTheThing() {
     }, err => console.error(err))
   }, [mode, today, pattern, strokeCount, graph, scores, shareId, bonusUsed, saveTick])
 
-  // Every stroke is submitted as soon as it's drawn.
-  async function handleStroke(path) {
+  function scoringQueue() {
+    queueRef.current ??= createScoringQueue({
+      url: '/api/draw-the-thing',
+      onUnscored: id => {
+        unscored.current.add(id)
+        setGraph(g => g.filter(point => point !== id))
+      },
+    })
+    return queueRef.current
+  }
+
+  // Every stroke is submitted as soon as it's drawn, though one drawn while the last is still waiting
+  // to go replaces it (see createScoringQueue).
+  function handleStroke(path) {
     const id = nextId.current++
     const current = word.current
     strokes.current.push(id)
@@ -401,19 +416,19 @@ function DrawTheThing() {
       startTime.current ??= Date.now()
     }
     setSaveTick(t => t + 1)
-    try {
-      const image = canvasRef.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE })
-      frames.current.push(image)
-      const dataUrl = await image
-      const res = await rateDrawing(dataUrl, (await current).token)
-      if (word.current !== current) return
-      setScores(s => ({ ...s, [id]: res.score }))
-      // Once the length shows it stays, even if later scores drop back below the threshold.
-      if (res.pattern !== null) setPattern(p => (p === null || blanks(res.pattern) < blanks(p) ? res.pattern : p))
-      if (res.pattern !== null && blanks(res.pattern) === 0) finish(res.proof)
-    } catch (err) {
-      console.error(err)
-    }
+    const image = canvasRef.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE })
+    frames.current.push(image)
+    scoringQueue().submit(id, {
+      image,
+      headers: current.then(({ token }) => ({ 'X-Word-Token': token })),
+      onScore: res => {
+        if (word.current !== current) return
+        setScores(s => ({ ...s, [id]: res.score }))
+        // Once the length shows it stays, even if later scores drop back below the threshold.
+        if (res.pattern !== null) setPattern(p => (p === null || blanks(res.pattern) < blanks(p) ? res.pattern : p))
+        if (res.pattern !== null && blanks(res.pattern) === 0) finish(res.proof)
+      },
+    })
   }
 
   // The word's been guessed: the clock stops, the share popup opens, and a daily result is recorded.
@@ -463,6 +478,13 @@ function DrawTheThing() {
     }
   }
 
+  // Gets a session for scoring straight away, so the first stroke doesn't wait for the Turnstile
+  // check (a failure shows its own message). Leaving the page drops anything still to be sent.
+  useEffect(() => {
+    session().catch(err => console.error(err))
+    return () => queueRef.current?.reset()
+  }, [])
+
   // Today's word, carrying on from the saved attempt if there's one for today. Runs once.
   useEffect(() => {
     if (started.current) return
@@ -491,12 +513,12 @@ function DrawTheThing() {
   }
 
   // Repeats the score from before the last stroke on the graph (or its pending reply) rather than
-  // resubmitting the drawing.
+  // resubmitting the drawing, going back past strokes that were never scored.
   function undo() {
     if (won || strokes.current.length === 0) return
     canvasRef.current.undo()
-    strokes.current.pop()
-    const previous = strokes.current.at(-1)
+    scoringQueue().cancel(strokes.current.pop())
+    const previous = strokes.current.findLast(id => !unscored.current.has(id))
     if (previous !== undefined) setGraph(g => [...g, previous])
     frames.current.push(snapshot())
     ops.current.push('u')
@@ -512,6 +534,7 @@ function DrawTheThing() {
   // Wipes the drawing but keeps the graph.
   function clear() {
     canvasRef.current.resetCanvas()
+    scoringQueue().cancelPending()
     strokes.current = []
     frames.current.push(Promise.resolve(null))
     ops.current.push('c')
@@ -537,6 +560,8 @@ function DrawTheThing() {
     const saved = readSaved()
     if (saved) writeSaved({ ...saved, bonusUsed: used })
     setMode('bonus')
+    scoringQueue().reset()
+    unscored.current.clear()
     pickWord()
     setCategory(null)
     setPattern(null)

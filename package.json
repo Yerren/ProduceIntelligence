@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:worker": "vite build --mode worker && wrangler dev --local --port 8787",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",

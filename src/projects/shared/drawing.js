@@ -31,14 +31,6 @@ export function svgCursor(svg, viewW, viewH, width, [hotX, hotY], fallback, degr
   return `url("data:image/svg+xml,${encodeURIComponent(cursor)}") ${x} ${y}, ${fallback}`
 }
 
-// Sends a canvas export (a PNG data URL) to the worker at `url` and returns its JSON reply.
-export async function postDrawing(url, dataUrl, headers = {}) {
-  const image = await (await fetch(dataUrl)).blob()
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'image/png', ...headers }, body: image })
-  if (!res.ok) throw new Error(`${url} failed: ${res.status}`)
-  return await res.json()
-}
-
 // Phones lay the page out `width` px wide and scale it down to fit the screen, rather than clipping
 // the drawing row. index.html's viewport is shared with the rest of the site, so it's only swapped
 // while the page using this is up.

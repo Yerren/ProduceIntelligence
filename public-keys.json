@@ -1,0 +1,4 @@
+{
+  "//": "Keys that are public by design and end up in the page anyway, so they're committed. No secrets here: those go in `wrangler secret put` (see README).",
+  "turnstileSiteKey": "0x4AAAAAAGh-6OQbPC5jPsLE"
+}

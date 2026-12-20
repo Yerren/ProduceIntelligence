@@ -4,10 +4,14 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "routes": [{ "pattern": "produceintelligence.co.nz", "custom_domain": true }, { "pattern": "www.produceintelligence.co.nz", "custom_domain": true }],
-  // Secret (set with `wrangler secret put`, per environment): TYPESAFE_API_KEY
+  // Secrets (set with `wrangler secret put`, per environment): TYPESAFE_API_KEY, TURNSTILE_SECRET_KEY
   // Draw The Thing's daily results. Tables come from migrations/ (`wrangler d1 migrations apply`).
   "d1_databases": [
     { "binding": "DB", "database_name": "produce-intelligence", "database_id": "05a4ee0c-35f9-406a-bd98-aecff91840e2" }
+  ],
+  // Jev calls per Turnstile session: 5 a second, as 50 per 10 seconds (the shortest period there is).
+  "ratelimits": [
+    { "name": "JEV_LIMITER", "namespace_id": "1001", "simple": { "limit": 50, "period": 10 } }
   ],
   "assets": {
     "directory": "./dist",
@@ -22,6 +26,10 @@
       // Bindings aren't inherited, and dev keeps its own results.
       "d1_databases": [
         { "binding": "DB", "database_name": "produce-intelligence-dev", "database_id": "e4c8f485-c73c-4dce-b717-addaa217e9eb" }
+      ],
+      // Its own namespace, so testing on dev can't use up production's counts.
+      "ratelimits": [
+        { "name": "JEV_LIMITER", "namespace_id": "1002", "simple": { "limit": 50, "period": 10 } }
       ],
       "assets": {
         "directory": "./dist",

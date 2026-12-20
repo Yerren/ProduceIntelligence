@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import DrawingCanvas from '../shared/DrawingCanvas.jsx'
 import ScoreGraph from '../shared/ScoreGraph.jsx'
-import { CANVAS_SIZE, postDrawing, sizeSvg, svgCursor, useFixedPageWidth } from '../shared/drawing.js'
+import { CANVAS_SIZE, sizeSvg, svgCursor, useFixedPageWidth } from '../shared/drawing.js'
+import { createScoringQueue, session } from '../shared/scoring.js'
 import cursorSvg from './assets/cursor.svg?raw'
 import meterUrl from './assets/Meter.svg'
 import meterAngryUrl from './assets/Meter_Angry.svg'
@@ -30,10 +31,6 @@ const NOT_A_PIG = -1
 
 function formatScore(score) {
   return score === NOT_A_PIG ? String(NOT_A_PIG) : score.toFixed(1)
-}
-
-function rateDrawing(dataUrl) {
-  return postDrawing('/api/rate-hog', dataUrl)
 }
 
 async function loadSvgImage(url, width, height) {
@@ -89,6 +86,11 @@ function RateThatHog() {
   const nextId = useRef(0)
   // Ids of the strokes currently on the canvas, oldest first (mirrors the canvas undo stack).
   const strokes = useRef([])
+  // Strokes that will never get a score: skipped for a newer drawing, cancelled, or failed. They're
+  // taken off the graph, and undo falls back past them.
+  const unscored = useRef(new Set())
+  // Made on first use, from event handlers (see scoringQueue).
+  const queueRef = useRef(null)
   // Every graph point refers to a stroke id; undo re-appends the id of the stroke it falls back to.
   const [graph, setGraph] = useState([])
   const [scores, setScores] = useState({})
@@ -107,19 +109,38 @@ function RateThatHog() {
 
   useFixedPageWidth(PAGE_WIDTH)
 
-  async function handleStroke() {
+  // Gets a session for scoring straight away, so the first stroke doesn't wait for the Turnstile
+  // check (a failure shows its own message). Leaving the page drops anything still to be sent.
+  useEffect(() => {
+    session().catch(err => console.error(err))
+    return () => queueRef.current?.reset()
+  }, [])
+
+  function scoringQueue() {
+    queueRef.current ??= createScoringQueue({
+      url: '/api/rate-hog',
+      onUnscored: id => {
+        unscored.current.add(id)
+        setGraph(g => g.filter(point => point !== id))
+      },
+    })
+    return queueRef.current
+  }
+
+  // Every stroke is submitted as soon as it's drawn, though one drawn while the last is still waiting
+  // to go replaces it (see createScoringQueue).
+  function handleStroke() {
     const id = nextId.current++
     strokes.current.push(id)
     setGraph(g => [...g, id])
-    try {
-      const dataUrl = await canvasRef.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE })
-      const res = await rateDrawing(dataUrl)
-      // "Not a pig" replies leave out automated.
-      setAutomated(a => ({ ...a, [id]: res.automated === true }))
-      setScores(s => ({ ...s, [id]: res.score }))
-    } catch (err) {
-      console.error(err)
-    }
+    scoringQueue().submit(id, {
+      image: canvasRef.current.exportImage('png', { width: CANVAS_SIZE, height: CANVAS_SIZE }),
+      onScore: res => {
+        // "Not a pig" replies leave out automated.
+        setAutomated(a => ({ ...a, [id]: res.automated === true }))
+        setScores(s => ({ ...s, [id]: res.score }))
+      },
+    })
   }
 
   // Dev only: adds a graph point with a fake Jev score after a random delay, so replies can land out of order.
@@ -159,13 +180,16 @@ function RateThatHog() {
   function undo() {
     if (strokes.current.length === 0) return
     canvasRef.current.undo()
-    strokes.current.pop()
-    const previous = strokes.current.at(-1)
+    scoringQueue().cancel(strokes.current.pop())
+    // Falls back past strokes that were never scored.
+    const previous = strokes.current.findLast(id => !unscored.current.has(id))
     if (previous !== undefined) setGraph(g => [...g, previous])
   }
 
   function clear() {
     canvasRef.current.resetCanvas()
+    scoringQueue().reset()
+    unscored.current.clear()
     strokes.current = []
     setGraph([])
     setScores({})
