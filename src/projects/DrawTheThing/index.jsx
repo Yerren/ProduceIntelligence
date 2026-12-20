@@ -11,7 +11,7 @@ import undoUrl from './assets/undo.svg'
 import binUrl from './assets/bin.svg'
 import titleUrl from './assets/DTT_Title.svg'
 import helpSvgRaw from './assets/help.svg?raw'
-import Gauge, { GAUGE_ASPECT } from './Gauge.jsx'
+import Gauge, { GAUGE_ASPECT, WIGGLE_THRESHOLD } from './Gauge.jsx'
 
 // Canvas plus the page padding.
 const PAGE_WIDTH = CANVAS_SIZE + 32
@@ -583,6 +583,15 @@ function DrawTheThing() {
     setTimeout(() => setScores(s => ({ ...s, [id]: score })), 200 + Math.random() * 1000)
   }
 
+  // Dev only: like addFakeScore, but within WIGGLE_THRESHOLD of the gauge's current score (0 before
+  // there is one), so the arrow wiggles.
+  function addSmallFakeScore() {
+    const id = nextId.current++
+    setGraph(g => [...g, id])
+    const score = Math.max(-1, Math.min(1, (latest ?? 0) + (Math.random() * 2 - 1) * WIGGLE_THRESHOLD))
+    setTimeout(() => setScores(s => ({ ...s, [id]: score })), 200 + Math.random() * 300)
+  }
+
   // Repeats the score from before the last stroke on the graph (or its pending reply) rather than
   // resubmitting the drawing, going back past strokes that were never scored.
   function undo() {
@@ -699,7 +708,8 @@ function DrawTheThing() {
 
   const points = graph.map(id => scores[id])
   // Latest response in submission order; a slow reply to an older submission never replaces a newer one.
-  const latest = points.findLast(score => score !== undefined)
+  const latestId = graph.findLast(id => scores[id] !== undefined)
+  const latest = latestId === undefined ? undefined : scores[latestId]
 
   const graphView = graphHeight > 0 && (
     <ScoreGraph
@@ -771,6 +781,7 @@ function DrawTheThing() {
         <div className="flex-1 flex flex-col items-center gap-2">
           <Gauge
             score={latest}
+            reading={latestId}
             width={CANVAS_SIZE}
             height={GAUGE_HEIGHT}
             label={latest === undefined ? 'No score yet' : `Score ${formatScore(latest)}`}
@@ -804,6 +815,9 @@ function DrawTheThing() {
                 </ToolButton>
                 {import.meta.env.DEV && (
                   <PressButton className="border px-2 self-center text-2xl" title="Fake score" onClick={addFakeScore}>F</PressButton>
+                )}
+                {import.meta.env.DEV && (
+                  <PressButton className="border px-2 self-center text-2xl" title="Fake small score change" onClick={addSmallFakeScore}>S</PressButton>
                 )}
                 {import.meta.env.DEV && (
                   <PressButton className="border px-2 self-center text-2xl" title="Fake win" onClick={fakeWin}>W</PressButton>
